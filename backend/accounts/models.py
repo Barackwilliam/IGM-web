@@ -1,0 +1,98 @@
+from django.contrib.auth.base_user import AbstractBaseUser, BaseUserManager
+from django.contrib.auth.models import PermissionsMixin
+from django.db import models
+from django.db.models.functions import Lower
+from django.utils import timezone
+
+from .phone import PhoneField, normalize_phone
+
+
+class Role(models.TextChoices):
+    CUSTOMER = "customer", "Mteja"
+    SELLER = "seller", "Muuzaji"
+    STAFF = "staff", "Staff wa IGM"
+    ADMIN = "admin", "Admin wa mfumo"
+
+
+class UserManager(BaseUserManager):
+    use_in_migrations = True
+
+    def create_user(self, phone, password=None, **fields):
+        user = self.model(phone=normalize_phone(phone), **fields)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, phone, password=None, **fields):
+        fields["role"] = Role.ADMIN
+        return self.create_user(phone, password, **fields)
+
+    def get_by_natural_key(self, phone):
+        return self.get(phone=normalize_phone(phone))
+
+
+class User(AbstractBaseUser, PermissionsMixin):
+    """Mtumiaji yeyote wa IGM. Simu ndiyo utambulisho mkuu; email ni hiari."""
+
+    phone = PhoneField("simu", max_length=16, unique=True)
+    email = models.EmailField("email", null=True, blank=True)  # noqa: DJ001 (unique ikiwepo)
+    full_name = models.CharField("jina kamili", max_length=150)
+    role = models.CharField("role", max_length=16, choices=Role, default=Role.CUSTOMER)
+    is_active = models.BooleanField("hai", default=True)
+    phone_verified_at = models.DateTimeField("simu ilithibitishwa", null=True, blank=True)
+    date_joined = models.DateTimeField("alijiunga", default=timezone.now, editable=False)
+
+    objects = UserManager()
+
+    USERNAME_FIELD = "phone"
+    EMAIL_FIELD = "email"
+    REQUIRED_FIELDS = ["full_name"]
+
+    class Meta:
+        verbose_name = "mtumiaji"
+        verbose_name_plural = "watumiaji"
+        constraints = [
+            models.UniqueConstraint(
+                Lower("email"),
+                name="user_email_unique_ci",
+                violation_error_message="Email hii tayari inatumika.",
+            ),
+            models.CheckConstraint(
+                condition=models.Q(role__in=Role.values), name="user_role_valid"
+            ),
+            # Role ndiyo chanzo kimoja cha ukweli: superuser aliyejificha hawezi kuwepo.
+            models.CheckConstraint(
+                condition=models.Q(role=Role.ADMIN, is_superuser=True)
+                | (~models.Q(role=Role.ADMIN) & models.Q(is_superuser=False)),
+                name="user_superuser_iff_admin",
+            ),
+        ]
+
+    def __str__(self):
+        return self.full_name or self.phone
+
+    def _sync(self):
+        self.email = (self.email or "").strip().lower() or None
+        self.is_superuser = self.role == Role.ADMIN
+
+    def clean(self):
+        # Sio super().clean(): ile inageuza simu na email kwa namna ya username.
+        self._sync()
+
+    def save(self, *args, **kwargs):
+        self._sync()
+        update_fields = kwargs.get("update_fields")
+        if update_fields is not None and "role" in update_fields:
+            kwargs["update_fields"] = {*update_fields, "is_superuser"}
+        super().save(*args, **kwargs)
+
+    @property
+    def is_staff(self):
+        """Anaruhusiwa kuingia kwenye Django admin."""
+        return self.role in (Role.STAFF, Role.ADMIN)
+
+    def get_full_name(self):
+        return self.full_name
+
+    def get_short_name(self):
+        return self.full_name.split(" ")[0]

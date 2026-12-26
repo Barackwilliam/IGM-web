@@ -61,14 +61,30 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Muundo: modular monolith, hakuna microservices
 
 ## 📁 Muundo wa project
-Bado hakuna code. Muundo uliopangwa: `docs/MUONGOZO.md` sehemu ya 4.
-docs/        # nyaraka za project
+```
+backend/config/     # settings (base, dev, test, production), urls, healthz
+backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
+backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
+docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
+.github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
+```
 
 ## ▶️ Jinsi ya ku-run
-Bado hakuna.
+Ndani ya `backend/` (Python 3.13):
+```bash
+python -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt
+python manage.py migrate && python manage.py createsuperuser
+python manage.py runserver          # /admin/ na /healthz
+python manage.py test --settings=config.settings.test
+ruff check . && ruff format .
+```
 
 ## 🔑 Environment variables
-Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
+Mfano: `backend/.env.example`. Values hazikai kwenye git.
+- DJANGO_SETTINGS_MODULE: `config.settings.dev` au `config.settings.production`
+- SECRET_KEY: siri ya Django (lazima production)
+- DATABASE_URL: Postgres ya Supabase, session pooler (tupu kwenye dev = SQLite)
+- ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS: domains za production
 
 ## 🧭 Maamuzi muhimu
 - Jukwaa moja lenye role-based permissions, kwa sababu mteja hataki mifumo iliyotengana.
@@ -79,6 +95,10 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
 - Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
 - Rejea ya kazi ni proposal na maelekezo ya mteja. Rasimu ya mkataba ya 19 Des 2026 ISITUMIKE, kwa sababu ilikuwa na makosa na imerekebishwa.
+- Django 5.2 LTS (sio 6.x), kwa sababu ina support hadi 2028.
+- Simu (+255...) ndiyo utambulisho mkuu wa user na email ni hiari, kwa sababu wateja wengi wanatumia simu.
+- Role moja kwa kila user; ADMIN pekee ndiye superuser (database inalazimisha). Akaunti zinazimwa, hazifutwi.
+- App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
 - Lugha ya UI: bado haijaamuliwa (Kiswahili / Kiingereza).
@@ -86,26 +106,28 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - Rangi za brand (kutoka logo): bluu #000EB4, njano #FDD401, nyeupe, nyeusi.
 - Git: kazi kwenye branch, kisha PR kwenda main.
 - Usalama: OWASP Top 10; hakuna secrets kwenye code; test data ni ya kubuni tu, kamwe data halisi.
-- Libraries: tumia zenye leseni huru (MIT, BSD, Apache); epuka GPL/AGPL.
+- Libraries: tumia zenye leseni huru (MIT, BSD, Apache); epuka GPL/AGPL (LGPL kama psycopg ni sawa).
 - Epuka: backdoors, kill-switches, admin za siri, telemetry isiyotangazwa.
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
 - Nyaraka za mteja zimesomwa; mteja amelipa malipo ya awali.
 - Tech stack imekubaliwa.
+- Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 
 Inaendelea:
-- Kuanza ujenzi. Hakuna code bado.
+- Wiki 1: requirements specification.
 
 ## 🐛 Bugs zinazojulikana
 - Hakuna.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
-1. Wiki 1: requirements specification + msingi wa Django (settings, custom user, roles, tests, CI).
-2. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
-3. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-4. Wiki 2: database design na screens kwa idhini ya mteja.
-5. Kubaliana na mteja lini repo itahamishiwa IGM.
+1. Wiki 1: requirements specification.
+2. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
+3. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
+4. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
+5. Wiki 2: database design na screens kwa idhini ya mteja.
+6. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-26 (Claude ataisasisha kila update).

@@ -1,0 +1,44 @@
+"""Production na staging. Variable ikikosekana mfumo unakataa kuwaka."""
+
+from django.core.exceptions import ImproperlyConfigured
+
+from .base import *
+
+
+def required(name):
+    value = env(name, default="")
+    if not value:
+        raise ImproperlyConfigured(f"Environment variable {name} inahitajika.")
+    return value
+
+
+def required_list(name):
+    return [item.strip() for item in required(name).split(",") if item.strip()]
+
+
+SECRET_KEY = required("SECRET_KEY")
+ALLOWED_HOSTS = required_list("ALLOWED_HOSTS")
+CSRF_TRUSTED_ORIGINS = required_list("CSRF_TRUSTED_ORIGINS")
+
+DATABASES = {"default": env.db_url_config(required("DATABASE_URL"))}
+if DATABASES["default"]["ENGINE"] != "django.db.backends.postgresql":
+    raise ImproperlyConfigured("Production inatumia PostgreSQL pekee.")
+DATABASES["default"]["CONN_MAX_AGE"] = 60
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = True
+DATABASES["default"].setdefault("OPTIONS", {}).setdefault("sslmode", "require")
+
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}
+
+# Render inamalizia TLS kwenye proxy yake na kuweka header hii.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_SSL_REDIRECT = True
+SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
+SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+
+# Subdomains na preload haviwashwi hadi domain ya IGM ithibitishwe kuwa HTTPS kote.
+SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]

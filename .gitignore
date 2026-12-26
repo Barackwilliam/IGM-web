@@ -1,0 +1,22 @@
+# Siri
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.coverage
+
+# Django
+*.sqlite3
+/backend/staticfiles/
+/backend/media/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
