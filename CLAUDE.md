@@ -78,6 +78,7 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - Refund, payout, kubadili bank details na kusimamisha akaunti lazima ziidhinishwe na binadamu (AI haiamui).
 - MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
 - Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
+- Rejea ya kazi ni proposal na maelekezo ya mteja. Rasimu ya mkataba ya 19 Des 2026 ISITUMIKE, kwa sababu ilikuwa na makosa na imerekebishwa.
 
 ## 📐 Conventions
 - Lugha ya UI: bado haijaamuliwa (Kiswahili / Kiingereza).
@@ -85,7 +86,7 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - Rangi za brand (kutoka logo): bluu #000EB4, njano #FDD401, nyeupe, nyeusi.
 - Git: kazi kwenye branch, kisha PR kwenda main.
 - Usalama: OWASP Top 10; hakuna secrets kwenye code; test data ni ya kubuni tu, kamwe data halisi.
-- Mkataba: library yoyote ya nje inahitaji idhini ya maandishi ya mteja; GPL/AGPL marufuku; SBOM itunzwe.
+- Libraries: tumia zenye leseni huru (MIT, BSD, Apache); epuka GPL/AGPL.
 - Epuka: backdoors, kill-switches, admin za siri, telemetry isiyotangazwa.
 
 ## ✅ Hali ilivyo sasa

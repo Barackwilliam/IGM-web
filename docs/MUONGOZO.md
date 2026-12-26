@@ -41,7 +41,6 @@ Haya yanategemea watu wengine na yanaweza kuchelewesha kazi hata code ikiwa taya
 - **Google Play:** akaunti ya *organization*. Inahitaji D-U-N-S number, ambayo inaweza kuchukua wiki kadhaa. Akaunti binafsi mpya inalazimika kufanya closed test ya watu 12 kwa siku 14 mfululizo.
 - **SMS:** provider na sender ID.
 - **Domain, Render na Supabase.**
-- **Idhini ya maandishi** ya orodha ya open-source libraries.
 
 ## 4. Muundo wa mfumo
 
@@ -95,14 +94,14 @@ Sheria za biashara zinaandikwa mara moja kwenye `services.py` ya kila app. Web n
 
 **Usalama**
 - MFA kwa staff, rate limiting kwenye login na OTP, HTTPS pekee, secrets kwenye environment variables.
-- Dependencies zinakaguliwa kwa vulnerabilities na leseni; SBOM inasasishwa.
+- Dependencies zinakaguliwa kwa vulnerabilities na leseni.
 
 **Kazi imekamilika pale tu ambapo:**
 1. Inafanya kazi mwanzo hadi mwisho kwenye staging, kwenye simu na desktop.
 2. Ina tests, pamoja na za ruhusa na makosa, na CI imepita.
 3. Vitendo muhimu vinaandikwa kwenye audit log.
 4. `CLAUDE.md` imesasishwa.
-5. Mteja ameikubali kwa maandishi (kwa milestones).
+5. Mteja ameiona kwenye demo na kuikubali (kwa hatua kubwa).
 
 ## 6. Jinsi tunavyofanya kazi
 
