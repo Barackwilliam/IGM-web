@@ -65,6 +65,8 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 backend/config/     # settings (base, dev, test, production), urls, healthz
 backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
 backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
+backend/sellers/    # Shop, uthibitisho (NIDA/TIN); mtiririko wote uko services.py; ukaguzi wa staff admin.py
+backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
 ```
@@ -77,6 +79,8 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
+# Baada ya kuongeza maandishi ya UI (inahitaji gettext):
+python manage.py makemessages -l sw --ignore=.venv && python manage.py compilemessages --ignore=.venv
 ```
 
 ## 🔑 Environment variables
@@ -98,10 +102,16 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Django 5.2 LTS (sio 6.x), kwa sababu ina support hadi 2028.
 - Simu (+255...) ndiyo utambulisho mkuu wa user na email ni hiari, kwa sababu wateja wengi wanatumia simu.
 - Role moja kwa kila user; ADMIN pekee ndiye superuser (database inalazimisha). Akaunti zinazimwa, hazifutwi.
+- Usajili wa muuzaji ni mfupi (jina, simu, email, password), kwa sababu mchakato mrefu unawakimbiza; NIDA inaombwa anapoomba idhini ya duka.
+- Muuzaji ana duka moja, la rejareja au jumla. Jumla = kiwango cha chini kwa kila bidhaa; quotations ni baadaye.
+- Anaandaa duka na bidhaa zikiwa zimefichwa wakati anasubiri idhini.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
-- Lugha ya UI: bado haijaamuliwa (Kiswahili / Kiingereza).
+- Lugha ya UI: Kiingereza ni default, na Kiswahili. Maandishi yote ya UI yapite kwenye gettext.
+- Ushirikiano: eleza mpango na umwachie William maamuzi kabla ya code; andika sehemu ndogo; onyesha na ueleze code baada ya hapo.
+- Code: safi na rahisi kusoma, functions fupi, comments pale tu sababu haionekani, hakuna kitu cha "baadaye".
+- Sheria za biashara zinakaa kwenye `services.py` ya app.
 - Muundo: mobile-first, ufanye kazi kwenye internet ya polepole.
 - Rangi za brand (kutoka logo): bluu #000EB4, njano #FDD401, nyeupe, nyeusi.
 - Git: kazi kwenye branch, kisha PR kwenda main.
@@ -114,6 +124,7 @@ Imekamilika:
 - Nyaraka za mteja zimesomwa; mteja amelipa malipo ya awali.
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
+- Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
 
 Inaendelea:
 - Wiki 1: requirements specification.

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 
 class AuditLogQuerySet(models.QuerySet):
@@ -19,24 +20,24 @@ class AuditLog(models.Model):
     # Tupu = mfumo wenyewe (mfano webhook ya malipo).
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        verbose_name="aliyefanya",
+        verbose_name=_("actor"),
         null=True,
         blank=True,
         on_delete=models.PROTECT,
         related_name="+",
     )
-    action = models.CharField("kitendo", max_length=64, db_index=True)
-    target_type = models.CharField("aina ya kitu", max_length=64)
-    target_id = models.CharField("id ya kitu", max_length=64)
-    data = models.JSONField("maelezo", default=dict, blank=True)
-    ip_address = models.GenericIPAddressField("IP", null=True, blank=True)
-    created_at = models.DateTimeField("muda", auto_now_add=True, db_index=True)
+    action = models.CharField(_("action"), max_length=64, db_index=True)
+    target_type = models.CharField(_("target type"), max_length=64)
+    target_id = models.CharField(_("target ID"), max_length=64)
+    data = models.JSONField(_("details"), default=dict, blank=True)
+    ip_address = models.GenericIPAddressField(_("IP address"), null=True, blank=True)
+    created_at = models.DateTimeField(_("time"), auto_now_add=True, db_index=True)
 
     objects = AuditLogQuerySet.as_manager()
 
     class Meta:
-        verbose_name = "kumbukumbu"
-        verbose_name_plural = "kumbukumbu"
+        verbose_name = _("audit entry")
+        verbose_name_plural = _("audit entries")
         ordering = ["-created_at", "-id"]
         indexes = [models.Index(fields=["target_type", "target_id"], name="audit_target_idx")]
 

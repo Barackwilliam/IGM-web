@@ -1,5 +1,6 @@
 from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
+from django.utils.translation import gettext_lazy as _
 
 from .models import User
 
@@ -11,7 +12,7 @@ class PhoneOrEmailAuthenticationForm(AdminAuthenticationForm):
         username = self.fields["username"]
         username.max_length = 254
         username.widget.attrs["maxlength"] = 254
-        username.label = "Simu au email"
+        username.label = _("Phone or email")
 
 
 class UserCreateForm(AdminUserCreationForm):

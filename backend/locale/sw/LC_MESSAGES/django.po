@@ -1,0 +1,265 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: IGM\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 01:52+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: JamiiTek\n"
+"Language-Team: Swahili\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: accounts/admin.py:25
+msgid "Personal info"
+msgstr "Taarifa binafsi"
+
+#: accounts/admin.py:26
+msgid "Permissions"
+msgstr "Ruhusa"
+
+#: accounts/admin.py:27
+msgid "Dates"
+msgstr "Tarehe"
+
+#: accounts/apps.py:7
+msgid "Accounts"
+msgstr "Akaunti"
+
+#: accounts/forms.py:15
+msgid "Phone or email"
+msgstr "Simu au email"
+
+#: accounts/models.py:12
+msgid "Customer"
+msgstr "Mteja"
+
+#: accounts/models.py:13
+msgid "Seller"
+msgstr "Muuzaji"
+
+#: accounts/models.py:14
+msgid "IGM staff"
+msgstr "Staff wa IGM"
+
+#: accounts/models.py:15
+msgid "Administrator"
+msgstr "Msimamizi mkuu"
+
+#: accounts/models.py:38 sellers/admin.py:66
+msgid "phone"
+msgstr "simu"
+
+#: accounts/models.py:39 sellers/admin.py:70
+msgid "email"
+msgstr "email"
+
+#: accounts/models.py:40
+msgid "full name"
+msgstr "jina kamili"
+
+#: accounts/models.py:41
+msgid "role"
+msgstr "wadhifa"
+
+#: accounts/models.py:42
+msgid "active"
+msgstr "hai"
+
+#: accounts/models.py:43
+msgid "phone verified at"
+msgstr "simu ilithibitishwa"
+
+#: accounts/models.py:44
+msgid "date joined"
+msgstr "alijiunga"
+
+#: accounts/models.py:53
+msgid "user"
+msgstr "mtumiaji"
+
+#: accounts/models.py:54
+msgid "users"
+msgstr "watumiaji"
+
+#: accounts/models.py:59
+msgid "This email is already in use."
+msgstr "Email hii tayari inatumika."
+
+#: accounts/phone.py:19
+msgid "Enter a valid Tanzanian phone number, e.g. 0712 345 678."
+msgstr "Weka namba sahihi ya simu ya Tanzania, mfano 0712 345 678."
+
+#: audit/apps.py:7
+msgid "Audit log"
+msgstr "Kumbukumbu za vitendo"
+
+#: audit/models.py:23
+msgid "actor"
+msgstr "aliyefanya"
+
+#: audit/models.py:29
+msgid "action"
+msgstr "kitendo"
+
+#: audit/models.py:30
+msgid "target type"
+msgstr "aina ya kitu"
+
+#: audit/models.py:31
+msgid "target ID"
+msgstr "ID ya kitu"
+
+#: audit/models.py:32
+msgid "details"
+msgstr "maelezo"
+
+#: audit/models.py:33
+msgid "IP address"
+msgstr "anwani ya IP"
+
+#: audit/models.py:34
+msgid "time"
+msgstr "muda"
+
+#: audit/models.py:39
+msgid "audit entry"
+msgstr "kumbukumbu"
+
+#: audit/models.py:40
+msgid "audit entries"
+msgstr "kumbukumbu"
+
+#: config/urls.py:11
+msgid "Administration"
+msgstr "Usimamizi"
+
+#: sellers/admin.py:13
+msgid "Decision"
+msgstr "Uamuzi"
+
+#: sellers/admin.py:14
+msgid "Approve"
+msgstr "Kubali"
+
+#: sellers/admin.py:14
+msgid "Reject"
+msgstr "Kataa"
+
+#: sellers/admin.py:25 sellers/services.py:75
+msgid "Tell the seller why the shop was rejected."
+msgstr "Mweleze muuzaji kwa nini duka limekataliwa."
+
+#: sellers/admin.py:74 sellers/models.py:59
+msgid "national ID (NIDA)"
+msgstr "namba ya NIDA"
+
+#: sellers/admin.py:78 sellers/models.py:64
+msgid "TIN"
+msgstr "TIN"
+
+#: sellers/apps.py:7
+msgid "Sellers"
+msgstr "Wauzaji"
+
+#: sellers/models.py:12
+msgid "Retail"
+msgstr "Rejareja"
+
+#: sellers/models.py:13
+msgid "Wholesale"
+msgstr "Jumla"
+
+#: sellers/models.py:16
+msgid "Draft"
+msgstr "Rasimu"
+
+#: sellers/models.py:17
+msgid "Waiting for review"
+msgstr "Linasubiri kukaguliwa"
+
+#: sellers/models.py:18
+msgid "Approved"
+msgstr "Limekubaliwa"
+
+#: sellers/models.py:19
+msgid "Rejected"
+msgstr "Limekataliwa"
+
+#: sellers/models.py:25
+msgid "owner"
+msgstr "mmiliki"
+
+#: sellers/models.py:27
+msgid "shop name"
+msgstr "jina la duka"
+
+#: sellers/models.py:28
+msgid "shop type"
+msgstr "aina ya duka"
+
+#: sellers/models.py:29
+msgid "region"
+msgstr "mkoa"
+
+#: sellers/models.py:30
+msgid "description"
+msgstr "maelezo"
+
+#: sellers/models.py:33
+msgid "status"
+msgstr "hali"
+
+#: sellers/models.py:35
+msgid "rejection reason"
+msgstr "sababu ya kukataliwa"
+
+#: sellers/models.py:36
+msgid "submitted at"
+msgstr "liliombewa idhini"
+
+#: sellers/models.py:37
+msgid "created at"
+msgstr "liliundwa"
+
+#: sellers/models.py:40
+msgid "shop"
+msgstr "duka"
+
+#: sellers/models.py:41
+msgid "shops"
+msgstr "maduka"
+
+#: sellers/models.py:46
+msgid "This shop name is already taken."
+msgstr "Jina hili la duka tayari linatumika."
+
+#: sellers/models.py:61
+msgid "A NIDA number has 20 digits."
+msgstr "Namba ya NIDA ina tarakimu 20."
+
+#: sellers/models.py:67
+msgid "A TIN has 9 digits."
+msgstr "TIN ina tarakimu 9."
+
+#: sellers/models.py:71
+msgid "seller verification"
+msgstr "uthibitisho wa muuzaji"
+
+#: sellers/models.py:72
+msgid "seller verifications"
+msgstr "uthibitisho wa wauzaji"
+
+#: sellers/services.py:17
+msgid "Enter your email address."
+msgstr "Weka email yako."
+
+#: sellers/services.py:89
+msgid "This is not possible while the shop is in its current status."
+msgstr "Hili haliwezekani kwa hali ya sasa ya duka."

@@ -2,6 +2,7 @@ import re
 
 from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 _TZ_MOBILE = re.compile(r"(?:\+?255|0)?([67]\d{8})", re.ASCII)
 
@@ -15,7 +16,7 @@ def normalize_phone(value):
     match = _TZ_MOBILE.fullmatch(compact)
     if not match:
         raise ValidationError(
-            "Weka namba sahihi ya simu ya Tanzania, mfano 0712 345 678.", code="invalid_phone"
+            _("Enter a valid Tanzanian phone number, e.g. 0712 345 678."), code="invalid_phone"
         )
     return f"+255{match[1]}"
 

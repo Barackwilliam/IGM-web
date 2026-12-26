@@ -3,15 +3,16 @@ from django.contrib.auth.models import PermissionsMixin
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from .phone import PhoneField, normalize_phone
 
 
 class Role(models.TextChoices):
-    CUSTOMER = "customer", "Mteja"
-    SELLER = "seller", "Muuzaji"
-    STAFF = "staff", "Staff wa IGM"
-    ADMIN = "admin", "Admin wa mfumo"
+    CUSTOMER = "customer", _("Customer")
+    SELLER = "seller", _("Seller")
+    STAFF = "staff", _("IGM staff")
+    ADMIN = "admin", _("Administrator")
 
 
 class UserManager(BaseUserManager):
@@ -34,13 +35,13 @@ class UserManager(BaseUserManager):
 class User(AbstractBaseUser, PermissionsMixin):
     """Mtumiaji yeyote wa IGM. Simu ndiyo utambulisho mkuu; email ni hiari."""
 
-    phone = PhoneField("simu", max_length=16, unique=True)
-    email = models.EmailField("email", null=True, blank=True)  # noqa: DJ001 (unique ikiwepo)
-    full_name = models.CharField("jina kamili", max_length=150)
-    role = models.CharField("role", max_length=16, choices=Role, default=Role.CUSTOMER)
-    is_active = models.BooleanField("hai", default=True)
-    phone_verified_at = models.DateTimeField("simu ilithibitishwa", null=True, blank=True)
-    date_joined = models.DateTimeField("alijiunga", default=timezone.now, editable=False)
+    phone = PhoneField(_("phone"), max_length=16, unique=True)
+    email = models.EmailField(_("email"), null=True, blank=True)  # noqa: DJ001 (unique ikiwepo)
+    full_name = models.CharField(_("full name"), max_length=150)
+    role = models.CharField(_("role"), max_length=16, choices=Role, default=Role.CUSTOMER)
+    is_active = models.BooleanField(_("active"), default=True)
+    phone_verified_at = models.DateTimeField(_("phone verified at"), null=True, blank=True)
+    date_joined = models.DateTimeField(_("date joined"), default=timezone.now, editable=False)
 
     objects = UserManager()
 
@@ -49,13 +50,13 @@ class User(AbstractBaseUser, PermissionsMixin):
     REQUIRED_FIELDS = ["full_name"]
 
     class Meta:
-        verbose_name = "mtumiaji"
-        verbose_name_plural = "watumiaji"
+        verbose_name = _("user")
+        verbose_name_plural = _("users")
         constraints = [
             models.UniqueConstraint(
                 Lower("email"),
                 name="user_email_unique_ci",
-                violation_error_message="Email hii tayari inatumika.",
+                violation_error_message=_("This email is already in use."),
             ),
             models.CheckConstraint(
                 condition=models.Q(role__in=Role.values), name="user_role_valid"

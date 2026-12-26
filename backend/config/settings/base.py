@@ -22,6 +22,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "audit",
     "accounts",
+    "sellers",
 ]
 
 MIDDLEWARE = [
@@ -68,8 +69,8 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-LANGUAGE_CODE = "sw"
-LANGUAGES = [("sw", "Kiswahili"), ("en", "English")]
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("sw", "Kiswahili")]
 LOCALE_PATHS = [BASE_DIR / "locale"]
 TIME_ZONE = "Africa/Dar_es_Salaam"
 USE_I18N = True

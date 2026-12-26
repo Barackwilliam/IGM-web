@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.db import transaction
+from django.utils.translation import gettext_lazy as _
 
 from audit.services import record
 
@@ -21,9 +22,9 @@ class UserAdmin(DjangoUserAdmin):
     readonly_fields = ("last_login", "date_joined", "phone_verified_at")
     fieldsets = (
         (None, {"fields": ("phone", "password")}),
-        ("Taarifa", {"fields": ("full_name", "email", "phone_verified_at")}),
-        ("Ruhusa", {"fields": ("role", "is_active", "groups", "user_permissions")}),
-        ("Tarehe", {"fields": ("last_login", "date_joined")}),
+        (_("Personal info"), {"fields": ("full_name", "email", "phone_verified_at")}),
+        (_("Permissions"), {"fields": ("role", "is_active", "groups", "user_permissions")}),
+        (_("Dates"), {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = (
         (
