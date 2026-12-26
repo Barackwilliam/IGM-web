@@ -49,12 +49,16 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Mfumo: gateway moja (mobile money + kadi), historia ya kila order, proof of delivery, deni kwa kila muuzaji.
 - Vifaa: website na Android app.
 - Baadaye: iOS, AI assistants, akaunti za delivery partners, B2B, nchi nyingine.
-- ⚠️ Mipaka hii bado inagongana na mkataba na maelekezo ya mteja (angalia Bugs/Migongano).
+- Scope ya toleo la kwanza inafuata proposal.
 
 ## 🛠️ Tech stack
-BADO HAIJAKUBALIWA. Usianze code kabla stack haijakubaliwa.
-Pendekezo: Django + Django REST Framework, PostgreSQL, Django templates + HTMX + Tailwind (web),
-Flutter (Android sasa, iOS baadaye), Render (hosting). Modular monolith, hakuna microservices.
+- Backend: Python, Django (+ Django REST Framework kwa API ya app)
+- Web: Django templates + HTMX + Tailwind
+- Mobile: Flutter (Android sasa, iOS baadaye)
+- Database: Supabase (Postgres)
+- Hosting: Render
+- Auth: Django (pendekezo; Supabase inatumika kama database)
+- Muundo: modular monolith, hakuna microservices
 
 ## 📁 Muundo wa project
 Bado hakuna code.
@@ -79,28 +83,26 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - Rangi za brand (kutoka logo): bluu #000EB4, njano #FDD401, nyeupe, nyeusi.
 - Git: kazi kwenye branch, kisha PR kwenda main.
 - Usalama: OWASP Top 10; hakuna secrets kwenye code; test data ni ya kubuni tu, kamwe data halisi.
-- Mkataba (rasimu): library yoyote ya nje inahitaji idhini ya maandishi ya mteja; GPL/AGPL marufuku; SBOM itunzwe.
+- Mkataba: library yoyote ya nje inahitaji idhini ya maandishi ya mteja; GPL/AGPL marufuku; SBOM itunzwe.
 - Epuka: backdoors, kill-switches, admin za siri, telemetry isiyotangazwa.
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- Nyaraka za mteja zimesomwa (maelekezo, proposal, rasimu ya mkataba).
+- Nyaraka za mteja zimesomwa; mteja amelipa malipo ya awali.
+- Tech stack imekubaliwa.
 
 Inaendelea:
-- Kukubaliana scope na mkataba na mteja. Hakuna code.
+- Kuanza ujenzi. Hakuna code bado.
 
-## 🐛 Bugs zinazojulikana / Migongano ya kutatua
-- Repo iko kwenye akaunti binafsi; mkataba unataka iwe chini ya IGM.
-- Scope: mkataba unajumuisha iOS, AI na moduli zote; proposal inaziweka baadaye. Proposal yenyewe inasema
-  "features zote za document yako" na pia inazitaja AI kwenye summary.
-- Malipo: proposal ina awamu 40/30/30; mkataba unalipa baada ya kukubali milestones ambazo hazijaandikwa.
-- Mkataba unataja milestones, warranty period, notice, Schedule C na Schedule D ambazo hazipo.
+## 🐛 Bugs zinazojulikana
+- Hakuna.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Kubaliana na mteja lini repo itahamishiwa IGM.
-2. Rekebisha mkataba (scope, milestones, schedules) na upitiwe na mwanasheria kabla ya kusaini.
-3. Kubali tech stack.
-4. Wiki 1: requirements specification. Wiki 2: system design na screen designs (idhini ya mteja kabla ya code).
-5. Wiki 3-7: development. Wiki 8: testing. Siku 30 baadaye: maintenance na Google Play.
+1. Msingi wa Django: settings (dev/production), custom user na roles, muunganiko wa database.
+2. Models za msingi: seller, store, product, order, payment.
+3. Web: catalogue, cart, checkout; dashboard za muuzaji na admin.
+4. API, kisha app ya Flutter.
+5. Kuchagua payment gateway na SMS provider.
+6. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-26 (Claude ataisasisha kila update).
