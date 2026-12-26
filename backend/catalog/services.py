@@ -7,7 +7,10 @@ from django.utils.translation import gettext as _
 
 from approval.services import submit
 
-from .models import Product, ProductVariant
+from .images import prepare_image
+from .models import Product, ProductImage, ProductVariant
+
+MAX_IMAGES = 6
 
 
 @transaction.atomic
@@ -32,23 +35,23 @@ def create_product(shop, *, category, name, description, variants, min_order_qua
 @transaction.atomic
 def edit_product(product, *, category, name, description):
     """Bidhaa iliyokubaliwa inarudi kwenye ukaguzi, ili isigeuzwe kuwa kitu kingine."""
-    product = Product.objects.select_for_update().get(pk=product.pk)
+    product = _lock(product.pk)
     new = {"category": category, "name": name.strip(), "description": description.strip()}
     if all(getattr(product, field) == value for field, value in new.items()):
         return product
 
     for field, value in new.items():
         setattr(product, field, value)
-    if product.status in (Product.Status.APPROVED, Product.Status.PENDING):
-        product.status = Product.Status.PENDING
-        product.submitted_at = timezone.now()
     _save(product)
+    _review_again(product)
     return product
 
 
 def submit_product(product):
     if product.shop.status != product.shop.Status.APPROVED:
         raise ValidationError(_("Your shop must be approved first."))
+    if not product.images.exists():
+        raise ValidationError(_("Add at least one photo."))
     return submit(product, actor=product.shop.owner)
 
 
@@ -75,10 +78,70 @@ def set_price_and_stock(variant, *, price, stock):
 
 @transaction.atomic
 def remove_variant(variant):
-    product = Product.objects.select_for_update().get(pk=variant.product_id)
+    product = _lock(variant.product_id)
     if product.variants.count() == 1:
         raise ValidationError(_("A product needs at least one option."))
     variant.delete()
+
+
+@transaction.atomic
+def add_image(product, upload):
+    product = _lock(product.pk)
+    last = product.images.last()
+    if product.images.count() >= MAX_IMAGES:
+        raise ValidationError(_("A product can have up to 6 photos."))
+
+    full, thumbnail = prepare_image(upload)
+    image = ProductImage.objects.create(
+        product=product,
+        image=full,
+        thumbnail=thumbnail,
+        position=last.position + 1 if last else 1,
+    )
+    _review_again(product)
+    return image
+
+
+@transaction.atomic
+def remove_image(image):
+    product = _lock(image.product_id)
+    if _is_submitted(product) and product.images.count() == 1:
+        raise ValidationError(_("Add another photo before removing this one."))
+    image.delete()
+    transaction.on_commit(lambda: _delete_files(image))
+    _review_again(product)
+
+
+@transaction.atomic
+def order_images(product, image_ids):
+    """Panga picha upya. Hakuna picha mpya, kwa hiyo hakuna ukaguzi mpya."""
+    product = _lock(product.pk)
+    images = {image.pk: image for image in product.images.all()}
+    if sorted(image_ids) != sorted(images):
+        raise ValidationError(_("The photos have changed. Reload the page."))
+    for position, image_id in enumerate(image_ids, start=1):
+        images[image_id].position = position
+    ProductImage.objects.bulk_update(images.values(), ["position"])
+
+
+def _lock(product_id):
+    return Product.objects.select_for_update().get(pk=product_id)
+
+
+def _is_submitted(product):
+    return product.status in (Product.Status.PENDING, Product.Status.APPROVED)
+
+
+def _review_again(product):
+    if _is_submitted(product):
+        product.status = Product.Status.PENDING
+        product.submitted_at = timezone.now()
+        product.save(update_fields=["status", "submitted_at"])
+
+
+def _delete_files(image):
+    image.image.delete(save=False)
+    image.thumbnail.delete(save=False)
 
 
 def _save(item):

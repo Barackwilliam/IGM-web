@@ -37,4 +37,5 @@ jobs:
       - run: ruff format --check .
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
-      - run: pip-audit -r requirements.txt
+      # CVE-2026-137940: ImageMath + TIFF tu; hatutumii zote mbili. Ondoa Pillow ikitoa marekebisho.
+      - run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940

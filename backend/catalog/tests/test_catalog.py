@@ -10,6 +10,7 @@ from accounts.models import Role, User
 from approval.services import approve, reject
 from catalog.models import Category, Product
 from catalog.services import (
+    add_image,
     add_variant,
     create_product,
     edit_product,
@@ -18,6 +19,7 @@ from catalog.services import (
     set_price_and_stock,
     submit_product,
 )
+from catalog.tests.photos import photo
 from sellers.services import open_shop, submit_for_review
 
 NIDA = "19900101123451234512"
@@ -50,9 +52,14 @@ class CatalogTestCase(TestCase):
             **extra,
         )
 
+    def new_product_with_photo(self):
+        product = self.new_product()
+        add_image(product, photo())
+        return product
+
     def approved_product(self):
         self.approve_shop()
-        return approve(submit_product(self.new_product()), self.staff)
+        return approve(submit_product(self.new_product_with_photo()), self.staff)
 
     def edit(self, product, **changes):
         details = {"category": self.clothes, "name": "T-shirt", "description": "Pamba safi"}
@@ -117,11 +124,11 @@ class VisibilityTests(CatalogTestCase):
 
     def test_shop_must_be_approved_before_submitting(self):
         with self.assertRaises(ValidationError):
-            submit_product(self.new_product())
+            submit_product(self.new_product_with_photo())
 
     def test_visible_only_after_approval(self):
         self.approve_shop()
-        product = submit_product(self.new_product())
+        product = submit_product(self.new_product_with_photo())
         self.assertVisible(False)
         approve(product, self.staff)
         self.assertVisible(True)
@@ -149,7 +156,9 @@ class VisibilityTests(CatalogTestCase):
 
     def test_editing_rejected_product_waits_for_seller_to_submit(self):
         self.approve_shop()
-        product = reject(submit_product(self.new_product()), self.staff, "Maelezo hayatoshi")
+        product = reject(
+            submit_product(self.new_product_with_photo()), self.staff, "Maelezo hayatoshi"
+        )
         product = self.edit(product, description="Pamba 100%, inafuliwa kwa mashine")
         self.assertEqual(product.status, Product.Status.REJECTED)
         self.assertEqual(submit_product(product).status, Product.Status.PENDING)
@@ -171,7 +180,7 @@ class AdminTests(CatalogTestCase):
     def setUp(self):
         super().setUp()
         self.approve_shop()
-        self.product = submit_product(self.new_product())
+        self.product = submit_product(self.new_product_with_photo())
         self.url = reverse("admin:catalog_product_change", args=[self.product.pk])
         self.client.force_login(self.staff)
 
@@ -183,6 +192,8 @@ class AdminTests(CatalogTestCase):
                 "version": version,
                 "variants-TOTAL_FORMS": 0,
                 "variants-INITIAL_FORMS": 0,
+                "images-TOTAL_FORMS": 0,
+                "images-INITIAL_FORMS": 0,
             },
         )
         self.product.refresh_from_db()

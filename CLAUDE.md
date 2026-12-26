@@ -68,7 +68,7 @@ backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
 backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
 backend/sellers/    # Shop, uthibitisho (NIDA/TIN)
-backend/catalog/    # Category, Product, ProductVariant; Product.objects.visible() = wanachoona wateja
+backend/catalog/    # Category, Product, ProductVariant, ProductImage; images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -82,8 +82,8 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
-# Baada ya kuongeza maandishi ya UI (inahitaji gettext):
-python manage.py makemessages -l sw --ignore=.venv --no-fuzzy-matching && python manage.py compilemessages --ignore=.venv
+# Baada ya kuongeza maandishi ya UI (inahitaji gettext; kagua zilizowekwa alama "fuzzy"):
+python manage.py makemessages -l sw --ignore=.venv && python manage.py compilemessages --ignore=.venv
 ```
 
 ## 🔑 Environment variables
@@ -111,6 +111,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Bei na stock ziko kwenye variant (size/rangi); kila bidhaa ina angalau variant moja.
 - Kila bidhaa inakaguliwa na IGM. Bei, stock, size/rangi na kiwango cha chini ni huru; jina, maelezo, category au picha vikibadilika inarudi kwenye ukaguzi na kufichwa.
 - Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
+- Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
@@ -132,21 +133,23 @@ Imekamilika:
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
-- Bidhaa sehemu ya 1: categories, bidhaa, variants, ukaguzi wa staff.
+- Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
 
 Inaendelea:
-- Bidhaa sehemu ya 2 (picha), kisha ya 3 (AI ya muuzaji).
+- AI ya muuzaji.
 
 ## 🐛 Bugs zinazojulikana
-- Hakuna.
+- Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
+- Pillow 13.0.0 ina CVE-2026-137940 (haitugusi: hatutumii ImageMath wala TIFF). Ikitoka fix, sasisha na uondoe `--ignore-vuln` kwenye CI.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
-1. Bidhaa: picha 1-6 (Pillow, Supabase Storage), kisha AI ya muuzaji (kuchagua provider na gharama zake).
-2. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
-3. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
-4. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-5. Wiki 2: database design na screens kwa idhini ya mteja.
-6. Kubaliana na mteja lini repo itahamishiwa IGM.
+1. AI ya muuzaji: kuchagua provider na gharama zake, kisha kuijenga.
+2. Supabase Storage kwa picha (LAZIMA kabla ya online).
+3. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
+4. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
+5. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
+6. Wiki 2: database design na screens kwa idhini ya mteja.
+7. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).

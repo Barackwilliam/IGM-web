@@ -109,3 +109,20 @@ class ProductVariant(models.Model):
 
     def __str__(self):
         return " / ".join(filter(None, [self.size, self.color])) or self.product.name
+
+
+class ProductImage(models.Model):
+    """Ya kwanza kwenye mpangilio ndiyo picha kuu ya bidhaa."""
+
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
+    image = models.ImageField(_("photo"), upload_to="products/")
+    thumbnail = models.ImageField(_("small photo"), upload_to="products/thumbnails/")
+    position = models.PositiveSmallIntegerField(_("position"))
+
+    class Meta:
+        verbose_name = _("photo")
+        verbose_name_plural = _("photos")
+        ordering = ["position", "id"]
+
+    def __str__(self):
+        return f"{self.product} #{self.position}"

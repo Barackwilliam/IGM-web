@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:09+0300\n"
+"POT-Creation-Date: 2026-12-27 02:55+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -189,9 +189,25 @@ msgstr "kumbukumbu"
 msgid "audit entries"
 msgstr "kumbukumbu"
 
+#: catalog/admin.py:40 catalog/models.py:118 catalog/models.py:123
+msgid "photo"
+msgstr "picha"
+
 #: catalog/apps.py:7
 msgid "Catalogue"
 msgstr "Bidhaa na categories"
+
+#: catalog/images.py:29
+msgid "The photo is too large. The limit is 10 MB."
+msgstr "Picha ni kubwa mno. Kikomo ni 10 MB."
+
+#: catalog/images.py:33
+msgid "The photo has too many pixels. Use a smaller one."
+msgstr "Picha ina pixels nyingi mno. Tumia ndogo zaidi."
+
+#: catalog/images.py:37
+msgid "This photo cannot be read. Use JPG, PNG or WebP."
+msgstr "Picha hii haisomeki. Tumia JPG, PNG au WebP."
 
 #: catalog/models.py:12
 msgid "name (English)"
@@ -281,19 +297,47 @@ msgstr "machaguo"
 msgid "This size and colour already exists."
 msgstr "Size na rangi hii tayari ipo."
 
-#: catalog/services.py:17
+#: catalog/models.py:119
+msgid "small photo"
+msgstr "picha ndogo"
+
+#: catalog/models.py:120
+msgid "position"
+msgstr "nafasi"
+
+#: catalog/models.py:124
+msgid "photos"
+msgstr "picha"
+
+#: catalog/services.py:20
 msgid "Add a price and stock."
 msgstr "Weka bei na stock."
 
-#: catalog/services.py:51
+#: catalog/services.py:52
 msgid "Your shop must be approved first."
 msgstr "Duka lako lazima likubaliwe kwanza."
 
-#: catalog/services.py:80
+#: catalog/services.py:54
+msgid "Add at least one photo."
+msgstr "Weka angalau picha moja."
+
+#: catalog/services.py:83
 msgid "A product needs at least one option."
 msgstr "Bidhaa inahitaji angalau chaguo moja."
 
-#: config/urls.py:11
+#: catalog/services.py:92
+msgid "A product can have up to 6 photos."
+msgstr "Bidhaa inaweza kuwa na picha hadi 6."
+
+#: catalog/services.py:109
+msgid "Add another photo before removing this one."
+msgstr "Weka picha nyingine kabla ya kuondoa hii."
+
+#: catalog/services.py:121
+msgid "The photos have changed. Reload the page."
+msgstr "Picha zimebadilika. Fungua ukurasa upya."
+
+#: config/urls.py:13
 msgid "Administration"
 msgstr "Usimamizi"
 
