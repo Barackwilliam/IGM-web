@@ -48,7 +48,8 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Admin: kuidhinisha wauzaji na bidhaa, orders, disputes, refunds (kwa idhini), ripoti.
 - Mfumo: gateway moja (mobile money + kadi), historia ya kila order, proof of delivery, deni kwa kila muuzaji.
 - Vifaa: website na Android app.
-- Baadaye: iOS, AI assistants, akaunti za delivery partners, B2B, nchi nyingine.
+- AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
+- Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
 - Scope ya toleo la kwanza inafuata proposal.
 
 ## 🛠️ Tech stack
@@ -65,7 +66,9 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 backend/config/     # settings (base, dev, test, production), urls, healthz
 backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
 backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
-backend/sellers/    # Shop, uthibitisho (NIDA/TIN); mtiririko wote uko services.py; ukaguzi wa staff admin.py
+backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
+backend/sellers/    # Shop, uthibitisho (NIDA/TIN)
+backend/catalog/    # Category, Product, ProductVariant; Product.objects.visible() = wanachoona wateja
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -80,7 +83,7 @@ python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
 # Baada ya kuongeza maandishi ya UI (inahitaji gettext):
-python manage.py makemessages -l sw --ignore=.venv && python manage.py compilemessages --ignore=.venv
+python manage.py makemessages -l sw --ignore=.venv --no-fuzzy-matching && python manage.py compilemessages --ignore=.venv
 ```
 
 ## 🔑 Environment variables
@@ -105,6 +108,10 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Usajili wa muuzaji ni mfupi (jina, simu, email, password), kwa sababu mchakato mrefu unawakimbiza; NIDA inaombwa anapoomba idhini ya duka.
 - Muuzaji ana duka moja, la rejareja au jumla. Jumla = kiwango cha chini kwa kila bidhaa; quotations ni baadaye.
 - Anaandaa duka na bidhaa zikiwa zimefichwa wakati anasubiri idhini.
+- Bei na stock ziko kwenye variant (size/rangi); kila bidhaa ina angalau variant moja.
+- Kila bidhaa inakaguliwa na IGM. Bei, stock, size/rangi na kiwango cha chini ni huru; jina, maelezo, category au picha vikibadilika inarudi kwenye ukaguzi na kufichwa.
+- Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
+- Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -125,20 +132,21 @@ Imekamilika:
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
+- Bidhaa sehemu ya 1: categories, bidhaa, variants, ukaguzi wa staff.
 
 Inaendelea:
-- Wiki 1: requirements specification.
+- Bidhaa sehemu ya 2 (picha), kisha ya 3 (AI ya muuzaji).
 
 ## 🐛 Bugs zinazojulikana
 - Hakuna.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
-1. Wiki 1: requirements specification.
+1. Bidhaa: picha 1-6 (Pillow, Supabase Storage), kisha AI ya muuzaji (kuchagua provider na gharama zake).
 2. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
 3. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
 4. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
 5. Wiki 2: database design na screens kwa idhini ya mteja.
 6. Kubaliana na mteja lini repo itahamishiwa IGM.
 
-Ilisasishwa mwisho: 2026-12-26 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).

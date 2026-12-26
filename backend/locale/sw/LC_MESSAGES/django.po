@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 01:52+0300\n"
+"POT-Creation-Date: 2026-12-27 02:09+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -16,6 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
 #: accounts/admin.py:25
 msgid "Personal info"
 msgstr "Taarifa binafsi"
@@ -52,11 +53,11 @@ msgstr "Staff wa IGM"
 msgid "Administrator"
 msgstr "Msimamizi mkuu"
 
-#: accounts/models.py:38 sellers/admin.py:66
+#: accounts/models.py:38 sellers/admin.py:19
 msgid "phone"
 msgstr "simu"
 
-#: accounts/models.py:39 sellers/admin.py:70
+#: accounts/models.py:39 sellers/admin.py:23
 msgid "email"
 msgstr "email"
 
@@ -95,6 +96,58 @@ msgstr "Email hii tayari inatumika."
 #: accounts/phone.py:19
 msgid "Enter a valid Tanzanian phone number, e.g. 0712 345 678."
 msgstr "Weka namba sahihi ya simu ya Tanzania, mfano 0712 345 678."
+
+#: approval/admin.py:14
+msgid "Decision"
+msgstr "Uamuzi"
+
+#: approval/admin.py:15
+msgid "Approve"
+msgstr "Kubali"
+
+#: approval/admin.py:15
+msgid "Reject"
+msgstr "Kataa"
+
+#: approval/admin.py:30
+msgid "The seller changed this while you were reviewing. Reload the page."
+msgstr "Muuzaji amebadilisha taarifa wakati unakagua. Fungua ukurasa upya."
+
+#: approval/admin.py:33 approval/services.py:41
+msgid "Tell the seller the reason for rejecting."
+msgstr "Mweleze muuzaji sababu ya kukataa."
+
+#: approval/models.py:9
+msgid "Draft"
+msgstr "Rasimu"
+
+#: approval/models.py:10
+msgid "Waiting for review"
+msgstr "Inasubiri kukaguliwa"
+
+#: approval/models.py:11
+msgid "Approved"
+msgstr "Imekubaliwa"
+
+#: approval/models.py:12
+msgid "Rejected"
+msgstr "Imekataliwa"
+
+#: approval/models.py:15
+msgid "status"
+msgstr "hali"
+
+#: approval/models.py:17
+msgid "rejection reason"
+msgstr "sababu ya kukataliwa"
+
+#: approval/models.py:18
+msgid "submitted at"
+msgstr "iliombewa idhini"
+
+#: approval/services.py:55
+msgid "This is not possible in the current status."
+msgstr "Hili haliwezekani kwa hali ya sasa."
 
 #: audit/apps.py:7
 msgid "Audit log"
@@ -136,31 +189,119 @@ msgstr "kumbukumbu"
 msgid "audit entries"
 msgstr "kumbukumbu"
 
+#: catalog/apps.py:7
+msgid "Catalogue"
+msgstr "Bidhaa na categories"
+
+#: catalog/models.py:12
+msgid "name (English)"
+msgstr "jina (Kiingereza)"
+
+#: catalog/models.py:13
+msgid "name (Swahili)"
+msgstr "jina (Kiswahili)"
+
+#: catalog/models.py:20
+msgid "parent category"
+msgstr "category ya juu"
+
+#: catalog/models.py:24 catalog/models.py:61
+msgid "category"
+msgstr "category"
+
+#: catalog/models.py:25
+msgid "categories"
+msgstr "categories"
+
+#: catalog/models.py:42
+msgid "A category cannot be inside itself."
+msgstr "Category haiwezi kuwa ndani yake yenyewe."
+
+#: catalog/models.py:58 sellers/models.py:31
+msgid "shop"
+msgstr "duka"
+
+#: catalog/models.py:63
+msgid "product name"
+msgstr "jina la bidhaa"
+
+#: catalog/models.py:64 sellers/models.py:26
+msgid "description"
+msgstr "maelezo"
+
+#: catalog/models.py:65
+msgid "minimum order quantity"
+msgstr "kiwango cha chini cha kuagiza"
+
+#: catalog/models.py:66 sellers/models.py:28
+msgid "created at"
+msgstr "iliundwa"
+
+#: catalog/models.py:71
+msgid "product"
+msgstr "bidhaa"
+
+#: catalog/models.py:72
+msgid "products"
+msgstr "bidhaa"
+
+#: catalog/models.py:79
+msgid "Retail shops sell from one item."
+msgstr "Maduka ya rejareja yanauza kuanzia kipande kimoja."
+
+#: catalog/models.py:82
+msgid "Wholesale shops sell from two items or more."
+msgstr "Maduka ya jumla yanauza kuanzia vipande viwili au zaidi."
+
+#: catalog/models.py:90
+msgid "size"
+msgstr "size"
+
+#: catalog/models.py:91
+msgid "colour"
+msgstr "rangi"
+
+#: catalog/models.py:93
+msgid "price (TSh)"
+msgstr "bei (TSh)"
+
+#: catalog/models.py:95
+msgid "stock"
+msgstr "stock"
+
+#: catalog/models.py:98
+msgid "option"
+msgstr "chaguo"
+
+#: catalog/models.py:99
+msgid "options"
+msgstr "machaguo"
+
+#: catalog/models.py:105
+msgid "This size and colour already exists."
+msgstr "Size na rangi hii tayari ipo."
+
+#: catalog/services.py:17
+msgid "Add a price and stock."
+msgstr "Weka bei na stock."
+
+#: catalog/services.py:51
+msgid "Your shop must be approved first."
+msgstr "Duka lako lazima likubaliwe kwanza."
+
+#: catalog/services.py:80
+msgid "A product needs at least one option."
+msgstr "Bidhaa inahitaji angalau chaguo moja."
+
 #: config/urls.py:11
 msgid "Administration"
 msgstr "Usimamizi"
 
-#: sellers/admin.py:13
-msgid "Decision"
-msgstr "Uamuzi"
-
-#: sellers/admin.py:14
-msgid "Approve"
-msgstr "Kubali"
-
-#: sellers/admin.py:14
-msgid "Reject"
-msgstr "Kataa"
-
-#: sellers/admin.py:25 sellers/services.py:75
-msgid "Tell the seller why the shop was rejected."
-msgstr "Mweleze muuzaji kwa nini duka limekataliwa."
-
-#: sellers/admin.py:74 sellers/models.py:59
+#: sellers/admin.py:27 sellers/models.py:50
 msgid "national ID (NIDA)"
 msgstr "namba ya NIDA"
 
-#: sellers/admin.py:78 sellers/models.py:64
+#: sellers/admin.py:31 sellers/models.py:55
 msgid "TIN"
 msgstr "TIN"
 
@@ -168,98 +309,54 @@ msgstr "TIN"
 msgid "Sellers"
 msgstr "Wauzaji"
 
-#: sellers/models.py:12
+#: sellers/models.py:14
 msgid "Retail"
 msgstr "Rejareja"
 
-#: sellers/models.py:13
+#: sellers/models.py:15
 msgid "Wholesale"
 msgstr "Jumla"
 
-#: sellers/models.py:16
-msgid "Draft"
-msgstr "Rasimu"
-
-#: sellers/models.py:17
-msgid "Waiting for review"
-msgstr "Linasubiri kukaguliwa"
-
-#: sellers/models.py:18
-msgid "Approved"
-msgstr "Limekubaliwa"
-
-#: sellers/models.py:19
-msgid "Rejected"
-msgstr "Limekataliwa"
-
-#: sellers/models.py:25
+#: sellers/models.py:21
 msgid "owner"
 msgstr "mmiliki"
 
-#: sellers/models.py:27
+#: sellers/models.py:23
 msgid "shop name"
 msgstr "jina la duka"
 
-#: sellers/models.py:28
+#: sellers/models.py:24
 msgid "shop type"
 msgstr "aina ya duka"
 
-#: sellers/models.py:29
+#: sellers/models.py:25
 msgid "region"
 msgstr "mkoa"
 
-#: sellers/models.py:30
-msgid "description"
-msgstr "maelezo"
-
-#: sellers/models.py:33
-msgid "status"
-msgstr "hali"
-
-#: sellers/models.py:35
-msgid "rejection reason"
-msgstr "sababu ya kukataliwa"
-
-#: sellers/models.py:36
-msgid "submitted at"
-msgstr "liliombewa idhini"
-
-#: sellers/models.py:37
-msgid "created at"
-msgstr "liliundwa"
-
-#: sellers/models.py:40
-msgid "shop"
-msgstr "duka"
-
-#: sellers/models.py:41
+#: sellers/models.py:32
 msgid "shops"
 msgstr "maduka"
 
-#: sellers/models.py:46
+#: sellers/models.py:37
 msgid "This shop name is already taken."
 msgstr "Jina hili la duka tayari linatumika."
 
-#: sellers/models.py:61
+#: sellers/models.py:52
 msgid "A NIDA number has 20 digits."
 msgstr "Namba ya NIDA ina tarakimu 20."
 
-#: sellers/models.py:67
+#: sellers/models.py:58
 msgid "A TIN has 9 digits."
 msgstr "TIN ina tarakimu 9."
 
-#: sellers/models.py:71
+#: sellers/models.py:62
 msgid "seller verification"
 msgstr "uthibitisho wa muuzaji"
 
-#: sellers/models.py:72
+#: sellers/models.py:63
 msgid "seller verifications"
 msgstr "uthibitisho wa wauzaji"
 
-#: sellers/services.py:17
+#: sellers/services.py:16
 msgid "Enter your email address."
 msgstr "Weka email yako."
-
-#: sellers/services.py:89
-msgid "This is not possible while the shop is in its current status."
-msgstr "Hili haliwezekani kwa hali ya sasa ya duka."

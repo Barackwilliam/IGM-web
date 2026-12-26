@@ -4,19 +4,15 @@ from django.db import models
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
 
+from approval.models import NeedsApproval
+
 from .regions import Region
 
 
-class Shop(models.Model):
+class Shop(NeedsApproval):
     class Type(models.TextChoices):
         RETAIL = "retail", _("Retail")
         WHOLESALE = "wholesale", _("Wholesale")
-
-    class Status(models.TextChoices):
-        DRAFT = "draft", _("Draft")
-        PENDING = "pending", _("Waiting for review")
-        APPROVED = "approved", _("Approved")
-        REJECTED = "rejected", _("Rejected")
 
     owner = models.OneToOneField(
         settings.AUTH_USER_MODEL,
@@ -29,11 +25,6 @@ class Shop(models.Model):
     region = models.CharField(_("region"), max_length=32, choices=Region)
     description = models.TextField(_("description"), max_length=1000, blank=True)
 
-    status = models.CharField(
-        _("status"), max_length=16, choices=Status, default=Status.DRAFT, editable=False
-    )
-    rejection_reason = models.TextField(_("rejection reason"), max_length=500, blank=True)
-    submitted_at = models.DateTimeField(_("submitted at"), null=True, editable=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:

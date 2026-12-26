@@ -3,15 +3,10 @@ from django.test import TestCase
 from django.urls import reverse
 
 from accounts.models import Role, User
+from approval.services import approve, reject
 from audit.models import AuditLog
 from sellers.models import Shop
-from sellers.services import (
-    approve_shop,
-    open_shop,
-    register_seller,
-    reject_shop,
-    submit_for_review,
-)
+from sellers.services import open_shop, register_seller, submit_for_review
 
 PASSWORD = "Siri-ya-majaribio-1"
 NIDA = "19900101-12345-12345-12"
@@ -88,11 +83,11 @@ class ReviewTests(SellerTestCase):
         self.assertEqual(shop.status, Shop.Status.PENDING)
         self.assertEqual(shop.verification.national_id, "19900101123451234512")
 
-        self.assertEqual(approve_shop(shop, self.staff).status, Shop.Status.APPROVED)
+        self.assertEqual(approve(shop, self.staff).status, Shop.Status.APPROVED)
         self.assertEqual(AuditLog.objects.get(action="shop.approved").actor, self.staff)
 
     def test_rejected_shop_can_be_submitted_again(self):
-        shop = reject_shop(self.pending_shop(), self.staff, "NIDA haisomeki")
+        shop = reject(self.pending_shop(), self.staff, "NIDA haisomeki")
         self.assertEqual(shop.rejection_reason, "NIDA haisomeki")
 
         shop = submit_for_review(shop, national_id=NIDA, tin="123-456-789")
@@ -108,17 +103,17 @@ class ReviewTests(SellerTestCase):
 
     def test_shop_is_decided_once(self):
         shop = self.pending_shop()
-        approve_shop(shop, self.staff)
+        approve(shop, self.staff)
         with self.assertRaises(ValidationError):
-            reject_shop(shop, self.staff, "Nimebadili mawazo")
+            reject(shop, self.staff, "Nimebadili mawazo")
 
     def test_draft_cannot_be_approved(self):
         with self.assertRaises(ValidationError):
-            approve_shop(self.open_shop(), self.staff)
+            approve(self.open_shop(), self.staff)
 
     def test_seller_cannot_approve(self):
         with self.assertRaises(PermissionDenied):
-            approve_shop(self.pending_shop(), self.seller)
+            approve(self.pending_shop(), self.seller)
 
 
 class AdminReviewTests(SellerTestCase):
@@ -129,7 +124,8 @@ class AdminReviewTests(SellerTestCase):
         self.client.force_login(self.staff)
 
     def status_after(self, **data):
-        self.client.post(self.url, data)
+        version = self.shop.submitted_at.isoformat()
+        self.client.post(self.url, {"version": version, **data})
         self.shop.refresh_from_db()
         return self.shop.status
 
