@@ -61,7 +61,8 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Muundo: modular monolith, hakuna microservices
 
 ## 📁 Muundo wa project
-Bado hakuna code.
+Bado hakuna code. Muundo uliopangwa: `docs/MUONGOZO.md` sehemu ya 4.
+docs/        # nyaraka za project
 
 ## ▶️ Jinsi ya ku-run
 Bado hakuna.
@@ -76,6 +77,7 @@ Bado hakuna. Majina tu yataandikwa hapa; values hazikai kwenye git.
 - Malipo na callbacks ni idempotent, kuzuia order au malipo mara mbili.
 - Refund, payout, kubadili bank details na kusimamisha akaunti lazima ziidhinishwe na binadamu (AI haiamui).
 - MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
+- Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
 
 ## 📐 Conventions
 - Lugha ya UI: bado haijaamuliwa (Kiswahili / Kiingereza).
@@ -98,11 +100,11 @@ Inaendelea:
 - Hakuna.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Msingi wa Django: settings (dev/production), custom user na roles, muunganiko wa database.
-2. Models za msingi: seller, store, product, order, payment.
-3. Web: catalogue, cart, checkout; dashboard za muuzaji na admin.
-4. API, kisha app ya Flutter.
-5. Kuchagua payment gateway na SMS provider.
-6. Kubaliana na mteja lini repo itahamishiwa IGM.
+Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
+1. Wiki 1: requirements specification + msingi wa Django (settings, custom user, roles, tests, CI).
+2. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
+3. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
+4. Wiki 2: database design na screens kwa idhini ya mteja.
+5. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-26 (Claude ataisasisha kila update).
