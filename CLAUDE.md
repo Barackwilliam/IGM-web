@@ -90,14 +90,14 @@ Inaendelea:
 - Kukubaliana scope na mkataba na mteja. Hakuna code.
 
 ## 🐛 Bugs zinazojulikana / Migongano ya kutatua
-- Repo ni PUBLIC na iko kwenye akaunti binafsi; mkataba unataka repo private chini ya IGM.
+- Repo iko kwenye akaunti binafsi; mkataba unataka iwe chini ya IGM.
 - Scope: mkataba unajumuisha iOS, AI na moduli zote; proposal inaziweka baadaye. Proposal yenyewe inasema
   "features zote za document yako" na pia inazitaja AI kwenye summary.
 - Malipo: proposal ina awamu 40/30/30; mkataba unalipa baada ya kukubali milestones ambazo hazijaandikwa.
 - Mkataba unataja milestones, warranty period, notice, Schedule C na Schedule D ambazo hazipo.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
-1. Fanya repo private, kisha push.
+1. Kubaliana na mteja lini repo itahamishiwa IGM.
 2. Rekebisha mkataba (scope, milestones, schedules) na upitiwe na mwanasheria kabla ya kusaini.
 3. Kubali tech stack.
 4. Wiki 1: requirements specification. Wiki 2: system design na screen designs (idhini ya mteja kabla ya code).
