@@ -50,7 +50,8 @@ backend/            Django
   sellers/          maombi, uthibitisho, maduka
   catalog/          categories, bidhaa, picha, stock
   orders/           cart, checkout, orders, historia ya status
-  payments/         gateway adapters, malipo, refunds, ledger, payouts
+  payments/         gateway adapters, malipo, refunds, payouts
+  ledger/           daftari la pesa
   delivery/         usafirishaji, proof of delivery
   support/          malalamiko, returns, disputes
   notifications/    SMS na email adapters

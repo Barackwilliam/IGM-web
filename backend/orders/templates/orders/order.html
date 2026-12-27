@@ -33,6 +33,7 @@
       </div>
       {% include "orders/_progress.html" %}
       {% if part.cancel_reason %}<p>{{ part.get_cancel_reason_display }}</p>{% endif %}
+      {% if part.status == "cancelled" and order.paid_at %}<p class="font-semibold">{% blocktranslate with amount=part.total|tsh %}IGM will return {{ amount }} to you.{% endblocktranslate %}</p>{% endif %}
       {% include "orders/_delivery.html" %}
       <ul class="flex flex-col gap-3">
         {% for item in part.items.all %}
@@ -57,6 +58,7 @@
     <span class="text-xl font-extrabold">{% translate "Total" %}</span>
     <span class="text-3xl font-extrabold tracking-tighter">{{ order.total|tsh }}</span>
   </p>
+  {% if money_held %}<p class="note">{% translate "IGM holds your money until you confirm that you received your products." %}</p>{% endif %}
   <section class="note">
     <h2 class="text-[15px] font-bold tracking-normal">{% translate "Deliver to" %}</h2>
     <p class="wrap-anywhere">{{ order.recipient }}, {{ order.phone }}<br>{{ order.street }}{% if order.landmark %}, {{ order.landmark }}{% endif %}, {{ order.get_region_display }}</p>

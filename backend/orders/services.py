@@ -11,9 +11,10 @@ from django.utils.translation import gettext as _
 
 from audit.services import record
 from catalog.models import Product, ProductVariant
+from ledger import services as ledger
 
 from .attention import staff_can_complete
-from .models import Cart, CartItem, Order, OrderItem, ShopOrder, StatusChange
+from .models import Cart, CartItem, Commission, Order, OrderItem, ShopOrder, StatusChange
 from .summary import summarize
 
 Status = ShopOrder.Status
@@ -29,6 +30,11 @@ NEXT_STATUSES = {
     Status.ON_THE_WAY: {Status.DELIVERED, Status.PROBLEM},
     Status.DELIVERED: {Status.COMPLETED, Status.PROBLEM},
     Status.PROBLEM: {Status.COMPLETED},
+}
+MONEY_MOVES = {
+    Status.PAID: ledger.hold,
+    Status.COMPLETED: ledger.release,
+    Status.CANCELLED: ledger.owe_customer,
 }
 
 
@@ -52,8 +58,9 @@ def place_order(customer, address, *, checkout_key, seen_total):
         pay_before=timezone.now() + PAY_WITHIN,
         **address.details,
     )
+    commission = Commission.current()
     for group in summary.groups:
-        _add_shop_order(order, group)
+        _add_shop_order(order, group, commission)
     cart.items.all().delete()
     cart.region = address.region
     cart.save()
@@ -133,7 +140,7 @@ def cancel_part(shop_order, actor, reason):
 
 @transaction.atomic
 def confirm_received(shop_order, customer):
-    """Mteja amepokea: hapa ndipo pesa ya duka itakapoachiliwa."""
+    """Mteja amepokea: hapa ndipo pesa ya duka inaachiliwa."""
     shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
     if shop_order.status == Status.COMPLETED:
         return
@@ -168,6 +175,8 @@ def change_status(shop_order, new_status, actor=None, note="", **details):
         setattr(shop_order, field, value)
     shop_order.save(update_fields=["status", "status_since", *details])
     _record_step(shop_order, old_status, actor, note)
+    if new_status in MONEY_MOVES:
+        MONEY_MOVES[new_status](shop_order)
 
 
 @transaction.atomic
@@ -208,9 +217,12 @@ def _check(summary, customer, seen_total):
         raise ValidationError(_("The total has changed. Check it, then order again."))
 
 
-def _add_shop_order(order, group):
+def _add_shop_order(order, group, commission):
     shop_order = ShopOrder.objects.create(
-        order=order, shop=group.shop, delivery_price=group.delivery
+        order=order,
+        shop=group.shop,
+        delivery_price=group.delivery,
+        commission=commission.on(sum(line.total for line in group.lines)),
     )
     _record_step(shop_order, "", order.customer)
     for line in group.lines:

@@ -34,6 +34,7 @@
         <a href="{% url 'orders:shop_list' %}" class="button">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</a>
       {% endif %}
     {% endwith %}
+    {% if shop.status == "approved" %}<a href="{% url 'ledger:shop' %}" class="button button-soft">{% translate "Your money" %}</a>{% endif %}
     {% if shop.status == "rejected" %}
       <p class="note"><strong>IGM:</strong> {{ shop.rejection_reason }}</p>
     {% elif shop.status == "pending" %}

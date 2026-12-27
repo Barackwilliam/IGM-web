@@ -1,6 +1,8 @@
+from decimal import ROUND_HALF_UP, Decimal
+
 from django.conf import settings
 from django.core.files.storage import storages
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
@@ -122,6 +124,8 @@ class ShopOrder(models.Model):
         Status.DELIVERED,
         Status.COMPLETED,
     ]
+    # Imelipiwa, na IGM bado inashikilia pesa yake.
+    HELD_STATUSES = [*STEPS[:-1], Status.PROBLEM]
 
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="shop_orders")
     shop = models.ForeignKey(Shop, on_delete=models.PROTECT, related_name="orders")
@@ -129,6 +133,10 @@ class ShopOrder(models.Model):
         _("status"), max_length=20, choices=Status, default=Status.AWAITING_PAYMENT, db_index=True
     )
     delivery_price = models.DecimalField(_("delivery (TSh)"), max_digits=12, decimal_places=2)
+    # Nakala ya siku ya kuagiza: asilimia ikibadilika baadaye haigusi order hii.
+    commission = models.DecimalField(
+        _("IGM's commission (TSh)"), max_digits=12, decimal_places=2, default=0
+    )
     carrier = models.CharField(_("who carries it?"), max_length=100, blank=True)
     carrier_contact = models.CharField(_("phone or tracking number"), max_length=60, blank=True)
     status_since = models.DateTimeField(_("since"), default=timezone.now, editable=False)
@@ -158,6 +166,14 @@ class ShopOrder(models.Model):
     @property
     def products_total(self):
         return sum(item.total for item in self.items.all())
+
+    @property
+    def total(self):
+        return self.products_total + self.delivery_price
+
+    @property
+    def shop_share(self):
+        return self.total - self.commission
 
     @property
     def progress(self):
@@ -214,8 +230,23 @@ class StatusChange(AppendOnlyModel):
         return f"{self.shop_order}: {self.to_status}"
 
 
-class Deadlines(models.Model):
-    """Muda kabla ya order kuhesabika imechelewa. Mstari mmoja, IGM wanaubadilisha."""
+class OnlyRow(models.Model):
+    """Mpangilio wa jukwaa zima: una mstari mmoja tu."""
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def current(cls):
+        return cls.objects.first() or cls()
+
+
+class Deadlines(OnlyRow):
+    """Muda kabla ya order kuhesabika imechelewa. IGM wanaubadilisha."""
 
     accept_hours = models.PositiveSmallIntegerField(
         _("hours to accept, from payment"), default=24, validators=[MinValueValidator(1)]
@@ -237,10 +268,26 @@ class Deadlines(models.Model):
     def __str__(self):
         return str(_("Order deadlines"))
 
-    def save(self, *args, **kwargs):
-        self.pk = 1
-        super().save(*args, **kwargs)
 
-    @classmethod
-    def current(cls):
-        return cls.objects.first() or cls()
+class Commission(OnlyRow):
+    """Sehemu ya IGM kwenye bei ya bidhaa. Haikatwi kwenye delivery."""
+
+    percent = models.DecimalField(
+        _("percent of the products' price"),
+        max_digits=4,
+        decimal_places=2,
+        default=0,
+        validators=[MinValueValidator(0), MaxValueValidator(50)],
+        help_text=_("Applies to new orders only."),
+    )
+
+    class Meta:
+        verbose_name = _("commission")
+        verbose_name_plural = _("commission")
+
+    def __str__(self):
+        return f"{self.percent}%"
+
+    def on(self, amount):
+        """Shilingi kamili: hakuna senti kwenye mobile money."""
+        return (amount * self.percent / 100).quantize(Decimal(1), ROUND_HALF_UP)

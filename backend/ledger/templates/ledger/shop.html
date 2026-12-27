@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Your money" %}{% endblock %}
+{% block heading %}{% translate "Your money" %}{% endblock %}
+
+{% block content %}
+  <section class="flex flex-col gap-1 rounded-[28px] bg-brand p-5 text-white">
+    <h2 class="text-[15px] font-semibold tracking-normal">{% translate "Ready to be paid to you" %}</h2>
+    <p class="text-4xl font-extrabold tracking-tighter">{{ ready|tsh }}</p>
+  </section>
+  <section class="flex flex-col gap-1 rounded-[28px] bg-sun p-5">
+    <h2 class="text-[15px] font-semibold tracking-normal">{% translate "Held by IGM" %}</h2>
+    <p class="text-3xl font-extrabold tracking-tighter">{{ held|tsh }}</p>
+    <p>{% translate "It becomes yours when the customer confirms that they received the order." %}</p>
+  </section>
+
+  <h2>{% translate "Sales" %}</h2>
+  <ul class="flex flex-col gap-3">
+    {% for part in page %}
+      <li>
+        <a href="{% url 'orders:shop_order' part.order.number %}" class="flex flex-col gap-1 rounded-3xl bg-surface p-4 font-normal text-ink no-underline">
+          <span class="flex items-baseline justify-between gap-3">
+            <span class="font-bold">{{ part.order.number }}</span>
+            <span class="flex-none text-lg font-extrabold tracking-tight {% if part.status == 'cancelled' %}text-muted line-through{% endif %}">{{ part.shop_share|tsh }}</span>
+          </span>
+          <span class="flex justify-between gap-3 text-sm text-muted">
+            <span>{{ part.order.paid_at|date:"j M, H:i" }}</span>
+            <span>{% if part.status == "completed" %}{% translate "Yours" %}{% elif part.status == "cancelled" %}{% translate "Cancelled" %}{% else %}{% translate "Held" %}{% endif %}</span>
+          </span>
+        </a>
+      </li>
+    {% empty %}
+      <li class="note">{% translate "Your sales will appear here." %}</li>
+    {% endfor %}
+  </ul>
+  {% include "components/pages.html" with older=_("Next") newer=_("Previous") %}
+{% endblock %}
+{% block nav %}{% include "components/nav.html" with current="home" %}{% endblock %}

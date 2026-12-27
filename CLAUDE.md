@@ -72,6 +72,7 @@ backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekez
 backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
 backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), attention.py (zilizochelewa) + admin.py (staff)
 backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
+backend/ledger/     # daftari la pesa: Entry (kutoka akaunti -> kwenda akaunti, append-only), services.balances(), "Your money" ya muuzaji (/shop/money/)
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
 backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
@@ -150,7 +151,8 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Order inakuwa "Paid" kwa `mark_paid` tu, baada ya sisi kumuuliza provider; ujumbe wake unatufanya tuulize tu, hatuuamini.
 - Pesa isiyohitajika (order imefutwa, imelipwa mara mbili, kiasi si sahihi) inakuwa "review" na staff wanaamua. Majaribio 5 kwa order; kuanza kulipa kunashikilia bidhaa angalau dakika 5.
 - Provider anawekwa kwa `PAYMENT_PROVIDER` kwenye settings; production ni tupu (malipo yamefungwa) hadi gateway halisi iunganishwe.
-- Commission inakatwa kwenye bidhaa tu, sio delivery; asilimia inawekwa kwenye admin. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
+- Pesa inahama kwenye daftari ndani ya `change_status` tu: Paid = held, Completed = commission + ready, Cancelled = to_refund. Kosa linarekebishwa kwa mstari mpya.
+- Commission inakatwa kwenye bidhaa tu, sio delivery; Admin anaweka asilimia moja kwenye admin (default 0), na order inahifadhi nakala ya siku ya kuagiza. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
@@ -174,7 +176,7 @@ Imekamilika:
 - Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
 - Mteja: mwanzo, utafutaji wenye vichujio (mkoa, category, bei, aina ya duka, duka moja), na ukurasa wa bidhaa.
 - Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
-- Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff.
+- Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff. Daftari la pesa: muuzaji anaona zilizoshikiliwa na zilizo tayari, staff wanaona pesa yote iko wapi.
 - Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu.
 - Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
@@ -197,8 +199,8 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-9. Malipo, mpango umekubaliwa na William: (2) daftari la pesa, zilizoshikiliwa na commission; (3) matatizo (picha, majibu ya muuzaji) na refund, pamoja na uamuzi wa malipo ya "review"; (4) payout; (5) gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
-10. IGM watoe bei halisi za delivery za kila mkoa.
+9. Malipo, mpango umekubaliwa na William: (3) matatizo (picha, majibu ya muuzaji) na refund, pamoja na uamuzi wa malipo ya "review"; (4) payout; (5) gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
+10. IGM watoe bei halisi za delivery za kila mkoa na asilimia ya commission (LAZIMA kabla ya online).
 11. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).

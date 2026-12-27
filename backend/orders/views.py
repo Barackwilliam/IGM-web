@@ -163,6 +163,7 @@ def _show_order(request, number, failed=(None, None)):
         part.problem_form = failed_form if part.pk == failed_part else _problem_form(part.pk)
     context = {
         "order": order,
+        "money_held": any(part.status in ShopOrder.HELD_STATUSES for part in parts),
         "can_pay": bool(settings.PAYMENT_PROVIDER),
         "money_in_review": order.payments.filter(status="review").exists(),
         "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),

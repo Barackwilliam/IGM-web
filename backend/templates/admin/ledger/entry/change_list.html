@@ -1,0 +1,18 @@
+{% extends "admin/change_list.html" %}
+{% load i18n money %}
+
+{% block content %}
+  <div class="module">
+    <table>
+      <caption>{% translate "Where the money is now" %}</caption>
+      {% for label, amount in balances %}
+        <tr><th scope="row">{{ label }}</th><td style="text-align: right">{{ amount|tsh }}</td></tr>
+      {% endfor %}
+      <tr>
+        <th scope="row"><strong>{% translate "Total. It must match the money at the provider." %}</strong></th>
+        <td style="text-align: right"><strong>{{ from_customers|tsh }}</strong></td>
+      </tr>
+    </table>
+  </div>
+  {{ block.super }}
+{% endblock %}

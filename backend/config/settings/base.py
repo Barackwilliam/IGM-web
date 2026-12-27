@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     "delivery",
     "orders",
     "payments",
+    "ledger",
 ]
 
 MIDDLEWARE = [

@@ -29,6 +29,8 @@
       </li>
     {% endfor %}
     <li class="flex justify-between text-muted"><span>{% translate "Delivery" %}</span><span>{{ part.delivery_price|tsh }}</span></li>
+    {% if part.commission %}<li class="flex justify-between text-muted"><span>{% translate "IGM's commission" %}</span><span>&minus;{{ part.commission|tsh }}</span></li>{% endif %}
+    {% if part.status != "cancelled" %}<li class="flex items-baseline justify-between font-bold"><span>{% translate "You get" %}</span><span class="text-xl font-extrabold tracking-tight">{{ part.shop_share|tsh }}</span></li>{% endif %}
   </ul>
 
   {% if part.status == "cancelled" %}

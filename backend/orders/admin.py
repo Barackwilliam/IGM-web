@@ -14,7 +14,7 @@ from accounts.staff_admin import StaffAdmin
 from audit.services import record
 
 from .attention import LABELS, needing, staff_can_complete
-from .models import Deadlines, ShopOrder
+from .models import Commission, Deadlines, ShopOrder
 from .services import complete_by_staff
 
 
@@ -55,8 +55,8 @@ class ShopOrderAdmin(StaffAdmin):
     ordering = ["-order__id", "pk"]
     details = [
         "order", "status", "status_since", "shop", "shop_phone", "customer", "receiver", "products",
-        "delivery_price", "order_total", "paid_at", "carrier", "carrier_contact", "received_by",
-        "photo", "problem", "problem_details", "cancel_reason", "steps",
+        "delivery_price", "commission", "order_total", "paid_at", "carrier", "carrier_contact",
+        "received_by", "photo", "problem", "problem_details", "cancel_reason", "steps",
     ]  # fmt: skip
 
     def get_readonly_fields(self, request, obj=None):
@@ -134,12 +134,12 @@ class ShopOrderAdmin(StaffAdmin):
         return format_html_join("", "<div>{} {} ({}) {}</div>", rows)
 
 
-@admin.register(Deadlines)
-class DeadlinesAdmin(StaffAdmin):
+@admin.register(Deadlines, Commission)
+class OnlyRowAdmin(StaffAdmin):
     """Ni mpangilio wa jukwaa: staff wanaona, Admin pekee anabadilisha."""
 
     def has_add_permission(self, request):
-        return request.user.role == Role.ADMIN and not Deadlines.objects.exists()
+        return request.user.role == Role.ADMIN and not self.model.objects.exists()
 
     def has_change_permission(self, request, obj=None):
         return request.user.is_active and request.user.role == Role.ADMIN
@@ -147,6 +147,7 @@ class DeadlinesAdmin(StaffAdmin):
     def has_delete_permission(self, request, obj=None):
         return False
 
-    def save_model(self, request, deadlines, form, change):
-        super().save_model(request, deadlines, form, change)
-        record(request.user, "deadlines.saved", deadlines, form.cleaned_data, request)
+    def save_model(self, request, row, form, change):
+        super().save_model(request, row, form, change)
+        values = {name: str(value) for name, value in form.cleaned_data.items()}
+        record(request.user, f"{self.opts.model_name}.saved", row, values, request)

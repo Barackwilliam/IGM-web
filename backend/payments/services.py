@@ -8,6 +8,7 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from ledger.services import receive_unexpected
 from orders.services import hold_for_payment, mark_paid
 
 from .models import Payment
@@ -90,6 +91,7 @@ def _receive(payment, result):
     is_right = result.received == payment.amount and _pay_order(payment.order)
     if not is_right:
         logger.warning("Payment %s: money received but the order does not need it", payment)
+        receive_unexpected(payment)
     return _finish(payment, Status.PAID if is_right else Status.REVIEW)
 
 
