@@ -1,0 +1,35 @@
+{# Mteja anaweza kufanya nini kwenye sehemu ya duka hili, kulingana na hatua. #}
+{% load i18n %}
+{% if part.status == "problem" %}
+  <p>{% translate "IGM is looking at this problem and will contact you." %}</p>
+{% endif %}
+{% if part.status == "on_the_way" or part.status == "delivered" or part.status == "problem" %}
+  <details>
+    <summary class="button list-none">{% if part.status == "problem" %}{% translate "The problem is solved" %}{% else %}{% translate "I have received it" %}{% endif %}</summary>
+    <form method="post" action="{% url 'orders:received' order.number part.pk %}" class="flex flex-col gap-3 pt-3">
+      {% csrf_token %}
+      <p>{% translate "Check the product first. After you confirm, your money goes to the shop. If something is wrong, tell us before you confirm." %}</p>
+      <button class="button button-ink">{% translate "All is well, pay the shop" %}</button>
+    </form>
+  </details>
+{% endif %}
+{% if part.status == "on_the_way" or part.status == "delivered" %}
+  <details {% if part.problem_form.errors %}open{% endif %}>
+    <summary class="flex min-h-11 cursor-pointer items-center justify-center font-bold text-brand underline">{% translate "Something is wrong" %}</summary>
+    <form method="post" action="{% url 'orders:problem' order.number part.pk %}" class="flex flex-col gap-2.5 pt-2 [&_.field]:bg-white">
+      {% csrf_token %}
+      {% include "components/field.html" with field=part.problem_form.problem %}
+      {% include "components/field.html" with field=part.problem_form.problem_details %}
+      <button class="button button-soft">{% translate "Tell IGM" %}</button>
+    </form>
+  </details>
+{% elif part.status == "paid" or part.status == "accepted" %}
+  <details>
+    <summary class="flex min-h-11 cursor-pointer items-center justify-center font-bold text-brand underline">{% translate "Cancel this part" %}</summary>
+    <form method="post" action="{% url 'orders:cancel_part' order.number part.pk %}" class="flex flex-col gap-2.5 pt-2">
+      {% csrf_token %}
+      <p>{% translate "Only the products from this shop will be cancelled." %}</p>
+      <button class="button button-soft">{% translate "Yes, cancel" %}</button>
+    </form>
+  </details>
+{% endif %}

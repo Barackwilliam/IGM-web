@@ -6,7 +6,7 @@
 {% block heading %}{% translate "Orders" %}{% endblock %}
 
 {% block content %}
-  <nav aria-label="{% translate 'Orders' %}" class="flex gap-2">
+  <nav aria-label="{% translate 'Orders' %}" class="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
     {% for key, label in tabs %}
       <a href="?tab={{ key }}" {% if key == tab %}aria-current="page"{% endif %} class="chip">{{ label }}</a>
     {% endfor %}

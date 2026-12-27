@@ -1,0 +1,22 @@
+{# Imefika hatua ipi; kubonyeza kunaonyesha kila hatua na muda wake. #}
+{% load i18n %}
+{% if part.status != "awaiting_payment" %}
+  <details>
+    <summary class="flex min-h-11 cursor-pointer list-none flex-col justify-center gap-2 text-sm">
+      {% if part.progress %}
+        <span aria-hidden="true" class="flex gap-1.5">
+          {% for done in part.progress %}<span class="h-2 flex-1 rounded-full {% if done %}bg-brand{% else %}bg-brand/15{% endif %}"></span>{% endfor %}
+        </span>
+      {% endif %}
+      <span class="flex justify-between"><span class="text-muted">{{ part.status_since|date:"j M, H:i" }}</span><span class="font-bold text-brand underline">{% translate "All steps" %}</span></span>
+    </summary>
+    <ol class="flex flex-col gap-1 pt-1 text-[15px]">
+      {% for step in part.history.all %}
+        <li>
+          <span class="flex justify-between gap-3"><span class="font-semibold">{{ step.get_to_status_display }}</span><span class="flex-none text-muted">{{ step.created_at|date:"j M, H:i" }}</span></span>
+          {% if step.note %}<span class="wrap-anywhere">IGM: {{ step.note }}</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </details>
+{% endif %}

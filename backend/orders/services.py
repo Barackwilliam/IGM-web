@@ -3,14 +3,16 @@
 import secrets
 from datetime import timedelta
 
-from django.core.exceptions import ValidationError
+from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.db.models import F
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from audit.services import record
 from catalog.models import Product, ProductVariant
 
+from .attention import staff_can_complete
 from .models import Cart, CartItem, Order, OrderItem, ShopOrder, StatusChange
 from .summary import summarize
 
@@ -23,6 +25,9 @@ NEXT_STATUSES = {
     Status.PAID: {Status.ACCEPTED, Status.CANCELLED},
     Status.ACCEPTED: {Status.PACKED, Status.CANCELLED},
     Status.PACKED: {Status.ON_THE_WAY},
+    Status.ON_THE_WAY: {Status.DELIVERED, Status.PROBLEM},
+    Status.DELIVERED: {Status.COMPLETED, Status.PROBLEM},
+    Status.PROBLEM: {Status.COMPLETED},
 }
 
 
@@ -100,17 +105,45 @@ def advance(shop_order, new_status, actor, **details):
 
 
 @transaction.atomic
-def cancel_by_shop(shop_order, actor, reason):
-    """Stock inarudi, isipokuwa duka likisema bidhaa imeisha: isiuzwe tena kwa mwingine."""
+def cancel_part(shop_order, actor, reason):
+    """Duka au mteja anafuta sehemu iliyolipiwa.
+
+    Stock inarudi, isipokuwa duka likisema bidhaa imeisha: isiuzwe tena kwa mwingine.
+    """
     shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
     if shop_order.status == Status.CANCELLED:
         return
+    if shop_order.status == Status.AWAITING_PAYMENT:  # inafutwa order nzima: cancel_unpaid
+        raise ValidationError(_("This order cannot move to that step."))
     change_status(shop_order, Status.CANCELLED, actor, cancel_reason=reason)
     if reason != ShopOrder.CancelReason.SOLD_OUT:
         _return_stock([shop_order])
 
 
-def change_status(shop_order, new_status, actor=None, **details):
+@transaction.atomic
+def confirm_received(shop_order, customer):
+    """Mteja amepokea: hapa ndipo pesa ya duka itakapoachiliwa."""
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if shop_order.status == Status.COMPLETED:
+        return
+    if shop_order.status == Status.ON_THE_WAY:  # duka halijaandika kuwa imefika
+        change_status(shop_order, Status.DELIVERED, customer)
+    change_status(shop_order, Status.COMPLETED, customer)
+
+
+@transaction.atomic
+def complete_by_staff(shop_order, staff, note):
+    """Uamuzi wa IGM pale mteja asipothibitisha, au tatizo likiisha."""
+    if not (staff.is_active and staff.is_staff):
+        raise PermissionDenied
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if not staff_can_complete(shop_order):
+        raise ValidationError(_("This order is not waiting for a decision."))
+    change_status(shop_order, Status.COMPLETED, staff, note=note)
+    record(staff, "order.completed_by_staff", shop_order, {"note": note})
+
+
+def change_status(shop_order, new_status, actor=None, note="", **details):
     """Njia pekee ya kubadili hatua. Iite ukiwa umefunga `shop_order` (select_for_update).
 
     `details` ni taarifa zinazohifadhiwa pamoja na hatua, mfano nani anabeba mzigo.
@@ -119,10 +152,11 @@ def change_status(shop_order, new_status, actor=None, **details):
     if new_status not in NEXT_STATUSES.get(old_status, ()):
         raise ValidationError(_("This order cannot move to that step."))
     shop_order.status = new_status
+    shop_order.status_since = timezone.now()
     for field, value in details.items():
         setattr(shop_order, field, value)
-    shop_order.save(update_fields=["status", *details])
-    _record_step(shop_order, old_status, actor)
+    shop_order.save(update_fields=["status", "status_since", *details])
+    _record_step(shop_order, old_status, actor, note)
 
 
 @transaction.atomic
@@ -170,9 +204,13 @@ def _add_shop_order(order, group):
         ProductVariant.objects.filter(pk=variant.pk).update(stock=F("stock") - quantity)
 
 
-def _record_step(shop_order, old_status, actor):
+def _record_step(shop_order, old_status, actor, note=""):
     StatusChange.objects.create(
-        shop_order=shop_order, from_status=old_status, to_status=shop_order.status, actor=actor
+        shop_order=shop_order,
+        from_status=old_status,
+        to_status=shop_order.status,
+        actor=actor,
+        note=note,
     )
 
 

@@ -12,15 +12,16 @@ from django.views.decorators.http import require_POST, require_safe
 
 from sellers.decorators import shop_required
 
-from .forms import CancelForm, SendForm
+from .forms import CancelForm, DeliverForm, SendForm
 from .models import ShopOrder
-from .services import advance, cancel_by_shop
+from .services import advance, cancel_part
 
 PER_PAGE = 20
 Status = ShopOrder.Status
 TABS = {
     "to_do": (gettext_lazy("To do"), [Status.PAID, Status.ACCEPTED, Status.PACKED]),
-    "sent": (gettext_lazy("Sent"), [Status.ON_THE_WAY]),
+    "sent": (gettext_lazy("Sent"), [Status.ON_THE_WAY, Status.DELIVERED, Status.PROBLEM]),
+    "completed": (gettext_lazy("Completed"), [Status.COMPLETED]),
     "cancelled": (gettext_lazy("Cancelled"), [Status.CANCELLED]),
 }
 
@@ -74,6 +75,16 @@ def send_page(request, shop, number):
 
 @require_POST
 @shop_required
+def deliver_page(request, shop, number):
+    part = _find(shop, number)
+    form = DeliverForm(request.POST, request.FILES)
+    if not form.is_valid():
+        return _show(request, part, deliver_form=form)
+    return _advance(request, part, Status.DELIVERED, **form.cleaned_data)
+
+
+@require_POST
+@shop_required
 def cancel_page(request, shop, number):
     part = _find(shop, number)
     form = CancelForm(request.POST)
@@ -81,7 +92,7 @@ def cancel_page(request, shop, number):
         return _show(request, part, cancel_form=form)
     reason = form.cleaned_data["reason"]
     try:
-        cancel_by_shop(part, request.user, reason)
+        cancel_part(part, request.user, reason)
     except ValidationError as error:
         messages.error(request, error.message)
     else:
@@ -105,15 +116,16 @@ def _paid_parts(shop):
 
 
 def _find(shop, number):
-    parts = _paid_parts(shop).prefetch_related("items__variant__product__images")
+    parts = _paid_parts(shop).prefetch_related("items__variant__product__images", "history")
     return get_object_or_404(parts, order__number=number)
 
 
-def _show(request, part, send_form=None, cancel_form=None):
+def _show(request, part, send_form=None, deliver_form=None, cancel_form=None):
     context = {
         "part": part,
         "order": part.order,
         "send_form": send_form or SendForm(),
+        "deliver_form": deliver_form or DeliverForm(),
         "cancel_form": cancel_form or CancelForm(),
         "can_cancel": part.status in (Status.PAID, Status.ACCEPTED),
     }

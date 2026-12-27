@@ -17,7 +17,7 @@
             </span>
             <span class="text-sm text-muted">{{ order.created_at|date:"j M Y, H:i" }}</span>
             {% for part in order.shop_orders.all %}
-              <span class="flex justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span><span class="flex-none font-semibold">{{ part.get_status_display }}</span></span>
+              <span class="flex justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span><span class="flex-none font-semibold">{% if part.status == "delivered" %}<span class="text-brand">{% translate "Did you receive it?" %}</span>{% else %}{{ part.get_status_display }}{% endif %}</span></span>
             {% endfor %}
           </a>
         </li>

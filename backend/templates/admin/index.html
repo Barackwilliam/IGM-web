@@ -1,0 +1,18 @@
+{% extends "admin/index.html" %}
+{% load i18n staff %}
+
+{% block content %}
+  {% waiting_for_staff as waiting %}
+  <div class="module">
+    <table style="width: 100%">
+      <caption>{% translate "Waiting for you" %}</caption>
+      {% for label, count, url in waiting %}
+        <tr>
+          <th scope="row"><a href="{{ url }}">{{ label }}</a></th>
+          <td style="text-align: right">{% if count %}<strong>{{ count }}</strong>{% else %}0{% endif %}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ block.super }}
+{% endblock %}

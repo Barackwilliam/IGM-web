@@ -15,6 +15,7 @@
 
 {% block body %}
 <main class="sheet">
+  {% include "components/messages.html" %}
   {% if awaiting %}
     <p class="note">{% blocktranslate with time=order.pay_before|time:"H:i" %}Your products are held until {{ time }}. Paying online is not ready yet.{% endblocktranslate %}</p>
   {% endif %}
@@ -25,8 +26,9 @@
         <h2 class="min-w-0 text-[17px] font-bold wrap-anywhere">{{ part.shop.name }}</h2>
         <span class="status flex-none bg-white">{{ part.get_status_display }}</span>
       </div>
+      {% include "orders/_progress.html" %}
       {% if part.cancel_reason %}<p>{{ part.get_cancel_reason_display }}</p>{% endif %}
-      {% if part.carrier %}<p class="wrap-anywhere">{% translate "Carried by" %} {{ part.carrier }}, {{ part.carrier_contact }}</p>{% endif %}
+      {% include "orders/_delivery.html" %}
       <ul class="flex flex-col gap-3">
         {% for item in part.items.all %}
           <li class="flex items-center gap-3">
@@ -42,6 +44,7 @@
         {% endfor %}
       </ul>
       <p class="flex justify-between text-muted"><span>{% translate "Delivery" %}</span><span>{{ part.delivery_price|tsh }}</span></p>
+      {% include "orders/_customer_actions.html" %}
     </section>
   {% endfor %}
 

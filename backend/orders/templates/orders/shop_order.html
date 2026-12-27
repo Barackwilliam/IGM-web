@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n money %}
+{% load i18n money static %}
 
 {% block title %}{% translate "Order" %} {{ order.number }}{% endblock %}
 {% block header %}
@@ -13,6 +13,8 @@
 {% endblock %}
 
 {% block content %}
+  {% include "orders/_progress.html" %}
+  {% if part.carrier or part.problem %}<section class="note flex flex-col gap-2">{% include "orders/_delivery.html" %}</section>{% endif %}
   <ul class="flex flex-col gap-3 rounded-[28px] bg-surface p-4">
     {% for item in part.items.all %}
       <li class="flex items-center gap-3">
@@ -58,7 +60,19 @@
       <p class="text-center text-sm text-muted">{% translate "The customer will see who carries it." %}</p>
     </form>
   {% elif part.status == "on_the_way" %}
-    <p class="note wrap-anywhere">{% translate "Carried by" %} {{ part.carrier }}, {{ part.carrier_contact }}</p>
+    <form method="post" action="{% url 'orders:deliver' order.number %}" enctype="multipart/form-data" class="flex flex-col gap-2.5">
+      <h2>{% translate "Has it arrived?" %}</h2>
+      {% csrf_token %}
+      {% include "components/form_errors.html" with form=deliver_form %}
+      {% include "components/field.html" with field=deliver_form.received_by %}
+      <div data-photos data-max="1" data-remove="{% translate 'Remove photo' %}" class="*:h-44">
+        {% include "catalog/_photo_picker.html" with name="delivery_photo" %}
+      </div>
+      {% if deliver_form.delivery_photo.errors %}<p class="error">{{ deliver_form.delivery_photo.errors.0 }}</p>{% endif %}
+      <button class="button">{% translate "It was delivered" %}</button>
+    </form>
+  {% elif part.status == "delivered" %}
+    <p class="note">{% translate "We are waiting for the customer to confirm." %}</p>
   {% endif %}
 
   {% if can_cancel %}
@@ -73,3 +87,4 @@
   {% endif %}
 {% endblock %}
 {% block nav %}{% include "components/nav.html" with current="orders" %}{% endblock %}
+{% block scripts %}{% if part.status == "on_the_way" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}{% endblock %}

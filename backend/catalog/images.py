@@ -25,6 +25,11 @@ def prepare_image(upload):
     return tuple(_to_webp(image, size) for size in (FULL_SIZE, MEDIUM_SIZE, THUMBNAIL_SIZE))
 
 
+def prepare_proof(upload):
+    """Picha moja iliyosafishwa, kwa ushahidi wa kufikisha mzigo."""
+    return _to_webp(_open(upload), MEDIUM_SIZE)
+
+
 def _open(upload):
     if upload.size > MAX_BYTES:
         raise ValidationError(_("The photo is too large. The limit is 10 MB."))

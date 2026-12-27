@@ -1,5 +1,8 @@
 from django.conf import settings
+from django.core.files.storage import storages
+from django.core.validators import MinValueValidator
 from django.db import models
+from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from audit.models import AppendOnlyModel
@@ -51,6 +54,10 @@ class CartItem(models.Model):
         return f"{self.quantity} x {self.variant}"
 
 
+def private_storage():
+    return storages["private"]
+
+
 class Order(Destination):
     """Malipo moja ya mteja. Kila duka lina sehemu yake (ShopOrder) yenye status yake."""
 
@@ -89,12 +96,32 @@ class ShopOrder(models.Model):
         ACCEPTED = "accepted", _("Accepted")
         PACKED = "packed", _("Packed")
         ON_THE_WAY = "on_the_way", _("On the way")
+        DELIVERED = "delivered", _("Delivered")
+        PROBLEM = "problem", _("Problem reported")
+        COMPLETED = "completed", _("Completed")
         CANCELLED = "cancelled", _("Cancelled")
 
     class CancelReason(models.TextChoices):
         SOLD_OUT = "sold_out", _("The product is out of stock")
         CANNOT_DELIVER = "cannot_deliver", _("The shop cannot deliver there")
+        CUSTOMER = "customer", _("The customer cancelled it")
         OTHER = "other", _("Another reason")
+
+    class Problem(models.TextChoices):
+        NOT_RECEIVED = "not_received", _("I have not received it")
+        DAMAGED = "damaged", _("It is damaged")
+        WRONG_PRODUCT = "wrong_product", _("It is not what I ordered")
+        OTHER = "other", _("Another problem")
+
+    # Njia ya kawaida; `progress` inaonyesha imefika wapi.
+    STEPS = [
+        Status.PAID,
+        Status.ACCEPTED,
+        Status.PACKED,
+        Status.ON_THE_WAY,
+        Status.DELIVERED,
+        Status.COMPLETED,
+    ]
 
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="shop_orders")
     shop = models.ForeignKey(Shop, on_delete=models.PROTECT, related_name="orders")
@@ -104,7 +131,15 @@ class ShopOrder(models.Model):
     delivery_price = models.DecimalField(_("delivery (TSh)"), max_digits=12, decimal_places=2)
     carrier = models.CharField(_("who carries it?"), max_length=100, blank=True)
     carrier_contact = models.CharField(_("phone or tracking number"), max_length=60, blank=True)
-    # Tupu = haijafutwa na duka.
+    status_since = models.DateTimeField(_("since"), default=timezone.now, editable=False)
+    # Ushahidi wa kufikisha: jina la aliyepokea, picha, au vyote.
+    received_by = models.CharField(_("who received it?"), max_length=100, blank=True)
+    delivery_photo = models.ImageField(
+        _("photo of the delivery"), storage=private_storage, upload_to="deliveries/", blank=True
+    )
+    problem = models.CharField(_("problem"), max_length=20, choices=Problem, blank=True)
+    problem_details = models.TextField(_("problem details"), max_length=1000, blank=True)
+    # Tupu = haijafutwa baada ya kulipiwa.
     cancel_reason = models.CharField(
         _("why was it cancelled?"), max_length=20, choices=CancelReason, blank=True
     )
@@ -123,6 +158,14 @@ class ShopOrder(models.Model):
     @property
     def products_total(self):
         return sum(item.total for item in self.items.all())
+
+    @property
+    def progress(self):
+        """Kila hatua: imefikiwa au bado. Tupu kwa iliyofutwa, yenye tatizo au isiyolipiwa."""
+        if self.status not in self.STEPS:
+            return []
+        reached = self.STEPS.index(self.status)
+        return [index <= reached for index in range(len(self.STEPS))]
 
 
 class OrderItem(models.Model):
@@ -160,6 +203,8 @@ class StatusChange(AppendOnlyModel):
     actor = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name="+"
     )
+    # Sababu ya uamuzi wa staff; mteja na muuzaji wanaiona.
+    note = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -167,3 +212,35 @@ class StatusChange(AppendOnlyModel):
 
     def __str__(self):
         return f"{self.shop_order}: {self.to_status}"
+
+
+class Deadlines(models.Model):
+    """Muda kabla ya order kuhesabika imechelewa. Mstari mmoja, IGM wanaubadilisha."""
+
+    accept_hours = models.PositiveSmallIntegerField(
+        _("hours to accept, from payment"), default=24, validators=[MinValueValidator(1)]
+    )
+    send_days = models.PositiveSmallIntegerField(
+        _("days to send, from payment"), default=3, validators=[MinValueValidator(1)]
+    )
+    deliver_days = models.PositiveSmallIntegerField(
+        _("days on the way"), default=7, validators=[MinValueValidator(1)]
+    )
+    confirm_days = models.PositiveSmallIntegerField(
+        _("days for the customer to confirm"), default=3, validators=[MinValueValidator(1)]
+    )
+
+    class Meta:
+        verbose_name = _("order deadlines")
+        verbose_name_plural = _("order deadlines")
+
+    def __str__(self):
+        return str(_("Order deadlines"))
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def current(cls):
+        return cls.objects.first() or cls()

@@ -2,9 +2,11 @@
 
 import uuid
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
+from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
@@ -12,9 +14,17 @@ from django.views.decorators.http import require_http_methods, require_POST, req
 from delivery.models import Address, DeliveryRate
 
 from .cart import open_cart
-from .forms import CheckoutForm
+from .forms import CheckoutForm, ProblemForm
 from .models import ShopOrder
-from .services import cancel_expired_orders, cancel_unpaid, order_again, place_order
+from .services import (
+    advance,
+    cancel_expired_orders,
+    cancel_part,
+    cancel_unpaid,
+    confirm_received,
+    order_again,
+    place_order,
+)
 from .summary import summarize
 
 PER_PAGE = 20
@@ -70,17 +80,7 @@ def list_page(request):
 @login_required
 def order_page(request, number):
     cancel_expired_orders()
-    orders = request.user.orders.prefetch_related(
-        "shop_orders__shop", "shop_orders__items__variant__product__images"
-    )
-    order = get_object_or_404(orders, number=number)
-    parts = order.shop_orders.all()
-    context = {
-        "order": order,
-        "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
-        "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
-    }
-    return render(request, "orders/order.html", context)
+    return _show_order(request, number)
 
 
 @require_POST
@@ -95,6 +95,77 @@ def cancel_page(request, number):
 def again_page(request, number):
     order_again(get_object_or_404(request.user.orders, number=number), open_cart(request))
     return redirect("orders:cart")
+
+
+@require_POST
+@login_required
+def received_page(request, number, part_id):
+    return _change_part(request, number, part_id, confirm_received, request.user)
+
+
+@require_POST
+@login_required
+def cancel_part_page(request, number, part_id):
+    reason = ShopOrder.CancelReason.CUSTOMER
+    return _change_part(request, number, part_id, cancel_part, request.user, reason)
+
+
+@require_POST
+@login_required
+def problem_page(request, number, part_id):
+    form = _problem_form(part_id, request.POST)
+    if not form.is_valid():
+        return _show_order(request, number, failed=(part_id, form))
+    status = ShopOrder.Status.PROBLEM
+    return _change_part(
+        request, number, part_id, advance, status, request.user, **form.cleaned_data
+    )
+
+
+@never_cache
+@require_safe
+@login_required
+def photo_page(request, number, part_id):
+    """Picha ya ushahidi: mteja huyo, duka hilo, na staff tu."""
+    part = get_object_or_404(ShopOrder, pk=part_id, order__number=number)
+    user = request.user
+    allowed = user.is_staff or user.pk in (part.order.customer_id, part.shop.owner_id)
+    if not (allowed and part.delivery_photo):
+        raise Http404
+    return FileResponse(part.delivery_photo.open(), content_type="image/webp")
+
+
+def _change_part(request, number, part_id, change, *args, **details):
+    parts = ShopOrder.objects.filter(order__customer=request.user, order__number=number)
+    part = get_object_or_404(parts, pk=part_id)
+    try:
+        change(part, *args, **details)
+    except ValidationError as error:
+        messages.error(request, error.message)
+    return redirect("orders:order", number)
+
+
+def _problem_form(part_id, data=None):
+    """Kila duka lina fomu yake kwenye ukurasa mmoja, kwa hiyo `id` zake zitofautiane."""
+    return ProblemForm(data, auto_id=f"part-{part_id}-%s")
+
+
+def _show_order(request, number, failed=(None, None)):
+    """`failed` ni sehemu ambayo fomu yake ya tatizo ina makosa, na fomu yenyewe."""
+    orders = request.user.orders.prefetch_related(
+        "shop_orders__shop", "shop_orders__history", "shop_orders__items__variant__product__images"
+    )
+    order = get_object_or_404(orders, number=number)
+    parts = order.shop_orders.all()
+    failed_part, failed_form = failed
+    for part in parts:
+        part.problem_form = failed_form if part.pk == failed_part else _problem_form(part.pk)
+    context = {
+        "order": order,
+        "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
+        "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
+    }
+    return render(request, "orders/order.html", context)
 
 
 def _checkout_form(request, address):
