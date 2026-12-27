@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib.admin.forms import AdminAuthenticationForm
 from django.contrib.auth.forms import AdminUserCreationForm, AuthenticationForm, UserChangeForm
 from django.utils.translation import gettext_lazy as _
@@ -29,6 +30,29 @@ class LoginForm(PhoneOrEmailMixin, AuthenticationForm):
         super().__init__(*args, **kwargs)
         for field in self.fields.values():
             field.widget.attrs["class"] = "input"
+
+
+class SignUpForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ["full_name", "phone", "password"]
+        labels = {
+            "full_name": _("Your name"),
+            "phone": _("Phone number"),
+            "password": _("Password"),
+        }
+        widgets = {
+            "full_name": forms.TextInput({"class": "input", "autocomplete": "name"}),
+            "phone": forms.TextInput(
+                {
+                    "class": "input",
+                    "type": "tel",
+                    "autocomplete": "tel",
+                    "placeholder": "0712 345 678",
+                }
+            ),
+            "password": forms.PasswordInput({"class": "input", "autocomplete": "new-password"}),
+        }
 
 
 class UserCreateForm(AdminUserCreationForm):

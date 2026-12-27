@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Your orders" %}{% endblock %}
+{% block back %}{% endblock %}
+{% block heading %}{% translate "Your orders" %}{% endblock %}
+
+{% block content %}
+  {% if page.object_list %}
+    <ul class="flex flex-col gap-3">
+      {% for order in page %}
+        <li>
+          <a href="{% url 'orders:order' order.number %}" class="flex flex-col gap-1 rounded-3xl bg-surface p-4 font-normal text-ink no-underline">
+            <span class="flex items-baseline justify-between gap-3">
+              <span class="font-bold">{{ order.number }}</span>
+              <span class="text-lg font-extrabold tracking-tight">{{ order.total|tsh }}</span>
+            </span>
+            <span class="text-sm text-muted">{{ order.created_at|date:"j M Y, H:i" }}</span>
+            {% for part in order.shop_orders.all %}
+              <span class="flex justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span><span class="flex-none font-semibold">{{ part.get_status_display }}</span></span>
+            {% endfor %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+    {% include "components/pages.html" with older=_("Older") newer=_("Newer") %}
+  {% else %}
+    <div class="flex flex-col gap-4 rounded-[28px] bg-sun p-5">
+      <p class="text-xl font-bold">{% translate "You have not ordered anything yet." %}</p>
+      <a href="{% url 'store:search' %}" class="button button-ink">{% translate "See products" %}</a>
+    </div>
+  {% endif %}
+  <form method="post" action="{% url 'logout' %}" class="mt-auto flex items-center justify-between gap-3">
+    {% csrf_token %}
+    <span class="min-w-0 truncate text-muted">{{ user.full_name }}</span>
+    <button class="link-button flex-none">{% translate "Log out" %}</button>
+  </form>
+{% endblock %}
+{% block nav %}{% include "store/_nav.html" with current="orders" %}{% endblock %}

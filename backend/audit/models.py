@@ -3,18 +3,35 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 
-class AuditLogQuerySet(models.QuerySet):
+class AppendOnlyQuerySet(models.QuerySet):
     def update(self, **kwargs):
-        raise TypeError("Audit log haibadilishwi.")
+        raise TypeError(f"{self.model._meta.object_name} haibadilishwi.")
 
     def delete(self):
-        raise TypeError("Audit log haifutwi.")
+        raise TypeError(f"{self.model._meta.object_name} haifutwi.")
 
     def bulk_update(self, *args, **kwargs):
-        raise TypeError("Audit log haibadilishwi.")
+        raise TypeError(f"{self.model._meta.object_name} haibadilishwi.")
 
 
-class AuditLog(models.Model):
+class AppendOnlyModel(models.Model):
+    """Mistari inaongezwa tu: haibadilishwi wala haifutwi."""
+
+    objects = AppendOnlyQuerySet.as_manager()
+
+    class Meta:
+        abstract = True
+
+    def save(self, *args, **kwargs):
+        if not self._state.adding:
+            raise TypeError(f"{self._meta.object_name} haibadilishwi.")
+        super().save(*args, **kwargs)
+
+    def delete(self, *args, **kwargs):
+        raise TypeError(f"{self._meta.object_name} haifutwi.")
+
+
+class AuditLog(AppendOnlyModel):
     """Nani alifanya nini, kwa kitu gani, na lini. Inaongezwa tu."""
 
     # Tupu = mfumo wenyewe (mfano webhook ya malipo).
@@ -33,8 +50,6 @@ class AuditLog(models.Model):
     ip_address = models.GenericIPAddressField(_("IP address"), null=True, blank=True)
     created_at = models.DateTimeField(_("time"), auto_now_add=True, db_index=True)
 
-    objects = AuditLogQuerySet.as_manager()
-
     class Meta:
         verbose_name = _("audit entry")
         verbose_name_plural = _("audit entries")
@@ -43,11 +58,3 @@ class AuditLog(models.Model):
 
     def __str__(self):
         return f"{self.action} {self.target_type}:{self.target_id}"
-
-    def save(self, *args, **kwargs):
-        if not self._state.adding:
-            raise TypeError("Audit log haibadilishwi.")
-        super().save(*args, **kwargs)
-
-    def delete(self, *args, **kwargs):
-        raise TypeError("Audit log haifutwi.")

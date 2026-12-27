@@ -1,7 +1,7 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
-from accounts.models import User
+from accounts.forms import SignUpForm
 
 from .models import SellerVerification, Shop
 
@@ -9,23 +9,13 @@ INPUT = {"class": "input"}
 RADIO = {"class": "sr-only"}
 
 
-class SignUpForm(forms.ModelForm):
-    class Meta:
-        model = User
+class SellerSignUpForm(SignUpForm):
+    class Meta(SignUpForm.Meta):
         fields = ["full_name", "phone", "email", "password"]
-        labels = {
-            "full_name": _("Your name"),
-            "phone": _("Phone number"),
-            "email": _("Email"),
-            "password": _("Password"),
-        }
+        labels = {**SignUpForm.Meta.labels, "email": _("Email")}
         widgets = {
-            "full_name": forms.TextInput({**INPUT, "autocomplete": "name"}),
-            "phone": forms.TextInput(
-                {**INPUT, "type": "tel", "autocomplete": "tel", "placeholder": "0712 345 678"}
-            ),
+            **SignUpForm.Meta.widgets,
             "email": forms.EmailInput({**INPUT, "autocomplete": "email"}),
-            "password": forms.PasswordInput({**INPUT, "autocomplete": "new-password"}),
         }
 
     def __init__(self, *args, **kwargs):

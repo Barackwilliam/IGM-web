@@ -46,6 +46,7 @@
       {% endif %}
     </dl>
     {% if summary.has_problems %}<p class="error">{% translate "Fix the products marked in red before you order." %}</p>{% endif %}
+    {% if summary.can_order %}<a href="{% url 'orders:checkout' %}" class="button">{% translate "Check out" %}</a>{% endif %}
   {% else %}
     <div class="flex flex-col gap-4 rounded-[28px] bg-sun p-5">
       <p class="text-xl font-bold">{% translate "Nothing here yet. What you choose will wait for you here." %}</p>

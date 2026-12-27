@@ -2,7 +2,10 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from audit.models import AppendOnlyModel
 from catalog.models import ProductVariant
+from delivery.models import Destination
+from sellers.models import Shop
 from sellers.regions import Region
 
 
@@ -46,3 +49,101 @@ class CartItem(models.Model):
 
     def __str__(self):
         return f"{self.quantity} x {self.variant}"
+
+
+class Order(Destination):
+    """Malipo moja ya mteja. Kila duka lina sehemu yake (ShopOrder) yenye status yake."""
+
+    number = models.CharField(_("order number"), max_length=12, unique=True)
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="orders",
+        verbose_name=_("customer"),
+    )
+    total = models.DecimalField(_("total (TSh)"), max_digits=14, decimal_places=2)
+    # Fomu moja ya checkout = order moja, hata ikitumwa mara mbili.
+    checkout_key = models.UUIDField(editable=False)
+    pay_before = models.DateTimeField(_("pay before"), db_index=True)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+
+    class Meta:
+        verbose_name = _("order")
+        verbose_name_plural = _("orders")
+        ordering = ["-id"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["customer", "checkout_key"], name="one_order_per_checkout"
+            ),
+        ]
+
+    def __str__(self):
+        return self.number
+
+
+class ShopOrder(models.Model):
+    class Status(models.TextChoices):
+        AWAITING_PAYMENT = "awaiting_payment", _("Awaiting payment")
+        CANCELLED = "cancelled", _("Cancelled")
+
+    order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="shop_orders")
+    shop = models.ForeignKey(Shop, on_delete=models.PROTECT, related_name="orders")
+    status = models.CharField(
+        _("status"), max_length=20, choices=Status, default=Status.AWAITING_PAYMENT, db_index=True
+    )
+    delivery_price = models.DecimalField(_("delivery (TSh)"), max_digits=12, decimal_places=2)
+
+    class Meta:
+        verbose_name = _("shop order")
+        verbose_name_plural = _("shop orders")
+        ordering = ["id"]
+        constraints = [
+            models.UniqueConstraint(fields=["order", "shop"], name="shop_once_in_order"),
+        ]
+
+    def __str__(self):
+        return f"{self.order}: {self.shop}"
+
+
+class OrderItem(models.Model):
+    """Nakala ya bidhaa kama ilivyokuwa ilipoagizwa."""
+
+    shop_order = models.ForeignKey(ShopOrder, on_delete=models.PROTECT, related_name="items")
+    variant = models.ForeignKey(
+        ProductVariant, on_delete=models.SET_NULL, null=True, related_name="+"
+    )
+    product_name = models.CharField(_("product name"), max_length=120)
+    option = models.CharField(_("option"), max_length=70, blank=True)
+    unit_price = models.DecimalField(_("price (TSh)"), max_digits=12, decimal_places=2)
+    quantity = models.PositiveIntegerField(_("quantity"))
+
+    class Meta:
+        verbose_name = _("ordered product")
+        verbose_name_plural = _("ordered products")
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.quantity} x {self.product_name}"
+
+    @property
+    def total(self):
+        return self.unit_price * self.quantity
+
+
+class StatusChange(AppendOnlyModel):
+    """Historia ya order: nani, lini, kutoka hatua ipi kwenda ipi."""
+
+    shop_order = models.ForeignKey(ShopOrder, on_delete=models.PROTECT, related_name="history")
+    from_status = models.CharField(max_length=20, choices=ShopOrder.Status, blank=True)
+    to_status = models.CharField(max_length=20, choices=ShopOrder.Status)
+    # Tupu = mfumo wenyewe (mfano muda wa kulipa umeisha).
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, related_name="+"
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.shop_order}: {self.to_status}"

@@ -1,11 +1,11 @@
 """Safari ya muuzaji: account -> duka -> maombi. Uamuzi wa IGM uko approval/services.py."""
 
-from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext as _
 
-from accounts.models import Role, User
+from accounts.models import Role
+from accounts.services import register
 from approval.services import submit
 
 from .models import SellerVerification, Shop
@@ -15,15 +15,9 @@ def register_seller(*, full_name, phone, email, password):
     if not email:
         raise ValidationError({"email": _("Enter your email address.")})
 
-    user = User(full_name=full_name, phone=phone, email=email, role=Role.SELLER)
-    user.set_password(password)
-    user.full_clean()
-    try:
-        validate_password(password, user)
-    except ValidationError as error:
-        raise ValidationError({"password": error}) from error
-    user.save()
-    return user
+    return register(
+        role=Role.SELLER, full_name=full_name, phone=phone, email=email, password=password
+    )
 
 
 @transaction.atomic

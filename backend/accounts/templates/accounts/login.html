@@ -17,7 +17,8 @@
     {% include "components/field.html" with field=form.password %}
     <button class="button mt-2">{% translate "Log in" %}</button>
   </form>
+  <a href="{% url 'sign_up' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="button button-soft">{% translate "Create account" %}</a>
   <p class="text-center text-muted">
-    {% translate "New to IGM?" %} <a href="{% url 'sellers:sign_up' %}">{% translate "Start selling" %}</a>
+    {% translate "Do you have a shop?" %} <a href="{% url 'sellers:sign_up' %}">{% translate "Start selling" %}</a>
   </p>
 {% endblock %}

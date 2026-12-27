@@ -17,7 +17,14 @@ from config.htmx import go_to, is_htmx
 from sellers.decorators import form_page, shop_required
 
 from . import services
-from .forms import DetailsForm, MinOrderForm, OptionForm, OptionFormSet, PriceStockForm, ProductForm
+from .forms import (
+    DetailsForm,
+    ExistingOptionForm,
+    MinOrderForm,
+    OptionForm,
+    OptionFormSet,
+    ProductForm,
+)
 from .models import Product
 
 PER_PAGE = 20
@@ -91,10 +98,14 @@ def product_page(request, shop, product_id):
     variants = list(product.variants.all())
     data = request.POST or None
     price_forms = [
-        PriceStockForm(
+        ExistingOptionForm(
             data,
             prefix=f"option-{variant.pk}",
-            initial={"price": variant.price, "stock": variant.stock},
+            initial={
+                "price": variant.price,
+                "stock": variant.stock,
+                "seen_stock": variant.stock,
+            },
         )
         for variant in variants
     ]

@@ -9,8 +9,8 @@ from catalog.models import Product
 from delivery.models import DeliveryRate
 from sellers.models import Shop
 
+from .cart import quantity_problem
 from .models import CartItem
-from .services import quantity_problem
 
 
 @dataclass
@@ -62,14 +62,19 @@ class Summary:
         return self.products + self.delivery
 
     @property
+    def can_order(self):
+        return bool(self.lines and self.rate and not self.has_problems)
+
+    @property
     def has_problems(self):
         return any(line.problem for line in self.lines)
 
 
-def summarize(cart):
+def summarize(cart, region=None):
+    """`region` ni mkoa anaoutazama mteja kabla haujahifadhiwa kwenye cart."""
     if not cart:
         return Summary([], None)
-    rate = DeliveryRate.objects.filter(region=cart.region).first()
+    rate = DeliveryRate.objects.filter(region=region or cart.region).first()
     items = list(
         cart.items.select_related("variant__product__shop").prefetch_related(
             "variant__product__images"

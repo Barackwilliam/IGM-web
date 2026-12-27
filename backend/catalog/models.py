@@ -161,7 +161,11 @@ class ProductVariant(models.Model):
         ]
 
     def __str__(self):
-        return " / ".join(filter(None, [self.size, self.color])) or self.product.name
+        return self.option_name or self.product.name
+
+    @property
+    def option_name(self):
+        return " / ".join(filter(None, [self.size, self.color]))
 
     @property
     def in_stock(self):

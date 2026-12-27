@@ -108,7 +108,7 @@
   }
 
   .nav-link {
-    @apply flex min-h-13 flex-1 items-center justify-center gap-2 text-[15px] font-semibold text-[#b9bedc] no-underline hover:text-white aria-[current]:font-bold aria-[current]:text-white;
+    @apply flex min-h-13 flex-1 items-center justify-center gap-2 text-[15px] font-semibold text-[#b9bedc] no-underline hover:text-white aria-[current]:flex-auto aria-[current]:px-3 aria-[current]:font-bold aria-[current]:text-white;
   }
 
   /* Ukurasa ulipo unaonyesha jina lake; vingine ni icon tu, ili vinne vienee kwenye simu. */

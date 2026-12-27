@@ -87,7 +87,12 @@ def add_variant(product, *, price, stock, size="", color=""):
     return variant
 
 
-def set_price_and_stock(variant, *, price, stock):
+@transaction.atomic
+def set_price_and_stock(variant, *, price, stock, seen_stock=None):
+    """`seen_stock` ni stock aliyoiona muuzaji; walionunua tangu hapo wasifutwe na hesabu yake."""
+    variant = ProductVariant.objects.select_for_update().get(pk=variant.pk)
+    if seen_stock is not None:
+        stock = max(0, variant.stock + stock - seen_stock)
     variant.price = price
     variant.stock = stock
     variant.full_clean()

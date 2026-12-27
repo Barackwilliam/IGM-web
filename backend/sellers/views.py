@@ -8,7 +8,7 @@ from django.views.decorators.http import require_safe
 from config.forms import add_service_errors
 
 from .decorators import form_page, shop_required
-from .forms import LocationForm, ShopForm, SignUpForm, VerificationForm
+from .forms import LocationForm, SellerSignUpForm, ShopForm, VerificationForm
 from .models import Shop
 from .services import open_shop, register_seller, set_location, submit_for_review
 
@@ -18,7 +18,7 @@ def sign_up_page(request):
     if request.user.is_authenticated:
         return redirect("sellers:home")
 
-    form = SignUpForm(request.POST or None)
+    form = SellerSignUpForm(request.POST or None)
     if form.is_valid():
         try:
             seller = register_seller(**form.cleaned_data)

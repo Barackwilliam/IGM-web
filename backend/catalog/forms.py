@@ -71,6 +71,10 @@ class PriceStockForm(forms.Form):
     stock = forms.IntegerField(label=_("How many?"), min_value=0, widget=forms.TextInput(NUMBER))
 
 
+class ExistingOptionForm(PriceStockForm):
+    seen_stock = forms.IntegerField(min_value=0, required=False, widget=forms.HiddenInput)
+
+
 class OptionForm(PriceStockForm):
     size = forms.CharField(
         label=_("Size"), max_length=30, required=False, widget=forms.TextInput(INPUT)

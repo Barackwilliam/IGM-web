@@ -1,7 +1,9 @@
+from django.conf import settings
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from accounts.phone import PhoneField
 from sellers.regions import Region
 
 
@@ -38,3 +40,39 @@ class DeliveryRate(models.Model):
 
     def price_from(self, shop):
         return self.same_region if shop.region == self.region else self.other_region
+
+
+class Destination(models.Model):
+    """Mzigo unapelekwa wapi. Order ina nakala yake; anwani ikibadilika order haibadiliki."""
+
+    recipient = models.CharField(_("who receives it?"), max_length=150)
+    phone = PhoneField(_("phone number"), max_length=16)
+    region = models.CharField(_("region"), max_length=32, choices=Region)
+    street = models.CharField(_("area and street"), max_length=200)
+    landmark = models.CharField(_("landmark"), max_length=200, blank=True)
+
+    FIELDS = ["recipient", "phone", "region", "street", "landmark"]
+
+    class Meta:
+        abstract = True
+
+    @property
+    def details(self):
+        return {field: getattr(self, field) for field in self.FIELDS}
+
+
+class Address(Destination):
+    """Anwani aliyotumia mteja, ili asiiandike tena."""
+
+    customer = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="addresses"
+    )
+    used_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = _("address")
+        verbose_name_plural = _("addresses")
+        ordering = ["-used_at"]
+
+    def __str__(self):
+        return f"{self.street}, {self.get_region_display()}"
