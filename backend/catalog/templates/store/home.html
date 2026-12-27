@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Shops from all over Tanzania" %}{% endblock %}
+{% block width %}max-w-md md:max-w-3xl{% endblock %}
+
+{% block header %}
+  {% include "components/language.html" %}
+  <header class="relative h-85 overflow-hidden bg-brand text-white">
+    <img src="{% static 'img/khanga-store.svg' %}" alt="" width="224" height="336" class="absolute top-0 right-0">
+    <span class="absolute top-5.5 left-5 rounded-[14px] bg-white px-3.5 py-1.5 text-[22px] font-extrabold tracking-tight text-brand">IGM</span>
+    <h1 class="absolute top-24 left-5 w-36 text-3xl md:w-80 md:text-5xl">{% translate "Shops from all over Tanzania" %}</h1>
+  </header>
+{% endblock %}
+
+{% block body %}
+<main class="sheet gap-6">
+  <form action="{% url 'store:search' %}" role="search" class="field flex-row items-center gap-3 py-3">
+    <svg aria-hidden="true" class="size-5.5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg>
+    <input type="search" name="q" maxlength="100" class="input min-h-9" enterkeyhint="search"
+           aria-label="{% translate 'What are you looking for?' %}" placeholder="{% translate 'What are you looking for?' %}">
+  </form>
+
+  {% if categories %}
+    <nav aria-label="{% translate 'Categories' %}" class="-mx-5 flex gap-2.5 overflow-x-auto px-5 [scrollbar-width:none]">
+      {% for category in categories %}
+        <a href="{% url 'store:search' %}?category={{ category.pk }}"
+           class="relative flex h-28 w-32 flex-none flex-col overflow-hidden rounded-3xl p-3.5 leading-tight no-underline {% cycle 'bg-sun text-ink' 'bg-brand text-white hover:text-white' 'bg-brand-soft text-ink' 'bg-ink text-white hover:text-white' %}">
+          <span aria-hidden="true" class="absolute -right-5 -bottom-5 size-20 rounded-full border-[18px] {% cycle 'border-brand' 'border-sun' 'border-brand' 'border-sun' %}"></span>
+          <span class="relative">{{ category.name }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <section class="flex flex-col gap-4">
+    <div class="flex min-h-11 items-center justify-between">
+      <h2 class="text-2xl">{% translate "Just added" %}</h2>
+      {% if products %}<a href="{% url 'store:search' %}" class="flex min-h-11 items-center">{% translate "See all" %}</a>{% endif %}
+    </div>
+    {% if products %}
+      {% include "store/_cards.html" %}
+    {% else %}
+      <p class="rounded-3xl bg-sun p-5 font-bold">{% translate "The first products are on their way." %}</p>
+    {% endif %}
+  </section>
+
+  <a href="{% url 'sellers:sign_up' %}" class="relative block h-42 flex-none overflow-hidden rounded-[28px] bg-sun text-ink no-underline">
+    <span class="absolute top-5.5 left-5 w-46 text-2xl leading-tight font-extrabold tracking-tight">{% translate "Have something to sell? Open your shop." %}</span>
+    <img src="{% static 'img/phone.svg' %}" alt="" width="176" height="176" loading="lazy" class="absolute top-4 -right-4 rotate-10">
+  </a>
+</main>
+{% endblock %}
+
+{% block nav %}{% include "store/_nav.html" with current="home" %}{% endblock %}

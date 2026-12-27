@@ -137,9 +137,9 @@ def order_images(product, image_ids):
 
 
 def _store_image(product, files, position):
-    image, thumbnail = files
+    image, medium, thumbnail = files
     return ProductImage.objects.create(
-        product=product, image=image, thumbnail=thumbnail, position=position
+        product=product, image=image, medium=medium, thumbnail=thumbnail, position=position
     )
 
 
@@ -160,6 +160,7 @@ def _review_again(product):
 
 def _delete_files(image):
     image.image.delete(save=False)
+    image.medium.delete(save=False)
     image.thumbnail.delete(save=False)
 
 

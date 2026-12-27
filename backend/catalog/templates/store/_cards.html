@@ -1,0 +1,6 @@
+{# Kadi 4 za kwanza zinaonekana mara moja; nyingine picha zake zinasubiri mteja ashuke. #}
+<ul class="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-4">
+  {% for product in products %}
+    {% if forloop.counter > 4 %}{% include "store/_card.html" with lazy=True %}{% else %}{% include "store/_card.html" %}{% endif %}
+  {% endfor %}
+</ul>

@@ -1,0 +1,6 @@
+{% if page.paginator.num_pages > 1 %}
+  <div class="flex justify-between">
+    {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}" class="chip">{{ newer }}</a>{% endif %}
+    {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}" class="chip ml-auto">{{ older }}</a>{% endif %}
+  </div>
+{% endif %}

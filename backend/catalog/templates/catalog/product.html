@@ -11,7 +11,7 @@
     <div class="relative h-92 bg-sun-soft">
       {% if cover %}
         <img src="{{ cover.thumbnail.url }}" alt="" fetchpriority="high" class="absolute size-full object-cover">
-        <img src="{{ cover.image.url }}" alt="" fetchpriority="low" class="absolute size-full object-cover">
+        <img src="{{ cover.medium.url }}" alt="" fetchpriority="low" class="absolute size-full object-cover">
       {% endif %}
     </div>
   {% endwith %}

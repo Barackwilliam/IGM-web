@@ -1,0 +1,18 @@
+{% load i18n money %}
+<li class="relative min-w-0">
+  <div class="aspect-square overflow-hidden rounded-3xl bg-brand-soft">
+    {% with cover=product.images.all.0 %}
+      {% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" {% if lazy %}loading="lazy"{% endif %} class="size-full object-cover">{% endif %}
+    {% endwith %}
+  </div>
+  <div class="px-1 pt-2">
+    <a href="{% url 'store:product' product.pk %}"
+       class="block truncate text-[15px] font-semibold text-ink no-underline after:absolute after:inset-0">{{ product.name }}</a>
+    <p class="text-lg leading-snug font-extrabold tracking-tight">
+      {% if product.lowest_price != product.highest_price %}<span class="text-sm font-semibold">{% translate "From" %}</span>{% endif %}
+      {{ product.lowest_price|tsh }}
+    </p>
+    <p class="truncate text-sm text-muted">{{ product.shop.name }}</p>
+    {% if not product.in_stock %}<p class="text-sm font-semibold text-danger">{% translate "Out of stock" %}</p>{% endif %}
+  </div>
+</li>

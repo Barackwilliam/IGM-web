@@ -12,16 +12,17 @@ FORMATS = ["JPEG", "PNG", "WEBP"]
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 40_000_000
 FULL_SIZE = (1600, 1600)
+MEDIUM_SIZE = (800, 800)
 THUMBNAIL_SIZE = (400, 400)
 
 
 def prepare_image(upload):
-    """Rudisha (picha, thumbnail) kama WebP.
+    """Rudisha (picha, ya kati, thumbnail) kama WebP.
 
     Picha inaandikwa upya, kwa hiyo EXIF (pamoja na GPS ya muuzaji) haibaki.
     """
     image = _open(upload)
-    return _to_webp(image, FULL_SIZE), _to_webp(image, THUMBNAIL_SIZE)
+    return tuple(_to_webp(image, size) for size in (FULL_SIZE, MEDIUM_SIZE, THUMBNAIL_SIZE))
 
 
 def _open(upload):

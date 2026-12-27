@@ -76,6 +76,16 @@
     @apply flex min-h-11 flex-none items-center rounded-[14px] bg-surface px-4 text-[15px] font-semibold text-ink no-underline aria-[current]:bg-brand aria-[current]:text-white;
   }
 
+  select.chip {
+    background: no-repeat right 0.9rem center / 0.75rem
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c91ae' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    @apply max-w-44 cursor-pointer appearance-none truncate bg-surface pr-9 has-[option:checked:not([value=""])]:bg-brand has-[option:checked:not([value=""])]:text-white;
+
+    option {
+      @apply bg-white text-ink;
+    }
+  }
+
   /* Vitufe vidogo vinavyokaa juu ya picha au ramani. */
   .float {
     @apply flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 font-bold no-underline;

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load humanize i18n static %}
+
+{% block title %}{% if shop %}{{ shop.name }}{% else %}{% translate "Search" %}{% endif %}{% endblock %}
+{% block width %}max-w-md md:max-w-3xl{% endblock %}
+{% block header %}{% endblock %}
+
+{% block content %}
+  <form data-filters role="search" class="flex flex-col gap-3.5">
+    <div class="flex gap-2.5">
+      {% url "store:home" as home_url %}
+      {% include "components/back.html" with url=home_url class="flex-none" %}
+      <div class="field grow flex-row items-center gap-2.5 py-1">{{ form.q }}</div>
+    </div>
+    {{ form.shop }}
+    <div class="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
+      {{ form.region }}{{ form.category }}{{ form.max_price }}{{ form.type }}
+    </div>
+    <noscript><button class="button button-soft">{% translate "Search" %}</button></noscript>
+  </form>
+
+  <div class="flex items-center justify-between gap-3">
+    <div class="min-w-0">
+      {% if shop %}
+        <h1 class="text-3xl wrap-anywhere">{{ shop.name }}</h1>
+        <p class="mt-1 text-[15px] text-muted">{{ shop.get_type_display }}, {{ shop.get_region_display }}</p>
+      {% endif %}
+      {% blocktranslate asvar found count count=page.paginator.count with total=page.paginator.count|intcomma %}{{ total }} product{% plural %}{{ total }} products{% endblocktranslate %}
+      {% if shop %}<p class="mt-3 font-bold">{{ found }}</p>{% else %}<h1 class="text-2xl">{{ found }}</h1>{% endif %}
+    </div>
+    {% if form.has_choices %}<a href="{% url 'store:search' %}" class="flex min-h-11 flex-none items-center text-[15px]">{% translate "Clear all" %}</a>{% endif %}
+  </div>
+
+  {% if page.object_list %}
+    {% include "store/_cards.html" with products=page %}
+  {% else %}
+    <div class="flex flex-col gap-1 rounded-[28px] bg-sun p-6">
+      <h2>{% translate "No product matches." %}</h2>
+      <p>{% translate "Try another word or fewer filters." %}</p>
+    </div>
+  {% endif %}
+
+  {% include "components/pages.html" with older=_("More products") newer=_("Back") %}
+{% endblock %}
+
+{% block nav %}{% include "store/_nav.html" with current="search" %}{% endblock %}
+{% block scripts %}<script src="{% static 'js/filters.js' %}"></script>{% endblock %}

@@ -60,12 +60,7 @@
     </div>
   {% endif %}
 
-  {% if page.paginator.num_pages > 1 %}
-    <div class="flex justify-between">
-      {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}" class="chip">{% translate "Newer" %}</a>{% endif %}
-      {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}" class="chip ml-auto">{% translate "Older" %}</a>{% endif %}
-    </div>
-  {% endif %}
+  {% include "components/pages.html" with older=_("Older") newer=_("Newer") %}
 {% endblock %}
 
 {% block nav %}{% include "components/nav.html" with current="products" %}{% endblock %}

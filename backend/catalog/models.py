@@ -1,6 +1,10 @@
+from functools import reduce
+from operator import or_
+
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.db.models import Exists, OuterRef, Q, Subquery
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
@@ -12,6 +16,13 @@ class CategoryQuerySet(models.QuerySet):
     def leaves(self):
         """Zisizo na categories ndani yake; bidhaa zinawekwa kwenye hizi."""
         return self.filter(children=None).select_related("parent__parent")
+
+    def groups_with_products(self):
+        """Makundi ya juu yenye angalau bidhaa moja ambayo wateja wanaiona."""
+        used = Product.objects.visible().values("category")
+        return self.filter(
+            Q(pk__in=used) | Q(children__in=used) | Q(children__children__in=used), parent=None
+        ).distinct()
 
 
 class Category(models.Model):
@@ -58,6 +69,40 @@ class ProductQuerySet(models.QuerySet):
             status=Product.Status.APPROVED,
             shop__status=Shop.Status.APPROVED,
             shop__owner__is_active=True,
+        )
+
+    def in_category(self, category):
+        return self.filter(
+            Q(category=category)
+            | Q(category__parent=category)
+            | Q(category__parent__parent=category)
+        )
+
+    def search(self, text):
+        """Kila neno lipatikane kwenye jina, duka au category (kwa lugha zote mbili)."""
+        fields = ["name", "shop__name"]
+        for category in ("category", "category__parent"):
+            fields += [f"{category}__name_en", f"{category}__name_sw"]
+        products = self
+        for word in text.split():
+            products = products.filter(
+                reduce(or_, (Q(**{f"{field}__icontains": word}) for field in fields))
+            )
+        return products
+
+    def for_cards(self):
+        """Kila kinachohitajika kuonyesha bidhaa kwenye orodha ya wateja."""
+        variants = ProductVariant.objects.filter(product=OuterRef("pk"))
+        # Subquery inahesabiwa kwa bidhaa za ukurasa huu tu, sio soko zima.
+        return (
+            self.annotate(
+                lowest_price=Subquery(variants.order_by("price").values("price")[:1]),
+                highest_price=Subquery(variants.order_by("-price").values("price")[:1]),
+                in_stock=Exists(variants.filter(stock__gt=0)),
+            )
+            .select_related("shop")
+            .prefetch_related("images")
+            .order_by("-id")
         )
 
 
@@ -112,7 +157,7 @@ class ProductVariant(models.Model):
                 name="variant_unique_in_product",
                 violation_error_message=_("This size and colour already exists."),
             ),
-            models.CheckConstraint(condition=models.Q(price__gt=0), name="variant_price_positive"),
+            models.CheckConstraint(condition=Q(price__gt=0), name="variant_price_positive"),
         ]
 
     def __str__(self):
@@ -124,6 +169,7 @@ class ProductImage(models.Model):
 
     product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name="images")
     image = models.ImageField(_("photo"), upload_to="products/")
+    medium = models.ImageField(_("medium photo"), upload_to="products/medium/")
     thumbnail = models.ImageField(_("small photo"), upload_to="products/thumbnails/")
     position = models.PositiveSmallIntegerField(_("position"))
 

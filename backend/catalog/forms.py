@@ -4,8 +4,10 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from sellers.models import Shop
+from sellers.regions import Region
 
-from .models import Category
+from .models import Category, Product, ProductVariant
+from .templatetags.money import tsh
 
 INPUT = {"class": "input"}
 NUMBER = {**INPUT, "inputmode": "numeric", "autocomplete": "off"}
@@ -81,3 +83,84 @@ class OptionForm(PriceStockForm):
 OptionFormSet = forms.formset_factory(
     OptionForm, extra=0, min_num=1, max_num=50, validate_min=True, validate_max=True
 )
+
+
+class SearchForm(forms.Form):
+    """Utafutaji wa mteja. Kichujio chenye thamani isiyojulikana kinapuuzwa."""
+
+    CHIP = {"class": "chip"}
+    MAX_PRICES = [20_000, 50_000, 100_000, 500_000]
+
+    q = forms.CharField(
+        required=False,
+        max_length=100,
+        widget=forms.TextInput(
+            attrs={
+                "type": "search",
+                "class": "input min-h-9",
+                "enterkeyhint": "search",
+                "placeholder": _("What are you looking for?"),
+                "aria-label": _("What are you looking for?"),
+            }
+        ),
+    )
+    region = forms.ChoiceField(
+        required=False,
+        choices=[("", _("Every region")), *Region.choices],
+        widget=forms.Select(attrs={**CHIP, "aria-label": _("Region")}),
+    )
+    category = forms.ModelChoiceField(
+        Category.objects.none(),
+        required=False,
+        empty_label=_("Every category"),
+        widget=forms.Select(attrs={**CHIP, "aria-label": _("Category")}),
+    )
+    max_price = forms.TypedChoiceField(
+        required=False,
+        coerce=int,
+        empty_value=None,
+        widget=forms.Select(attrs={**CHIP, "aria-label": _("Price")}),
+    )
+    type = forms.ChoiceField(
+        required=False,
+        choices=[("", _("Retail and wholesale")), *Shop.Type.choices],
+        widget=forms.Select(attrs={**CHIP, "aria-label": _("Shop type")}),
+    )
+    shop = forms.ModelChoiceField(
+        Shop.objects.filter(status=Shop.Status.APPROVED, owner__is_active=True),
+        required=False,
+        widget=forms.HiddenInput,
+    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["category"].queryset = Category.objects.groups_with_products()
+        self.fields["max_price"].choices = [
+            ("", _("Any price")),
+            *((price, _("Up to %(price)s") % {"price": tsh(price)}) for price in self.MAX_PRICES),
+        ]
+        self.full_clean()
+
+    @property
+    def chosen_shop(self):
+        return self.cleaned_data.get("shop")
+
+    @property
+    def has_choices(self):
+        return any(self.cleaned_data.values())
+
+    def results(self):
+        chosen = self.cleaned_data
+        products = Product.objects.visible().search(chosen.get("q", ""))
+        if chosen.get("region"):
+            products = products.filter(shop__region=chosen["region"])
+        if chosen.get("category"):
+            products = products.in_category(chosen["category"])
+        if chosen.get("max_price"):
+            affordable = ProductVariant.objects.filter(price__lte=chosen["max_price"])
+            products = products.filter(pk__in=affordable.values("product"))
+        if chosen.get("type"):
+            products = products.filter(shop__type=chosen["type"])
+        if chosen.get("shop"):
+            products = products.filter(shop=chosen["shop"])
+        return products.for_cards()

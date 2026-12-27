@@ -21,8 +21,9 @@ class PrepareImageTests(SimpleTestCase):
         return [Image.open(file) for file in images.prepare_image(upload)]
 
     def test_large_photo_is_reduced_to_webp(self):
-        full, thumbnail = self.prepare(photo((3200, 2400)))
+        full, medium, thumbnail = self.prepare(photo((3200, 2400)))
         self.assertEqual((full.format, full.size), ("WEBP", (1600, 1200)))
+        self.assertEqual(medium.size, (800, 600))
         self.assertEqual(thumbnail.size, (400, 300))
 
     def test_small_photo_is_not_enlarged(self):
@@ -32,12 +33,12 @@ class PrepareImageTests(SimpleTestCase):
         exif = Image.Exif()
         exif[ORIENTATION] = 6
         exif[GPS] = {1: "S", 2: (6.0, 48.0, 0.0)}
-        full, _ = self.prepare(photo((800, 600), exif=exif))
+        full, *_ = self.prepare(photo((800, 600), exif=exif))
         self.assertEqual(full.size, (600, 800))
         self.assertFalse(full.getexif())
 
     def test_transparent_background_becomes_white(self):
-        full, _ = self.prepare(photo(format="PNG", mode="RGBA", color=(0, 0, 0, 0)))
+        full, *_ = self.prepare(photo(format="PNG", mode="RGBA", color=(0, 0, 0, 0)))
         self.assertEqual(full.convert("RGB").getpixel((0, 0)), (255, 255, 255))
 
     def test_bad_files_rejected(self):
@@ -87,7 +88,14 @@ class ProductImageTests(CatalogTestCase):
 
     def test_removing_photo_deletes_its_files(self):
         image = add_image(self.new_product(), photo())
-        storage, names = image.image.storage, [image.image.name, image.thumbnail.name]
+        storage, names = (
+            image.image.storage,
+            [
+                image.image.name,
+                image.medium.name,
+                image.thumbnail.name,
+            ],
+        )
         with self.captureOnCommitCallbacks(execute=True):
             remove_image(image)
         self.assertFalse(ProductImage.objects.exists())
