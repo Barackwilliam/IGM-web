@@ -157,7 +157,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Commission inakatwa kwenye bidhaa tu, sio delivery; Admin anaweka asilimia moja kwenye admin (default 0), na order inahifadhi nakala ya siku ya kuagiza. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
-- Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database ya Render badala ya Supabase, ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha.
+- Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database yake (ya Render, au project ya Supabase ya demo pekee), ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions

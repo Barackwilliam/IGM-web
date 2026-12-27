@@ -16,5 +16,6 @@ ROOT_URLCONF = "demo.urls"
 PAYMENT_PROVIDER = "payments.practice.Practice"
 DEMO_PASSWORD = env("DEMO_PASSWORD", default="")
 
-# Database iko kwenye mtandao wa ndani wa Render, ambako TLS si lazima.
-DATABASES["default"]["OPTIONS"]["sslmode"] = "prefer"
+# Database ya ndani ya Render (host haina nukta) haihitaji TLS. Ya nje, kama Supabase, ni lazima.
+if "." not in DATABASES["default"]["HOST"]:
+    DATABASES["default"]["OPTIONS"]["sslmode"] = "prefer"
