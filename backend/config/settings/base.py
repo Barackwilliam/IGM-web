@@ -24,6 +24,7 @@ INSTALLED_APPS = [
     "accounts",
     "sellers",
     "catalog",
+    "assistant",
 ]
 
 MIDDLEWARE = [
@@ -86,6 +87,12 @@ MEDIA_ROOT = BASE_DIR / "media"
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
+
+# AI ya muuzaji. Bila key inazimika, na muuzaji anaandika mwenyewe.
+GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
+GEMINI_MODEL = env("GEMINI_MODEL", default="gemini-3.5-flash-lite")
+AI_DAILY_LIMIT_PER_SHOP = 10
+AI_MONTHLY_LIMIT = env.int("AI_MONTHLY_LIMIT", default=3000)
 
 LOGGING = {
     "version": 1,

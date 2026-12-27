@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 02:55+0300\n"
+"POT-Creation-Date: 2026-12-27 03:09+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -149,6 +149,50 @@ msgstr "iliombewa idhini"
 msgid "This is not possible in the current status."
 msgstr "Hili haliwezekani kwa hali ya sasa."
 
+#: assistant/apps.py:7
+msgid "AI assistant"
+msgstr "Msaidizi wa AI"
+
+#: assistant/gemini.py:80 assistant/services.py:50
+msgid "AI help is not available right now. You can write the details yourself."
+msgstr "Msaada wa AI haupatikani kwa sasa. Unaweza kuandika maelezo mwenyewe."
+
+#: assistant/models.py:11 catalog/models.py:58 sellers/models.py:31
+msgid "shop"
+msgstr "duka"
+
+#: assistant/models.py:13 catalog/models.py:66 sellers/models.py:28
+msgid "created at"
+msgstr "iliundwa"
+
+#: assistant/models.py:15
+msgid "tokens sent"
+msgstr "tokens zilizotumwa"
+
+#: assistant/models.py:16
+msgid "tokens received"
+msgstr "tokens zilizopokelewa"
+
+#: assistant/models.py:19
+msgid "AI request"
+msgstr "ombi la AI"
+
+#: assistant/models.py:20
+msgid "AI requests"
+msgstr "maombi ya AI"
+
+#: assistant/services.py:25
+msgid "Choose 1 to 3 photos."
+msgstr "Chagua picha 1 hadi 3."
+
+#: assistant/services.py:27
+msgid "The notes are too long."
+msgstr "Maelezo ya ziada ni marefu mno."
+
+#: assistant/services.py:46
+msgid "You have used all your AI help for today. Try again tomorrow."
+msgstr "Umemaliza msaada wa AI wa leo. Jaribu tena kesho."
+
 #: audit/apps.py:7
 msgid "Audit log"
 msgstr "Kumbukumbu za vitendo"
@@ -233,10 +277,6 @@ msgstr "categories"
 msgid "A category cannot be inside itself."
 msgstr "Category haiwezi kuwa ndani yake yenyewe."
 
-#: catalog/models.py:58 sellers/models.py:31
-msgid "shop"
-msgstr "duka"
-
 #: catalog/models.py:63
 msgid "product name"
 msgstr "jina la bidhaa"
@@ -248,10 +288,6 @@ msgstr "maelezo"
 #: catalog/models.py:65
 msgid "minimum order quantity"
 msgstr "kiwango cha chini cha kuagiza"
-
-#: catalog/models.py:66 sellers/models.py:28
-msgid "created at"
-msgstr "iliundwa"
 
 #: catalog/models.py:71
 msgid "product"

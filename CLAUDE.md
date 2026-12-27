@@ -69,6 +69,7 @@ backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
 backend/sellers/    # Shop, uthibitisho (NIDA/TIN)
 backend/catalog/    # Category, Product, ProductVariant, ProductImage; images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
+backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -82,6 +83,7 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
+python manage.py draft_product picha.jpg --notes "..." --language sw   # jaribu AI; inahitaji GEMINI_API_KEY
 # Baada ya kuongeza maandishi ya UI (inahitaji gettext; kagua zilizowekwa alama "fuzzy"):
 python manage.py makemessages -l sw --ignore=.venv && python manage.py compilemessages --ignore=.venv
 ```
@@ -92,6 +94,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - SECRET_KEY: siri ya Django (lazima production)
 - DATABASE_URL: Postgres ya Supabase, session pooler (tupu kwenye dev = SQLite)
 - ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS: domains za production
+- GEMINI_API_KEY (hiari; tupu = AI imezimwa), GEMINI_MODEL, AI_MONTHLY_LIMIT
 
 ## 🧭 Maamuzi muhimu
 - Jukwaa moja lenye role-based permissions, kwa sababu mteja hataki mifumo iliyotengana.
@@ -113,6 +116,8 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
+- AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
+- Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -134,9 +139,7 @@ Imekamilika:
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
 - Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
-
-Inaendelea:
-- AI ya muuzaji.
+- AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Haijajaribiwa na Gemini halisi, inasubiri key.
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
@@ -144,12 +147,13 @@ Inaendelea:
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
-1. AI ya muuzaji: kuchagua provider na gharama zake, kisha kuijenga.
+1. Kupata GEMINI_API_KEY na kupima ubora wa Kiswahili kwa picha halisi (`draft_product`).
 2. Supabase Storage kwa picha (LAZIMA kabla ya online).
-3. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
-4. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
-5. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-6. Wiki 2: database design na screens kwa idhini ya mteja.
-7. Kubaliana na mteja lini repo itahamishiwa IGM.
+3. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
+4. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
+5. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
+6. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
+7. Wiki 2: database design na screens kwa idhini ya mteja.
+8. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).
