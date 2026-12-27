@@ -6,7 +6,7 @@ from accounts.models import Role, User
 from approval.services import approve, reject
 from audit.models import AuditLog
 from sellers.models import Shop
-from sellers.services import open_shop, register_seller, submit_for_review
+from sellers.services import open_shop, register_seller, set_location, submit_for_review
 
 PASSWORD = "Siri-ya-majaribio-1"
 NIDA = "19900101-12345-12345-12"
@@ -133,6 +133,10 @@ class AdminReviewTests(SellerTestCase):
         self.assertContains(self.client.get(self.url), "19900101123451234512")
         self.assertEqual(self.status_after(decision="approve"), Shop.Status.APPROVED)
         self.assertEqual(self.client.get(self.url).status_code, 200)
+
+    def test_staff_can_open_shop_on_map(self):
+        set_location(self.shop, latitude="-2.5164", longitude="32.9175", show_exact_location=False)
+        self.assertContains(self.client.get(self.url), "mlat=-2.516400&amp;mlon=32.917500")
 
     def test_reject_needs_reason(self):
         self.assertEqual(self.status_after(decision="reject"), Shop.Status.PENDING)

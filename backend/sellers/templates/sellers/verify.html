@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Get approved" %}{% endblock %}
+{% block heading %}{% translate "Get approved" %}{% endblock %}
+
+{% block content %}
+  <p>{% translate "IGM checks every shop before customers see it." %}</p>
+  <form method="post" class="flex flex-col gap-5">
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% include "components/field.html" with field=form.national_id %}
+    {% translate "(if you have one)" as optional %}
+    {% include "components/field.html" with field=form.tin hint=optional %}
+    <div class="rounded-lg bg-surface p-3.5 text-[15px]">
+      <p class="font-semibold">{% translate "Who can see this?" %}</p>
+      <p class="text-muted">
+        {% translate "Only IGM staff. Customers and other sellers never see your NIDA number or TIN." %}
+      </p>
+    </div>
+    <button class="button">{% translate "Send to IGM" %}</button>
+  </form>
+{% endblock %}

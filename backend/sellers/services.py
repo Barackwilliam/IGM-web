@@ -18,17 +18,39 @@ def register_seller(*, full_name, phone, email, password):
     user = User(full_name=full_name, phone=phone, email=email, role=Role.SELLER)
     user.set_password(password)
     user.full_clean()
-    validate_password(password, user)
+    try:
+        validate_password(password, user)
+    except ValidationError as error:
+        raise ValidationError({"password": error}) from error
     user.save()
     return user
 
 
 @transaction.atomic
-def open_shop(owner, *, name, type, region, description=""):
+def open_shop(
+    owner,
+    *,
+    name,
+    type,
+    region,
+    description="",
+    latitude=None,
+    longitude=None,
+    show_exact_location=False,
+):
     if owner.is_staff:
         raise PermissionDenied("IGM staff cannot own a shop.")
 
-    shop = Shop(owner=owner, name=name.strip(), type=type, region=region, description=description)
+    shop = Shop(
+        owner=owner,
+        name=name.strip(),
+        type=type,
+        region=region,
+        description=description,
+        latitude=latitude,
+        longitude=longitude,
+        show_exact_location=show_exact_location,
+    )
     shop.full_clean()
     shop.save()
 
@@ -36,6 +58,14 @@ def open_shop(owner, *, name, type, region, description=""):
         owner.role = Role.SELLER
         owner.save(update_fields=["role"])
     return shop
+
+
+def set_location(shop, *, latitude, longitude, show_exact_location):
+    shop.latitude = latitude
+    shop.longitude = longitude
+    shop.show_exact_location = show_exact_location
+    shop.full_clean()
+    shop.save(update_fields=["latitude", "longitude", "show_exact_location"])
 
 
 @transaction.atomic

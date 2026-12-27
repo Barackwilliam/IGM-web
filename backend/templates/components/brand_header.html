@@ -1,0 +1,15 @@
+{% load i18n %}{% get_current_language as language %}
+<header class="flex flex-col gap-5 bg-brand px-5 pt-5 pb-6 text-white">
+  <div class="flex items-center justify-between">
+    <span class="text-3xl font-bold tracking-tight">IGM</span>
+    <form method="post" action="{% url 'set_language' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <button name="language" value="{% if language == 'sw' %}en{% else %}sw{% endif %}"
+              class="min-h-11 cursor-pointer rounded-lg border border-white px-3.5 font-semibold">
+        {% if language == "sw" %}English{% else %}Kiswahili{% endif %}
+      </button>
+    </form>
+  </div>
+  <h1 class="text-3xl leading-tight font-bold tracking-tight">{{ title }}</h1>
+</header>

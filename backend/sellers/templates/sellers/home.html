@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{{ shop.name }}{% endblock %}
+
+{% block header %}
+  {% include "components/brand_header.html" with title=shop.name %}
+  <div class="bg-sun px-5 py-3.5 text-[15px]">
+    {% if shop.status == "approved" %}
+      <strong>{% translate "Your shop is approved." %}</strong>
+    {% elif shop.status == "pending" %}
+      <strong>{% translate "IGM is checking your shop." %}</strong>
+      {% translate "Customers cannot see it yet." %}
+    {% elif shop.status == "rejected" %}
+      <strong>{% translate "IGM did not approve your shop." %}</strong>
+      {{ shop.rejection_reason }}
+    {% else %}
+      <strong>{% translate "Customers cannot see your shop yet." %}</strong>
+      {% translate "Finish the steps below and IGM will check it." %}
+    {% endif %}
+  </div>
+{% endblock %}
+
+{% block content %}
+  {% translate "Start" as start %}
+  {% translate "Change" as change %}
+  {% translate "Send again" as send_again %}
+  {% url "sellers:location" as location_url %}
+  {% url "sellers:verify" as verify_url %}
+  <section>
+    <h2 class="text-lg font-semibold">{% translate "Get your shop ready" %}</h2>
+    <ul>
+      {% translate "Open your shop" as name %}
+      {% with detail=shop.get_type_display|add:", "|add:shop.get_region_display %}
+        {% include "sellers/_step.html" with done=True %}
+      {% endwith %}
+
+      {% translate "Put your shop on the map" as name %}
+      {% if not shop.is_on_map %}
+        {% translate "Customers can find shops near them" as detail %}
+        {% include "sellers/_step.html" with done=False link=location_url link_text=start %}
+      {% else %}
+        {% if shop.show_exact_location %}
+          {% translate "Customers will see the exact place" as detail %}
+        {% else %}
+          {% translate "Customers will see the area only" as detail %}
+        {% endif %}
+        {% include "sellers/_step.html" with done=True link=location_url link_text=change %}
+      {% endif %}
+
+      {% translate "Send your NIDA number" as name %}
+      {% if shop.status == "draft" %}
+        {% translate "IGM needs it to approve you" as detail %}
+        {% include "sellers/_step.html" with done=False link=verify_url link_text=start %}
+      {% elif shop.status == "rejected" %}
+        {% translate "Correct what IGM told you, then send again" as detail %}
+        {% include "sellers/_step.html" with done=False link=verify_url link_text=send_again %}
+      {% else %}
+        {% translate "Sent" as detail %}
+        {% include "sellers/_step.html" with done=True %}
+      {% endif %}
+    </ul>
+  </section>
+  <form method="post" action="{% url 'logout' %}" class="mt-auto">
+    {% csrf_token %}
+    <button class="button button-outline">{% translate "Log out" %}</button>
+  </form>
+{% endblock %}

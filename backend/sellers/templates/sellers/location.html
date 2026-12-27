@@ -1,0 +1,14 @@
+{% extends "sellers/_map_page.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Shop location" %}{% endblock %}
+{% block heading %}{% translate "Shop location" %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="flex flex-col gap-5">
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% include "sellers/_location.html" %}
+    <button class="button">{% translate "Save location" %}</button>
+  </form>
+{% endblock %}

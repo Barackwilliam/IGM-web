@@ -1,0 +1,29 @@
+{% load i18n static %}{% get_current_language as language %}<!doctype html>
+<html lang="{{ language }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} | IGM</title>
+  <link rel="preload" href="{% static 'fonts/instrument-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  {% block head %}{% endblock %}
+</head>
+<body class="bg-surface text-ink">
+  <div class="mx-auto flex min-h-screen max-w-md flex-col bg-white">
+    {% block header %}
+      <header class="flex min-h-17 items-center gap-1 border-b border-line px-5">
+        <a href="{% url 'sellers:home' %}" aria-label="{% translate 'Back' %}"
+           class="-ml-3 flex size-11 items-center justify-center text-ink">
+          <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <h1 class="text-xl font-semibold">{% block heading %}{% endblock %}</h1>
+      </header>
+    {% endblock %}
+    <main class="flex grow flex-col gap-5 p-5">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

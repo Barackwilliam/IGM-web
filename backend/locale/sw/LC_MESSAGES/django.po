@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 03:09+0300\n"
+"POT-Creation-Date: 2026-12-27 03:46+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -37,6 +37,10 @@ msgstr "Akaunti"
 msgid "Phone or email"
 msgstr "Simu au email"
 
+#: accounts/forms.py:25
+msgid "Wrong phone, email or password."
+msgstr "Simu, email au nenosiri si sahihi."
+
 #: accounts/models.py:12
 msgid "Customer"
 msgstr "Mteja"
@@ -53,49 +57,68 @@ msgstr "Staff wa IGM"
 msgid "Administrator"
 msgstr "Msimamizi mkuu"
 
-#: accounts/models.py:38 sellers/admin.py:19
+#: accounts/models.py:39 sellers/admin.py:21
 msgid "phone"
 msgstr "simu"
 
-#: accounts/models.py:39 sellers/admin.py:23
+#: accounts/models.py:42
+msgid "This phone number is already in use."
+msgstr "Namba hii ya simu tayari inatumika."
+
+#: accounts/models.py:44 sellers/admin.py:25
 msgid "email"
 msgstr "email"
 
-#: accounts/models.py:40
+#: accounts/models.py:45
 msgid "full name"
 msgstr "jina kamili"
 
-#: accounts/models.py:41
+#: accounts/models.py:46
 msgid "role"
 msgstr "wadhifa"
 
-#: accounts/models.py:42
+#: accounts/models.py:47
 msgid "active"
 msgstr "hai"
 
-#: accounts/models.py:43
+#: accounts/models.py:48
 msgid "phone verified at"
 msgstr "simu ilithibitishwa"
 
-#: accounts/models.py:44
+#: accounts/models.py:49
 msgid "date joined"
 msgstr "alijiunga"
 
-#: accounts/models.py:53
+#: accounts/models.py:58
 msgid "user"
 msgstr "mtumiaji"
 
-#: accounts/models.py:54
+#: accounts/models.py:59
 msgid "users"
 msgstr "watumiaji"
 
-#: accounts/models.py:59
+#: accounts/models.py:64
 msgid "This email is already in use."
 msgstr "Email hii tayari inatumika."
 
 #: accounts/phone.py:19
 msgid "Enter a valid Tanzanian phone number, e.g. 0712 345 678."
 msgstr "Weka namba sahihi ya simu ya Tanzania, mfano 0712 345 678."
+
+#: accounts/templates/accounts/login.html:4
+#: accounts/templates/accounts/login.html:7
+#: accounts/templates/accounts/login.html:18
+#: sellers/templates/sellers/sign_up.html:22
+msgid "Log in"
+msgstr "Ingia"
+
+#: accounts/templates/accounts/login.html:21
+msgid "New to IGM?"
+msgstr "Mgeni IGM?"
+
+#: accounts/templates/accounts/login.html:21
+msgid "Start selling"
+msgstr "Anza kuuza"
 
 #: approval/admin.py:14
 msgid "Decision"
@@ -157,11 +180,11 @@ msgstr "Msaidizi wa AI"
 msgid "AI help is not available right now. You can write the details yourself."
 msgstr "Msaada wa AI haupatikani kwa sasa. Unaweza kuandika maelezo mwenyewe."
 
-#: assistant/models.py:11 catalog/models.py:58 sellers/models.py:31
+#: assistant/models.py:11 catalog/models.py:58 sellers/models.py:52
 msgid "shop"
 msgstr "duka"
 
-#: assistant/models.py:13 catalog/models.py:66 sellers/models.py:28
+#: assistant/models.py:13 catalog/models.py:66 sellers/models.py:49
 msgid "created at"
 msgstr "iliundwa"
 
@@ -281,7 +304,7 @@ msgstr "Category haiwezi kuwa ndani yake yenyewe."
 msgid "product name"
 msgstr "jina la bidhaa"
 
-#: catalog/models.py:64 sellers/models.py:26
+#: catalog/models.py:64 sellers/models.py:28
 msgid "description"
 msgstr "maelezo"
 
@@ -373,15 +396,19 @@ msgstr "Weka picha nyingine kabla ya kuondoa hii."
 msgid "The photos have changed. Reload the page."
 msgstr "Picha zimebadilika. Fungua ukurasa upya."
 
-#: config/urls.py:13
+#: config/urls.py:16
 msgid "Administration"
 msgstr "Usimamizi"
 
-#: sellers/admin.py:27 sellers/models.py:50
+#: sellers/admin.py:29
+msgid "location"
+msgstr "mahali"
+
+#: sellers/admin.py:39 sellers/models.py:80
 msgid "national ID (NIDA)"
 msgstr "namba ya NIDA"
 
-#: sellers/admin.py:31 sellers/models.py:55
+#: sellers/admin.py:43 sellers/models.py:85
 msgid "TIN"
 msgstr "TIN"
 
@@ -389,54 +416,285 @@ msgstr "TIN"
 msgid "Sellers"
 msgstr "Wauzaji"
 
-#: sellers/models.py:14
+#: sellers/forms.py:17
+msgid "Your name"
+msgstr "Jina lako"
+
+#: sellers/forms.py:18
+msgid "Phone number"
+msgstr "Namba ya simu"
+
+#: sellers/forms.py:19
+msgid "Email"
+msgstr "Email"
+
+#: sellers/forms.py:20
+msgid "Password"
+msgstr "Nenosiri"
+
+#: sellers/forms.py:38
+msgid "What can customers see?"
+msgstr "Wateja waone nini?"
+
+#: sellers/forms.py:40
+msgid "Exact place: I have a shop they can visit"
+msgstr "Sehemu kamili: nina duka wanaloweza kutembelea"
+
+#: sellers/forms.py:41
+msgid "Area only: I sell from home"
+msgstr "Eneo tu: nauzia nyumbani"
+
+#: sellers/forms.py:56
+msgid "Shop name"
+msgstr "Jina la duka"
+
+#: sellers/forms.py:56
+msgid "How do you sell?"
+msgstr "Unauza vipi?"
+
+#: sellers/forms.py:56
+msgid "Region"
+msgstr "Mkoa"
+
+#: sellers/forms.py:67
+msgid "Retail: one item or more"
+msgstr "Rejareja: kuanzia kimoja"
+
+#: sellers/forms.py:68
+msgid "Wholesale: large quantities"
+msgstr "Jumla: kwa wingi"
+
+#: sellers/forms.py:76
+msgid "NIDA number"
+msgstr "Namba ya NIDA"
+
+#: sellers/models.py:16
 msgid "Retail"
 msgstr "Rejareja"
 
-#: sellers/models.py:15
+#: sellers/models.py:17
 msgid "Wholesale"
 msgstr "Jumla"
 
-#: sellers/models.py:21
+#: sellers/models.py:23
 msgid "owner"
 msgstr "mmiliki"
 
-#: sellers/models.py:23
+#: sellers/models.py:25
 msgid "shop name"
 msgstr "jina la duka"
 
-#: sellers/models.py:24
+#: sellers/models.py:26
 msgid "shop type"
 msgstr "aina ya duka"
 
-#: sellers/models.py:25
+#: sellers/models.py:27
 msgid "region"
 msgstr "mkoa"
 
 #: sellers/models.py:32
+msgid "latitude"
+msgstr "latitudo"
+
+#: sellers/models.py:40
+msgid "longitude"
+msgstr "longitudo"
+
+#: sellers/models.py:47
+msgid "show exact location"
+msgstr "onyesha sehemu kamili"
+
+#: sellers/models.py:53
 msgid "shops"
 msgstr "maduka"
 
-#: sellers/models.py:37
+#: sellers/models.py:58
 msgid "This shop name is already taken."
 msgstr "Jina hili la duka tayari linatumika."
 
-#: sellers/models.py:52
+#: sellers/models.py:82
 msgid "A NIDA number has 20 digits."
 msgstr "Namba ya NIDA ina tarakimu 20."
 
-#: sellers/models.py:58
+#: sellers/models.py:88
 msgid "A TIN has 9 digits."
 msgstr "TIN ina tarakimu 9."
 
-#: sellers/models.py:62
+#: sellers/models.py:92
 msgid "seller verification"
 msgstr "uthibitisho wa muuzaji"
 
-#: sellers/models.py:63
+#: sellers/models.py:93
 msgid "seller verifications"
 msgstr "uthibitisho wa wauzaji"
 
 #: sellers/services.py:16
 msgid "Enter your email address."
 msgstr "Weka email yako."
+
+#: sellers/templates/sellers/_location.html:3
+msgid "Where is your shop?"
+msgstr "Duka lako liko wapi?"
+
+#: sellers/templates/sellers/_location.html:4
+msgid "Move the map until the pin is on your shop."
+msgstr "Sogeza ramani hadi pin iwe juu ya duka lako."
+
+#: sellers/templates/sellers/_location.html:8
+msgid "The pin is placed."
+msgstr "Pin imewekwa."
+
+#: sellers/templates/sellers/_location.html:9
+msgid "Zoom in until you can see your street."
+msgstr "Kuza ramani hadi uone mtaa wako."
+
+#: sellers/templates/sellers/_location.html:10
+msgid "We could not get your location. Move the map instead."
+msgstr "Hatukuweza kupata mahali ulipo. Sogeza ramani mwenyewe."
+
+#: sellers/templates/sellers/_location.html:20
+msgid "Place the pin inside Tanzania."
+msgstr "Weka pin ndani ya Tanzania."
+
+#: sellers/templates/sellers/_location.html:25
+msgid "Use where I am now"
+msgstr "Tumia mahali nilipo sasa"
+
+#: sellers/templates/sellers/home.html:10
+msgid "Your shop is approved."
+msgstr "Duka lako limekubaliwa."
+
+#: sellers/templates/sellers/home.html:12
+msgid "IGM is checking your shop."
+msgstr "IGM inakagua duka lako."
+
+#: sellers/templates/sellers/home.html:13
+msgid "Customers cannot see it yet."
+msgstr "Wateja bado hawalioni."
+
+#: sellers/templates/sellers/home.html:15
+msgid "IGM did not approve your shop."
+msgstr "IGM haijakubali duka lako."
+
+#: sellers/templates/sellers/home.html:18
+msgid "Customers cannot see your shop yet."
+msgstr "Wateja bado hawaoni duka lako."
+
+#: sellers/templates/sellers/home.html:19
+msgid "Finish the steps below and IGM will check it."
+msgstr "Maliza hatua zilizo hapa chini, kisha IGM italikagua."
+
+#: sellers/templates/sellers/home.html:25
+msgid "Start"
+msgstr "Anza"
+
+#: sellers/templates/sellers/home.html:26
+msgid "Change"
+msgstr "Badilisha"
+
+#: sellers/templates/sellers/home.html:27
+msgid "Send again"
+msgstr "Tuma tena"
+
+#: sellers/templates/sellers/home.html:31
+msgid "Get your shop ready"
+msgstr "Andaa duka lako"
+
+#: sellers/templates/sellers/home.html:33
+#: sellers/templates/sellers/open_shop.html:4
+#: sellers/templates/sellers/open_shop.html:7
+msgid "Open your shop"
+msgstr "Fungua duka lako"
+
+#: sellers/templates/sellers/home.html:38
+msgid "Put your shop on the map"
+msgstr "Weka duka kwenye ramani"
+
+#: sellers/templates/sellers/home.html:40
+msgid "Customers can find shops near them"
+msgstr "Ili wateja walio karibu walione"
+
+#: sellers/templates/sellers/home.html:44
+msgid "Customers will see the exact place"
+msgstr "Wateja wataona sehemu kamili"
+
+#: sellers/templates/sellers/home.html:46
+msgid "Customers will see the area only"
+msgstr "Wateja wataona eneo tu"
+
+#: sellers/templates/sellers/home.html:51
+msgid "Send your NIDA number"
+msgstr "Tuma namba yako ya NIDA"
+
+#: sellers/templates/sellers/home.html:53
+msgid "IGM needs it to approve you"
+msgstr "IGM inaihitaji ili ikukubali"
+
+#: sellers/templates/sellers/home.html:56
+msgid "Correct what IGM told you, then send again"
+msgstr "Rekebisha ulichoambiwa na IGM, kisha tuma tena"
+
+#: sellers/templates/sellers/home.html:59
+msgid "Sent"
+msgstr "Imetumwa"
+
+#: sellers/templates/sellers/home.html:66
+msgid "Log out"
+msgstr "Toka"
+
+#: sellers/templates/sellers/location.html:4
+#: sellers/templates/sellers/location.html:5
+msgid "Shop location"
+msgstr "Mahali pa duka"
+
+#: sellers/templates/sellers/location.html:12
+msgid "Save location"
+msgstr "Hifadhi mahali"
+
+#: sellers/templates/sellers/open_shop.html:19
+msgid "Open shop"
+msgstr "Fungua duka"
+
+#: sellers/templates/sellers/sign_up.html:4
+#: sellers/templates/sellers/sign_up.html:7
+msgid "Sell on IGM"
+msgstr "Uza kupitia IGM"
+
+#: sellers/templates/sellers/sign_up.html:19
+msgid "Create account"
+msgstr "Fungua akaunti"
+
+#: sellers/templates/sellers/sign_up.html:22
+msgid "Already have an account?"
+msgstr "Una akaunti tayari?"
+
+#: sellers/templates/sellers/verify.html:4
+#: sellers/templates/sellers/verify.html:5
+msgid "Get approved"
+msgstr "Omba idhini"
+
+#: sellers/templates/sellers/verify.html:8
+msgid "IGM checks every shop before customers see it."
+msgstr "IGM inakagua kila duka kabla wateja hawajaliona."
+
+#: sellers/templates/sellers/verify.html:13
+msgid "(if you have one)"
+msgstr "(kama unayo)"
+
+#: sellers/templates/sellers/verify.html:16
+msgid "Who can see this?"
+msgstr "Nani anaona taarifa hizi?"
+
+#: sellers/templates/sellers/verify.html:18
+msgid ""
+"Only IGM staff. Customers and other sellers never see your NIDA number or "
+"TIN."
+msgstr "Wafanyakazi wa IGM tu. Wateja na wauzaji wengine hawaoni kamwe namba yako ya NIDA wala TIN."
+
+#: sellers/templates/sellers/verify.html:21
+msgid "Send to IGM"
+msgstr "Tuma kwa IGM"
+
+#: templates/base.html:15
+msgid "Back"
+msgstr "Rudi"

@@ -35,6 +35,8 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
+      # CSS inajengwa na Tailwind na ku-commit; isipitwe na wakati.
+      - run: npm ci && npm run css && git diff --exit-code static/css
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
       # CVE-2026-137940: ImageMath + TIFF tu; hatutumii zote mbili. Ondoa Pillow ikitoa marekebisho.

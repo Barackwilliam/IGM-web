@@ -1,21 +1,28 @@
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import path
+from django.contrib.auth.views import LogoutView
+from django.urls import include, path
 from django.utils.translation import gettext_lazy as _
+from django.views.i18n import set_language
 
-from accounts.forms import PhoneOrEmailAuthenticationForm
+from accounts.forms import StaffLoginForm
+from accounts.views import LoginPage
 
 from .views import healthz
 
 admin.site.site_header = "IGM"
 admin.site.site_title = "IGM"
 admin.site.index_title = _("Administration")
-admin.site.login_form = PhoneOrEmailAuthenticationForm
+admin.site.login_form = StaffLoginForm
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("healthz", healthz, name="healthz"),
+    path("language/", set_language, name="set_language"),
+    path("login/", LoginPage.as_view(), name="login"),
+    path("logout/", LogoutView.as_view(), name="logout"),
+    path("", include("sellers.urls")),
 ]
 
 # Dev tu: static() hairudishi kitu DEBUG ikiwa False.

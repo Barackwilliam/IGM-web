@@ -1,0 +1,18 @@
+{# Hatua moja ya kuandaa duka. #}
+<li class="flex items-center gap-3 border-b border-line py-3">
+  {% if done %}
+    <span class="flex size-7 flex-none items-center justify-center rounded-full bg-brand text-white">
+      <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+    </span>
+  {% else %}
+    <span class="size-7 flex-none rounded-full border-2 border-field"></span>
+  {% endif %}
+  <div class="grow">
+    <p class="font-semibold">{{ name }}</p>
+    <p class="text-sm text-muted">{{ detail }}</p>
+  </div>
+  {% if link %}
+    <a href="{{ link }}" aria-label="{{ link_text }}: {{ name }}" class="flex min-h-11 items-center">{{ link_text }}</a>
+  {% endif %}
+</li>

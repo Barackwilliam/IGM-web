@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Log in" %}{% endblock %}
+
+{% block header %}
+  {% translate "Log in" as title %}
+  {% include "components/brand_header.html" %}
+{% endblock %}
+
+{% block content %}
+  <form method="post" class="flex flex-col gap-5">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "components/form_errors.html" %}
+    {% include "components/field.html" with field=form.username %}
+    {% include "components/field.html" with field=form.password %}
+    <button class="button">{% translate "Log in" %}</button>
+  </form>
+  <p class="text-muted">
+    {% translate "New to IGM?" %} <a href="{% url 'sellers:sign_up' %}">{% translate "Start selling" %}</a>
+  </p>
+{% endblock %}

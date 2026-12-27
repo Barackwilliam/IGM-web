@@ -1,0 +1,14 @@
+{# Machaguo makubwa ya kugusa, yaliyopangwa pembeni. #}
+<fieldset class="flex flex-col gap-1.5">
+  <legend class="mb-1.5 text-[15px] font-semibold">{{ field.label }}</legend>
+  <div class="grid grid-cols-2 gap-2.5">
+    {% for option in field %}
+      <label for="{{ option.id_for_label }}"
+             class="flex min-h-16 cursor-pointer items-start gap-2.5 rounded-lg border border-field p-3 has-checked:border-brand has-checked:ring-1 has-checked:ring-brand">
+        {{ option.tag }}
+        <span>{{ option.choice_label }}</span>
+      </label>
+    {% endfor %}
+  </div>
+  {% if field.errors %}<p class="error">{{ field.errors.0 }}</p>{% endif %}
+</fieldset>

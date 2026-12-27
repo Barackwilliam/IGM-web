@@ -35,7 +35,12 @@ class UserManager(BaseUserManager):
 class User(AbstractBaseUser, PermissionsMixin):
     """Mtumiaji yeyote wa IGM. Simu ndiyo utambulisho mkuu; email ni hiari."""
 
-    phone = PhoneField(_("phone"), max_length=16, unique=True)
+    phone = PhoneField(
+        _("phone"),
+        max_length=16,
+        unique=True,
+        error_messages={"unique": _("This phone number is already in use.")},
+    )
     email = models.EmailField(_("email"), null=True, blank=True)  # noqa: DJ001 (unique ikiwepo)
     full_name = models.CharField(_("full name"), max_length=150)
     role = models.CharField(_("role"), max_length=16, choices=Role, default=Role.CUSTOMER)

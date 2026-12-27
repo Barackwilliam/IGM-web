@@ -1,5 +1,7 @@
+from decimal import Decimal
+
 from django.conf import settings
-from django.core.validators import RegexValidator
+from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils.translation import gettext_lazy as _
@@ -25,6 +27,25 @@ class Shop(NeedsApproval):
     region = models.CharField(_("region"), max_length=32, choices=Region)
     description = models.TextField(_("description"), max_length=1000, blank=True)
 
+    # Mipaka ya Tanzania, ili pin isiangukie nchi nyingine.
+    latitude = models.DecimalField(
+        _("latitude"),
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(-12), MaxValueValidator(Decimal("-0.9"))],
+    )
+    longitude = models.DecimalField(
+        _("longitude"),
+        max_digits=9,
+        decimal_places=6,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(29), MaxValueValidator(41)],
+    )
+    show_exact_location = models.BooleanField(_("show exact location"), default=False)
+
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:
@@ -36,10 +57,19 @@ class Shop(NeedsApproval):
                 name="shop_name_unique_ci",
                 violation_error_message=_("This shop name is already taken."),
             ),
+            models.CheckConstraint(
+                condition=models.Q(latitude__isnull=True, longitude__isnull=True)
+                | models.Q(latitude__isnull=False, longitude__isnull=False),
+                name="shop_pin_complete",
+            ),
         ]
 
     def __str__(self):
         return self.name
+
+    @property
+    def is_on_map(self):
+        return self.latitude is not None
 
 
 class SellerVerification(models.Model):

@@ -68,9 +68,12 @@ backend/config/     # settings (base, dev, test, production), urls, healthz
 backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
 backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
-backend/sellers/    # Shop, uthibitisho (NIDA/TIN)
+backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muuzaji (/sell/, /shop/)
 backend/catalog/    # Category, Product, ProductVariant, ProductImage; images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
+backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
+backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
+backend/static/     # css, js, font, na Leaflet (vendor/)
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -84,9 +87,10 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
+npm ci && npm run css               # kila ukibadilisha class za Tailwind (css:watch wakati wa kazi)
 python manage.py draft_product picha.jpg --notes "..." --language sw   # jaribu AI; inahitaji GEMINI_API_KEY
 # Baada ya kuongeza maandishi ya UI (inahitaji gettext; kagua zilizowekwa alama "fuzzy"):
-python manage.py makemessages -l sw --ignore=.venv && python manage.py compilemessages --ignore=.venv
+python manage.py makemessages -l sw --ignore=.venv --ignore=node_modules && python manage.py compilemessages --ignore=.venv --ignore=node_modules
 ```
 
 ## 🔑 Environment variables
@@ -95,6 +99,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - SECRET_KEY: siri ya Django (lazima production)
 - DATABASE_URL: Postgres ya Supabase, session pooler (tupu kwenye dev = SQLite)
 - ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS: domains za production
+- MAP_TILES, MAP_ATTRIBUTION (hiari; tupu = OpenStreetMap)
 - GEMINI_API_KEY (hiari; tupu = AI imezimwa), GEMINI_MODEL, AI_MONTHLY_LIMIT
 
 ## 🧭 Maamuzi muhimu
@@ -118,6 +123,8 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
 - AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Model ni gemini-3.5-flash-lite (sekunde 1-2); 3.8-flash ina Kiswahili bora lakini ilichukua sekunde 35+. Free tier inaruhusu maombi 15 kwa dakika. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
+- Ramani ni Leaflet + OpenStreetMap wakati wa kujenga, kwa sababu ni bure bila key; server yao ni ya matumizi madogo.
+- Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": coordinates zake kamili zisitumwe kamwe kwa mteja (ukurasa wala API), zikadiriwe kwenye server.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
@@ -138,12 +145,12 @@ Imekamilika:
 - Nyaraka za mteja zimesomwa; mteja amelipa malipo ya awali.
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
-- Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
+- Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
 - Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Kurasa za muuzaji: michoro inasubiri idhini ya William na IGM: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
+- Kurasa za bidhaa na AI za muuzaji. Michoro (William amekubali; ya IGM bado): https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
@@ -152,11 +159,11 @@ Inaendelea:
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
-2. Kurasa za muuzaji baada ya idhini, pamoja na pin ya duka.
-3. Kuamua live tracking: nani anapeleka mzigo, provider wa ramani, bei na muda wa nyongeza.
+2. Kurasa za bidhaa: orodha, kuongeza, picha, AI, variants.
+3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Supabase Storage kwa picha (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
-6. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
+6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
 9. Wiki 2: database design na screens kwa idhini ya mteja.
