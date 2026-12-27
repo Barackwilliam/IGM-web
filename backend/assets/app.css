@@ -111,6 +111,13 @@
     @apply flex min-h-13 flex-1 items-center justify-center gap-2 text-[15px] font-semibold text-[#b9bedc] no-underline hover:text-white aria-[current]:font-bold aria-[current]:text-white;
   }
 
+  /* Ukurasa ulipo unaonyesha jina lake; vingine ni icon tu, ili vinne vienee kwenye simu. */
+  .nav-text {
+    a:not([aria-current]) > & {
+      @apply sr-only;
+    }
+  }
+
   /* Picha ya kwanza inajaza juu ya ukurasa; nyingine ni ndogo chini yake. Angalia photos.js. */
   .photos {
     @apply grid grid-cols-4 gap-2.5 px-5;

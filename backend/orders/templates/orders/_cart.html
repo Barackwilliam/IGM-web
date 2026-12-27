@@ -1,0 +1,56 @@
+{% load i18n money %}
+<main class="flex grow flex-col gap-4 px-5 pt-6">
+  <h1>{% translate "Your cart" %}</h1>
+  {% include "components/messages.html" %}
+
+  {% if summary.groups %}
+    {% if rates %}
+      <form method="post" action="{% url 'orders:region' %}" hx-post="{% url 'orders:region' %}"
+            hx-target="#cart" hx-trigger="change, submit" class="flex items-stretch gap-2">
+        {% csrf_token %}
+        <div class="field grow">
+          <label for="region">{% translate "Deliver to" %}</label>
+          <select id="region" name="region" required autocomplete="off" class="input cursor-pointer">
+            {% if not summary.rate %}<option value="">{% translate "Choose a region" %}</option>{% endif %}
+            {% for rate in rates %}
+              <option value="{{ rate.region }}" {% if rate == summary.rate %}selected{% endif %}>{{ rate.get_region_display }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <noscript><button class="button">{% translate "Save" %}</button></noscript>
+      </form>
+    {% endif %}
+
+    {% for group in summary.groups %}
+      <section class="flex flex-col gap-4 rounded-[28px] bg-surface p-4">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="min-w-0 text-[17px] font-bold wrap-anywhere">{{ group.shop.name }}</h2>
+          {% if group.delivery is not None %}
+            <p class="flex-none text-sm text-muted">{% translate "Delivery" %} {{ group.delivery|tsh }}</p>
+          {% endif %}
+        </div>
+        <ul class="flex flex-col gap-4">
+          {% for line in group.lines %}{% include "orders/_line.html" %}{% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+
+    <dl class="mt-auto grid grid-cols-[1fr_auto] gap-y-1 pt-2">
+      <dt>{% translate "Products" %}</dt><dd class="text-right font-bold">{{ summary.products|tsh }}</dd>
+      {% if summary.rate %}
+        <dt>{% translate "Delivery" %}</dt><dd class="text-right font-bold">{{ summary.delivery|tsh }}</dd>
+        <dt class="self-end text-xl font-extrabold">{% translate "Total" %}</dt>
+        <dd class="text-right text-3xl font-extrabold tracking-tighter">{{ summary.total|tsh }}</dd>
+      {% elif rates %}
+        <dt class="col-span-2 text-[15px] text-muted">{% translate "Choose a region to see the price of delivery." %}</dt>
+      {% endif %}
+    </dl>
+    {% if summary.has_problems %}<p class="error">{% translate "Fix the products marked in red before you order." %}</p>{% endif %}
+  {% else %}
+    <div class="flex flex-col gap-4 rounded-[28px] bg-sun p-5">
+      <p class="text-xl font-bold">{% translate "Nothing here yet. What you choose will wait for you here." %}</p>
+      <a href="{% url 'store:search' %}" class="button button-ink">{% translate "See products" %}</a>
+    </div>
+  {% endif %}
+</main>
+{% include "store/_nav.html" with current="cart" %}

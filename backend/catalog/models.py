@@ -98,7 +98,7 @@ class ProductQuerySet(models.QuerySet):
             self.annotate(
                 lowest_price=Subquery(variants.order_by("price").values("price")[:1]),
                 highest_price=Subquery(variants.order_by("-price").values("price")[:1]),
-                in_stock=Exists(variants.filter(stock__gt=0)),
+                in_stock=Exists(variants.filter(stock__gte=OuterRef("min_order_quantity"))),
             )
             .select_related("shop")
             .prefetch_related("images")
@@ -162,6 +162,11 @@ class ProductVariant(models.Model):
 
     def __str__(self):
         return " / ".join(filter(None, [self.size, self.color])) or self.product.name
+
+    @property
+    def in_stock(self):
+        """Stock iliyo chini ya kiwango cha chini cha kuuza haiwezi kununuliwa."""
+        return self.stock >= self.product.min_order_quantity
 
 
 class ProductImage(models.Model):

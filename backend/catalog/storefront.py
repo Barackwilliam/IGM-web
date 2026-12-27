@@ -39,7 +39,7 @@ def product_page(request, product_id):
     context = {
         "product": product,
         "options": options,
-        "chosen": next((option for option in options if option.stock), options[0]),
+        "chosen": next((option for option in options if option.in_stock), options[0]),
         "photos": product.images.all(),
         "back_url": _back_to_search(request),
     }

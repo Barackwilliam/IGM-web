@@ -6,6 +6,7 @@
 
 {% block header %}
   {% include "components/back.html" with url=back_url class="absolute top-4.5 left-4.5 z-20 bg-white" %}
+  <div class="absolute top-4.5 right-4.5 z-20">{% include "orders/_cart_button.html" %}</div>
   <div class="relative">
     <div {% if photos|length > 1 %}tabindex="0" role="group" aria-label="{% translate 'Photos' %}"{% endif %}
          class="flex h-104 snap-x snap-mandatory overflow-x-auto bg-sun-soft [scrollbar-width:none]">
@@ -32,7 +33,7 @@
   <div class="flex flex-col gap-1">
     <h1 class="text-[22px] leading-tight font-bold tracking-tight wrap-anywhere">{{ product.name }}</h1>
     <p data-price-shown class="text-4xl font-extrabold tracking-tighter">{{ chosen.price|tsh }}</p>
-    <p data-out-of-stock class="error" {% if chosen.stock %}hidden{% endif %}>{% translate "Out of stock" %}</p>
+    <p data-out-of-stock class="error" {% if chosen.in_stock %}hidden{% endif %}>{% translate "Out of stock" %}</p>
     {% if product.min_order_quantity > 1 %}
       <p class="text-[15px] text-muted">{% blocktranslate with quantity=product.min_order_quantity %}Sold from {{ quantity }} pieces{% endblocktranslate %}</p>
     {% endif %}
@@ -42,8 +43,8 @@
     <fieldset class="flex flex-wrap gap-2">
       <legend class="mb-2 font-bold">{% translate "Choose" %}</legend>
       {% for option in options %}
-        <label class="relative flex min-h-12 cursor-pointer items-center rounded-2xl bg-surface px-5 font-bold has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand {% if not option.stock %}line-through opacity-60{% endif %}">
-          <input type="radio" name="option" value="{{ option.pk }}" data-price="{{ option.price|tsh }}" data-stock="{{ option.stock }}"
+        <label class="relative flex min-h-12 cursor-pointer items-center rounded-2xl bg-surface px-5 font-bold has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand {% if not option.in_stock %}line-through opacity-60{% endif %}">
+          <input type="radio" name="option" value="{{ option.pk }}" data-price="{{ option.price|tsh }}" {% if option.in_stock %}data-in-stock{% endif %} form="add-to-cart"
                  autocomplete="off" class="sr-only" {% if option == chosen %}checked{% endif %}>
           {% if option.size or option.color %}{{ option }}{% else %}{% translate "Standard" %}{% endif %}
           <noscript>&nbsp;{{ option.price|tsh }}</noscript>
@@ -66,5 +67,15 @@
 </main>
 {% endblock %}
 
-{% block nav %}{% include "store/_nav.html" %}{% endblock %}
-{% block scripts %}<script src="{% static 'js/options.js' %}"></script>{% endblock %}
+{% block nav %}
+  <form id="add-to-cart" method="post" action="{% url 'orders:add' %}" class="sticky bottom-0 z-20 bg-white px-5 pt-3 pb-5"
+        hx-post="{% url 'orders:add' %}" hx-target="#add-result" hx-disabled-elt="find button" {% if not chosen.in_stock %}hidden{% endif %}>
+    {% csrf_token %}
+    {% if options|length == 1 and not chosen.size and not chosen.color %}<input type="hidden" name="option" value="{{ chosen.pk }}">{% endif %}
+    <div id="add-result">{% include "orders/_added.html" %}</div>
+  </form>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/options.js' %}"></script>
+  <script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>
+{% endblock %}

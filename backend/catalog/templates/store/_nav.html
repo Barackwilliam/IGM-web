@@ -3,16 +3,20 @@
   <a href="{% url 'store:home' %}" {% if current == "home" %}aria-current="page"{% endif %} class="nav-link">
     <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
-    {% translate "Home" %}
+    <span class="nav-text">{% translate "Home" %}</span>
   </a>
   <a href="{% url 'store:search' %}" {% if current == "search" %}aria-current="page"{% endif %} class="nav-link">
     <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg>
-    {% translate "Search" %}
+    <span class="nav-text">{% translate "Search" %}</span>
+  </a>
+  <a href="{% url 'orders:cart' %}" {% if current == "cart" %}aria-current="page"{% endif %} class="nav-link">
+    {% include "orders/_cart_icon.html" %}
+    <span class="nav-text ml-2">{% translate "Cart" %}</span>
   </a>
   <a href="{% url 'sellers:sign_up' %}" class="nav-link">
     <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
          stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10M3 5h18l1.500 5h-21zM10 20v-5h4v5"/></svg>
-    {% translate "Sell" %}
+    <span class="nav-text">{% translate "Sell" %}</span>
   </a>
 </nav>

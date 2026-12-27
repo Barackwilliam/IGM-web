@@ -1,0 +1,5 @@
+{% load i18n %}
+<a href="{% url 'orders:cart' %}" class="float bg-white px-0 text-ink">
+  <span class="sr-only">{% translate "Cart" %}</span>
+  {% include "orders/_cart_icon.html" %}
+</a>

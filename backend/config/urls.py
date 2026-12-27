@@ -25,6 +25,7 @@ urlpatterns = [
     path("logout/", LogoutView.as_view(), name="logout"),
     path("shop/products/suggest/", suggest, name="suggest"),
     path("shop/products/", include("catalog.urls")),
+    path("cart/", include("orders.urls")),
     path("", include("catalog.storefront_urls")),
     path("", include("sellers.urls")),
 ]

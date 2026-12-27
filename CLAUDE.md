@@ -72,6 +72,8 @@ backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, a
 backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muuzaji (/sell/, /shop/)
 backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/) na za mteja (storefront.py: /, /search/, /products/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
+backend/delivery/   # DeliveryRate: bei ya kupeleka kwa mkoa (duka la mkoa huohuo, au mkoa mwingine)
+backend/orders/     # Cart na CartItem; services.py (kuongeza, idadi, kuunganisha akiingia), summary.py (hesabu kwa kila duka)
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
 backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
@@ -87,6 +89,7 @@ Ndani ya `backend/` (Python 3.13):
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt
 python manage.py migrate && python manage.py createsuperuser
 python manage.py load_categories    # mara moja tu, kwenye database mpya
+python manage.py clear_guest_carts  # iendeshwe kila siku production: inafuta cart za wageni za zaidi ya siku 30
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
@@ -134,7 +137,9 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
 - Muonekano: vigae vya rangi vyenye wazo la khanga, picha kubwa juu na fomu kwenye sheet chini yake, label ndani ya boksi la kujaza. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie badala ya kubuni mtindo wake.
 - Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo inaonekana kwanza, kubwa inafuata; Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
-- Mteja anatazama na kutafuta bila kuingia. Kurasa zake zinaonyesha vitu vinavyofanya kazi tu: cart, delivery na ramani ya maduka vinaongezwa vikijengwa.
+- Mteja anatazama na kutafuta bila kuingia. Kurasa zake zinaonyesha vitu vinavyofanya kazi tu: kitufe cha kulipa na ramani ya maduka vinaongezwa vikijengwa.
+- Bei ya delivery ni mbili kwa kila mkoa (kutoka duka la mkoa huohuo, na la mkoa mwingine), inatozwa mara moja kwa kila duka. Staff wanaiweka kwenye admin; mkoa usio na bei haupelekewi.
+- Cart haishikilii stock. Bidhaa yenye stock chini ya kiwango cha chini cha kuuza inahesabika imeisha.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -157,10 +162,11 @@ Imekamilika:
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
 - Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
 - Mteja: mwanzo, utafutaji wenye vichujio (mkoa, category, bei, aina ya duka, duka moja), na ukurasa wa bidhaa.
+- Cart: bila account, kwa kila duka na bei yake ya delivery, inaunganishwa mteja akiingia.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Michoro ya mteja imekubaliwa na William; cart, malipo na kufuatilia order bado havijajengwa.
+- Michoro ya mteja imekubaliwa na William; checkout, malipo na kufuatilia order bado havijajengwa.
 - Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
@@ -178,7 +184,8 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-9. Cart na orders: mpango wa database kwa William, baada ya majibu ya D1-D4 na D7. Kisha malipo.
-10. Kubaliana na mteja lini repo itahamishiwa IGM.
+9. Orders, mpango umekubaliwa na William: (2) kujisajili kwa mteja, anwani, checkout; (3) orders kwa muuzaji; (4) kufuatilia, kuthibitisha na ukurasa wa staff. Kisha malipo. Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
+10. IGM watoe bei halisi za delivery za kila mkoa.
+11. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).
