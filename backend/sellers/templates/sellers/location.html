@@ -2,13 +2,10 @@
 {% load i18n %}
 
 {% block title %}{% translate "Shop location" %}{% endblock %}
-{% block heading %}{% translate "Shop location" %}{% endblock %}
 
-{% block content %}
-  <form method="post" class="flex flex-col gap-5">
-    {% csrf_token %}
-    {% include "components/form_errors.html" %}
-    {% include "sellers/_location.html" %}
-    <button class="button">{% translate "Save location" %}</button>
-  </form>
+{% block over_map %}
+  {% url "sellers:home" as home_url %}
+  {% include "components/back.html" with url=home_url class="absolute top-4.5 left-4.5 z-20 bg-white" %}
 {% endblock %}
+
+{% block save %}{% translate "Save location" %}{% endblock %}

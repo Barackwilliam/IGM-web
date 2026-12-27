@@ -1,10 +1,5 @@
 {% load i18n %}
-{% if product.status == "approved" %}
-  <span class="self-start rounded bg-[#ddf0e1] px-2 py-0.5 text-[13px] font-semibold text-[#125427]">{% translate "Live" %}</span>
-{% elif product.status == "pending" %}
-  <span class="self-start rounded bg-[#fff3b0] px-2 py-0.5 text-[13px] font-semibold text-[#574800]">{% translate "Being checked" %}</span>
-{% elif product.status == "rejected" %}
-  <span class="self-start rounded bg-[#fce0dc] px-2 py-0.5 text-[13px] font-semibold text-[#8a1c10]">{% translate "Needs changes" %}</span>
-{% else %}
-  <span class="self-start rounded bg-surface px-2 py-0.5 text-[13px] font-semibold text-muted">{% translate "Not sent to IGM" %}</span>
-{% endif %}
+{% if product.status == "approved" %}<span class="status bg-ink text-white">{% translate "Live" %}</span>
+{% elif product.status == "pending" %}<span class="status bg-sun text-ink">{% translate "Being checked" %}</span>
+{% elif product.status == "rejected" %}<span class="status bg-danger text-white">{% translate "Needs changes" %}</span>
+{% else %}<span class="status bg-white text-ink ring-1 ring-ink">{% translate "Not sent to IGM" %}</span>{% endif %}

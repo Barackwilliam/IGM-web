@@ -2,33 +2,36 @@
 {% load i18n static %}
 
 {% block title %}{% translate "Add a product" %}{% endblock %}
-{% block back %}{% url "catalog:list" %}{% endblock %}
-{% block heading %}{% translate "Add a product" %}{% endblock %}
 
-{% block content %}
-  <form id="product-form" method="post" enctype="multipart/form-data" class="flex flex-col gap-5"
+{% block header %}
+  {% url "catalog:list" as list_url %}
+  {% include "components/back.html" with url=list_url class="absolute top-4.5 left-4.5 z-20 bg-white" %}
+{% endblock %}
+
+{% block body %}
+<main>
+  <form id="product-form" method="post" enctype="multipart/form-data"
         hx-post="{% url 'catalog:add' %}" hx-encoding="multipart/form-data" hx-target="#fields"
         hx-swap="innerHTML show:top" hx-disabled-elt="find button[data-send]">
     {% csrf_token %}
-    <fieldset class="flex flex-col gap-2">
-      <legend class="mb-2 text-[15px] font-semibold">
-        {% translate "Photos" %} <span class="font-normal text-muted">{% translate "(1 to 6)" %}</span>
-      </legend>
-      <div data-photos data-max="{{ max_photos }}" data-remove="{% translate 'Remove photo' %}" class="grid grid-cols-3 gap-2.5">
-        {% include "catalog/_photo_picker.html" %}
-      </div>
-    </fieldset>
+    <div data-photos data-max="{{ max_photos }}" data-remove="{% translate 'Remove photo' %}" class="photos">
+      {% include "catalog/_photo_picker.html" %}
+    </div>
 
+    <div class="flex flex-col gap-4 p-5">
+    <h1>{% translate "Add a product" %}</h1>
     {% if ai_available %}
-      <div class="flex flex-col gap-1.5">
-        <label for="notes" class="text-[15px] font-semibold">
+      <div class="field">
+        <label for="notes">
           {% translate "What should buyers know?" %} <span class="font-normal text-muted">{% translate "(optional)" %}</span>
         </label>
-        <textarea id="notes" name="notes" rows="3" maxlength="500" class="input py-3"></textarea>
+        <textarea id="notes" name="notes" rows="3" maxlength="500" class="input"></textarea>
       </div>
       <div class="flex flex-col gap-2.5">
-        <button type="button" class="button button-outline" hx-post="{% url 'suggest' %}" hx-target="#details"
+        <button type="button" class="button button-ink" hx-post="{% url 'suggest' %}" hx-target="#details"
                 hx-swap="innerHTML show:top" hx-disabled-elt="this" hx-indicator="#writing">
+          <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round"><path d="M11 3l1.900 5.100L18 10l-5.100 1.900L11 17l-1.900-5.100L4 10l5.100-1.900z" fill="currentColor"/><path d="M19 15v5M16.500 17.500h5"/></svg>
           {% translate "Write it for me" %}
         </button>
         <p id="writing" class="htmx-indicator text-[15px] font-medium" role="status">{% translate "Writing. This can take a few seconds." %}</p>
@@ -39,13 +42,15 @@
       </div>
     {% endif %}
 
-    <div id="fields" class="flex flex-col gap-5">{% include "catalog/_product_fields.html" %}</div>
+    <div id="fields" class="flex flex-col gap-4">{% include "catalog/_product_fields.html" %}</div>
 
     <p id="connection-error" class="error" role="alert" hidden>{% translate "It did not work. Check your internet and try again." %}</p>
     <button data-send class="button">
       {% if shop.status == "approved" %}{% translate "Send to IGM for checking" %}{% else %}{% translate "Save product" %}{% endif %}
     </button>
+    </div>
   </form>
+</main>
 {% endblock %}
 
 {% block scripts %}

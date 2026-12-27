@@ -9,15 +9,15 @@
 {% endblock %}
 
 {% block content %}
-  <form method="post" class="flex flex-col gap-5">
+  <form method="post" class="flex flex-col gap-2.5">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.username %}
     {% include "components/field.html" with field=form.password %}
-    <button class="button">{% translate "Log in" %}</button>
+    <button class="button mt-2">{% translate "Log in" %}</button>
   </form>
-  <p class="text-muted">
+  <p class="text-center text-muted">
     {% translate "New to IGM?" %} <a href="{% url 'sellers:sign_up' %}">{% translate "Start selling" %}</a>
   </p>
 {% endblock %}

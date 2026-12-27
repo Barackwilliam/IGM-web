@@ -2,7 +2,10 @@
 {% load i18n %}
 
 {% block title %}{% translate "Change details" %}{% endblock %}
-{% block back %}{% url "catalog:product" product.pk %}{% endblock %}
+{% block back %}
+  {% url "catalog:product" product.pk as product_url %}
+  {% include "components/back.html" with url=product_url %}
+{% endblock %}
 {% block heading %}{% translate "Change details" %}{% endblock %}
 
 {% block content %}

@@ -4,21 +4,21 @@
 {% block title %}{% translate "Sell on IGM" %}{% endblock %}
 
 {% block header %}
-  {% translate "Sell on IGM" as title %}
+  {% translate "Open your shop today" as title %}
   {% include "components/brand_header.html" %}
 {% endblock %}
 
 {% block content %}
-  <form method="post" class="flex flex-col gap-5">
+  <form method="post" class="flex flex-col gap-2.5">
     {% csrf_token %}
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.full_name %}
     {% include "components/field.html" with field=form.phone %}
     {% include "components/field.html" with field=form.email %}
     {% include "components/field.html" with field=form.password %}
-    <button class="button">{% translate "Create account" %}</button>
+    <button class="button mt-2">{% translate "Create account" %}</button>
   </form>
-  <p class="text-muted">
+  <p class="text-center text-muted">
     {% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a>
   </p>
 {% endblock %}

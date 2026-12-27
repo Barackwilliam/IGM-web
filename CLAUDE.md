@@ -73,7 +73,7 @@ backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
-backend/static/     # css, js, font, Leaflet na HTMX (vendor/)
+backend/static/     # css, js, font (Figtree), img (vigae vya khanga), Leaflet na HTMX (vendor/)
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -129,6 +129,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Ramani ni Leaflet + OpenStreetMap wakati wa kujenga, kwa sababu ni bure bila key; server yao ni ya matumizi madogo.
 - Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": coordinates zake kamili zisitumwe kamwe kwa mteja (ukurasa wala API), zikadiriwe kwenye server.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
+- Muonekano: vigae vya rangi vyenye wazo la khanga, picha kubwa juu na fomu kwenye sheet chini yake, label ndani ya boksi la kujaza. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie badala ya kubuni mtindo wake.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -149,11 +150,11 @@ Imekamilika:
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
-- Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha, kuongeza, bei na stock, picha, kubadilisha maelezo.
+- Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- IGM bado hawajaidhinisha muonekano wa kurasa za muuzaji. Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
+- Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.

@@ -9,7 +9,8 @@
   const longitude = document.getElementById("id_longitude");
   const text = element.dataset;
 
-  const map = L.map(element);
+  const map = L.map(element, { zoomControl: false });
+  L.control.zoom({ position: "bottomleft" }).addTo(map);
   L.tileLayer(text.tiles, {
     attribution: text.attribution,
     maxZoom: 19,

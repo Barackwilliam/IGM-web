@@ -1,5 +1,7 @@
 """Kurasa za muuzaji za kusimamia bidhaa zake."""
 
+from collections import Counter
+
 from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import ValidationError
@@ -16,6 +18,7 @@ from sellers.decorators import form_page, shop_required
 
 from . import services
 from .forms import DetailsForm, MinOrderForm, OptionForm, OptionFormSet, PriceStockForm, ProductForm
+from .models import Product
 
 PER_PAGE = 20
 
@@ -23,8 +26,13 @@ PER_PAGE = 20
 @require_safe
 @shop_required
 def list_page(request, shop):
+    query = request.GET.get("q", "").strip()
+    status = request.GET.get("status", "")
+    products = shop.products.filter(name__icontains=query)
+    if status in Product.Status.values:
+        products = products.filter(status=status)
     products = (
-        shop.products.annotate(
+        products.annotate(
             lowest_price=Min("variants__price"),
             highest_price=Max("variants__price"),
             stock=Sum("variants__stock"),
@@ -33,7 +41,13 @@ def list_page(request, shop):
         .order_by("-id")
     )
     page = Paginator(products, PER_PAGE).get_page(request.GET.get("page"))
-    return render(request, "catalog/list.html", {"page": page})
+    context = {
+        "page": page,
+        "query": query,
+        "status": status,
+        "filters": _status_filters(shop),
+    }
+    return render(request, "catalog/list.html", context)
 
 
 @form_page
@@ -184,6 +198,25 @@ def set_main_photo(request, product, photo_id):
     others = product.images.exclude(pk=photo_id).values_list("pk", flat=True)
     services.order_images(product, [photo_id, *others])
     return _("Saved.")
+
+
+def _status_filters(shop):
+    """Vichujio vyenye bidhaa tu. Duka lisilo na bidhaa halina kichujio."""
+    counts = Counter(shop.products.values_list("status", flat=True))
+    if not counts:
+        return []
+    labels = {
+        Product.Status.APPROVED: _("Live"),
+        Product.Status.PENDING: _("Being checked"),
+        Product.Status.REJECTED: _("Needs changes"),
+        Product.Status.DRAFT: _("Not sent to IGM"),
+    }
+    found = [
+        {"status": status.value, "label": label, "count": counts[status.value]}
+        for status, label in labels.items()
+        if counts[status.value]
+    ]
+    return [{"status": "", "label": _("All"), "count": counts.total()}, *found]
 
 
 def _saved_message(product):

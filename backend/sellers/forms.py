@@ -6,7 +6,7 @@ from accounts.models import User
 from .models import SellerVerification, Shop
 
 INPUT = {"class": "input"}
-RADIO = {"class": "mt-0.5 size-5 flex-none accent-brand"}
+RADIO = {"class": "sr-only"}
 
 
 class SignUpForm(forms.ModelForm):
@@ -37,8 +37,8 @@ class LocationForm(forms.ModelForm):
     show_exact_location = forms.TypedChoiceField(
         label=_("What can customers see?"),
         choices=[
-            (True, _("Exact place: I have a shop they can visit")),
-            (False, _("Area only: I sell from home")),
+            (True, _("Exact place")),
+            (False, _("Area only")),
         ],
         coerce=lambda value: value == "True",
         widget=forms.RadioSelect(RADIO),
@@ -63,10 +63,7 @@ class ShopForm(LocationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["type"].choices = [
-            (Shop.Type.RETAIL, _("Retail: one item or more")),
-            (Shop.Type.WHOLESALE, _("Wholesale: large quantities")),
-        ]
+        self.fields["type"].choices = Shop.Type.choices  # bila chaguo tupu
 
 
 class VerificationForm(forms.Form):

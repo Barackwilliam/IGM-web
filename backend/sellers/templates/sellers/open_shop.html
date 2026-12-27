@@ -2,20 +2,12 @@
 {% load i18n %}
 
 {% block title %}{% translate "Open your shop" %}{% endblock %}
+{% block over_map %}{% include "components/language.html" %}{% endblock %}
 
-{% block header %}
-  {% translate "Open your shop" as title %}
-  {% include "components/brand_header.html" %}
+{% block shop_fields %}
+  {% include "components/field.html" with field=form.name %}
+  {% include "components/field.html" with field=form.region %}
+  {% include "components/choices.html" with field=form.type %}
 {% endblock %}
 
-{% block content %}
-  <form method="post" class="flex flex-col gap-5">
-    {% csrf_token %}
-    {% include "components/form_errors.html" %}
-    {% include "components/field.html" with field=form.name %}
-    {% include "components/choices.html" with field=form.type %}
-    {% include "components/field.html" with field=form.region %}
-    {% include "sellers/_location.html" %}
-    <button class="button">{% translate "Open shop" %}</button>
-  </form>
-{% endblock %}
+{% block save %}{% translate "Open shop" %}{% endblock %}

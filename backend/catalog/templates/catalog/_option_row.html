@@ -1,11 +1,11 @@
 {% load i18n %}
-<div data-option class="flex flex-col gap-3 border-b border-line pb-4">
+<div data-option class="flex flex-col gap-2.5">
   {% translate "(optional)" as optional %}
-  <div data-variation class="grid grid-cols-2 gap-3">
+  <div data-variation class="grid grid-cols-2 gap-2.5">
     {% include "components/field.html" with field=option.size hint=optional %}
     {% include "components/field.html" with field=option.color hint=optional %}
   </div>
-  <div class="grid grid-cols-2 gap-3">
+  <div class="grid grid-cols-2 gap-2.5">
     {% include "components/field.html" with field=option.price %}
     {% include "components/field.html" with field=option.stock %}
   </div>

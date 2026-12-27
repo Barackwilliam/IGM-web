@@ -4,28 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{% endblock %} | IGM</title>
-  <link rel="preload" href="{% static 'fonts/instrument-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="preload" href="{% static 'fonts/figtree.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% block head %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
 <body class="bg-surface text-ink">
-  <div class="mx-auto flex min-h-screen max-w-md flex-col bg-white">
+  <div class="relative mx-auto flex min-h-dvh {% block width %}max-w-md{% endblock %} flex-col bg-white">
     {% block header %}
-      <header class="flex min-h-17 items-center gap-1 border-b border-line px-5">
-        <a href="{% block back %}{% url 'sellers:home' %}{% endblock %}" aria-label="{% translate 'Back' %}"
-           class="-ml-3 flex size-11 items-center justify-center text-ink">
-          <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
-        </a>
-        <h1 class="text-xl font-semibold">{% block heading %}{% endblock %}</h1>
+      <header class="flex flex-col items-start gap-5 px-5 pt-5">
+        {% url "sellers:home" as home_url %}
+        {% block back %}{% include "components/back.html" with url=home_url %}{% endblock %}
+        <h1>{% block heading %}{% endblock %}</h1>
       </header>
     {% endblock %}
-    <main class="flex grow flex-col gap-5 p-5">
-      {% for message in messages %}
-        <p role="status" class="rounded-lg bg-surface p-3.5 font-medium {% if message.tags == 'error' %}text-danger{% endif %}">{{ message }}</p>
-      {% endfor %}
-      {% block content %}{% endblock %}
-    </main>
+    {% block body %}
+      <main class="flex grow flex-col gap-5 p-5">
+        {% include "components/messages.html" %}
+        {% block content %}{% endblock %}
+      </main>
+    {% endblock %}
     {% block nav %}{% endblock %}
   </div>
   {% block scripts %}{% endblock %}

@@ -1,11 +1,16 @@
 {% load i18n %}
-<nav class="sticky bottom-0 mt-auto flex border-t border-line bg-white">
+<nav class="sticky bottom-4 z-20 mx-4 mt-6 mb-4 flex h-17 items-center rounded-3xl bg-ink px-2 shadow-xl">
   {% url "sellers:home" as home_url %}
   {% url "catalog:list" as products_url %}
   <a href="{{ home_url }}" {% if current == "home" %}aria-current="page"{% endif %} class="nav-link">
     <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
     {% translate "Home" %}
+  </a>
+  <a href="{% url 'catalog:add' %}" aria-label="{% translate 'Add a product' %}"
+     class="-mt-6 flex size-15 flex-none items-center justify-center rounded-[20px] border-5 border-white bg-sun text-ink hover:text-brand">
+    <svg aria-hidden="true" class="size-6.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2.600" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
   </a>
   <a href="{{ products_url }}" {% if current == "products" %}aria-current="page"{% endif %} class="nav-link">
     <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"

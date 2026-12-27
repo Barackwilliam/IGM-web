@@ -2,7 +2,7 @@
 {% load i18n %}
 {% if ai_error %}<p class="error" role="alert">{{ ai_error }}</p>{% endif %}
 {% if suggestion %}
-  <p class="-mx-5 bg-sun px-5 py-3 text-[15px]" role="status">
+  <p class="rounded-2xl bg-sun p-4 text-[15px]" role="status">
     <strong>{% translate "AI wrote this. It can be wrong." %}</strong>
     {% translate "Correct anything that does not match your product." %}
   </p>
@@ -10,20 +10,20 @@
 {% include "components/field.html" with field=form.name %}
 {% include "components/field.html" with field=form.description %}
 {% if suggestion.questions %}
-  <div data-questions class="flex flex-col gap-3.5 rounded-lg bg-surface p-4">
-    <h2 class="text-[17px] font-semibold">{% translate "Buyers will ask" %}</h2>
+  <div data-questions class="flex flex-col gap-3.5 rounded-3xl bg-brand-soft p-4">
+    <h2>{% translate "Buyers will ask" %}</h2>
     {% for question in suggestion.questions %}
-      <label class="flex flex-col gap-1.5 text-[15px]">
+      <label class="flex flex-col gap-1.5 text-[15px] font-semibold">
         <span>{{ question }}</span>
-        <input data-answer class="input" placeholder="{% translate 'Your answer' %}">
+        <input data-answer class="input min-h-12 rounded-[14px] bg-white px-3.5 focus:ring-2 focus:ring-brand" placeholder="{% translate 'Your answer' %}">
       </label>
     {% endfor %}
-    <button type="button" data-add-answers class="button button-outline">{% translate "Add answers to description" %}</button>
+    <button type="button" data-add-answers class="button">{% translate "Add answers to description" %}</button>
   </div>
 {% endif %}
 {% if suggestion.photo_advice %}
-  <div class="text-[15px]">
-    <h2 class="text-[17px] font-semibold">{% translate "Better photos sell more" %}</h2>
+  <div class="flex flex-col gap-2 text-[15px]">
+    <h2>{% translate "Better photos sell more" %}</h2>
     <ul class="list-disc pl-5">{% for advice in suggestion.photo_advice %}<li>{{ advice }}</li>{% endfor %}</ul>
   </div>
 {% endif %}

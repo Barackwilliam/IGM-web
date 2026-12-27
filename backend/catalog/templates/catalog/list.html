@@ -2,46 +2,68 @@
 {% load i18n money %}
 
 {% block title %}{% translate "Your products" %}{% endblock %}
-{% block heading %}{% translate "Your products" %}{% endblock %}
+{% block width %}max-w-md md:max-w-3xl{% endblock %}
+{% block header %}<header class="px-5 pt-6"><h1>{% translate "Your products" %}</h1></header>{% endblock %}
 
 {% block content %}
-  <a href="{% url 'catalog:add' %}" class="button">{% translate "Add a product" %}</a>
-  <ul>
+  {% if filters %}
+    <form role="search" class="field flex-row items-center gap-3 py-2">
+      <svg aria-hidden="true" class="size-5.5 flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg>
+      <input type="search" name="q" value="{{ query }}" class="input min-h-9" enterkeyhint="search"
+             aria-label="{% translate 'Search your products' %}" placeholder="{% translate 'Search your products' %}">
+      {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+    </form>
+    <div class="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
+      {% for filter in filters %}
+        <a href="{% querystring status=filter.status page=None %}" {% if filter.status == status %}aria-current="true"{% endif %} class="chip">{{ filter.label }} {{ filter.count }}</a>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <ul class="grid grid-cols-2 gap-x-2.5 gap-y-5 md:grid-cols-4">
     {% for product in page %}
-      <li class="relative flex gap-3.5 border-b border-line py-3.5">
-        {% with cover=product.images.all.0 %}
-          {% if cover %}
-            <img src="{{ cover.thumbnail.url }}" alt="" loading="lazy" class="size-19 flex-none rounded-lg object-cover">
-          {% else %}
-            <span class="size-19 flex-none rounded-lg bg-surface"></span>
-          {% endif %}
-        {% endwith %}
-        <div class="flex min-w-0 grow flex-col gap-1">
+      <li class="relative min-w-0">
+        <div class="relative aspect-square overflow-hidden rounded-3xl bg-brand-soft">
+          {% with cover=product.images.all.0 %}
+            {% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" loading="lazy" class="size-full object-cover">{% endif %}
+          {% endwith %}
+          <div class="absolute top-2.5 left-2.5 flex">{% include "catalog/_status.html" %}</div>
+        </div>
+        <div class="px-1 pt-2">
           <a href="{% url 'catalog:product' product.pk %}"
-             class="wrap-anywhere text-ink no-underline after:absolute after:inset-0">{{ product.name }}</a>
-          <p class="text-[15px]">
-            {% if product.lowest_price != product.highest_price %}{% translate "From" %}{% endif %}
+             class="block truncate text-[15px] font-semibold text-ink no-underline after:absolute after:inset-0">{{ product.name }}</a>
+          <p class="text-lg leading-snug font-extrabold tracking-tight">
+            {% if product.lowest_price != product.highest_price %}<span class="text-sm font-semibold">{% translate "From" %}</span>{% endif %}
             {{ product.lowest_price|tsh }}
-            <span class="text-muted">
-              {% if product.stock %}
-                {% blocktranslate with stock=product.stock %}{{ stock }} left{% endblocktranslate %}
-              {% else %}
-                {% translate "Out of stock" %}
-              {% endif %}
-            </span>
           </p>
-          {% include "catalog/_status.html" %}
-          {% if product.status == "rejected" %}<p class="text-sm">IGM: {{ product.rejection_reason }}</p>{% endif %}
+          <p class="text-sm text-muted">
+            {% if product.stock %}
+              {% blocktranslate with stock=product.stock %}{{ stock }} left{% endblocktranslate %}
+            {% else %}
+              {% translate "Out of stock" %}
+            {% endif %}
+          </p>
+          {% if product.status == "rejected" %}<p class="mt-1 text-sm wrap-anywhere">IGM: {{ product.rejection_reason }}</p>{% endif %}
         </div>
       </li>
-    {% empty %}
-      <li class="py-6 text-muted">{% translate "You have no products yet." %}</li>
     {% endfor %}
   </ul>
+  {% if not page.object_list %}
+    <div class="flex flex-col gap-4 rounded-[28px] bg-sun p-6">
+      {% if filters %}
+        <h2>{% translate "No product matches." %}</h2>
+      {% else %}
+        <h2>{% translate "You have no products yet." %}</h2>
+        <a href="{% url 'catalog:add' %}" class="button">{% translate "Add a product" %}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+
   {% if page.paginator.num_pages > 1 %}
     <div class="flex justify-between">
-      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}" class="min-h-11">{% translate "Newer" %}</a>{% endif %}
-      {% if page.has_next %}<a href="?page={{ page.next_page_number }}" class="ml-auto min-h-11">{% translate "Older" %}</a>{% endif %}
+      {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}" class="chip">{% translate "Newer" %}</a>{% endif %}
+      {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}" class="chip ml-auto">{% translate "Older" %}</a>{% endif %}
     </div>
   {% endif %}
 {% endblock %}

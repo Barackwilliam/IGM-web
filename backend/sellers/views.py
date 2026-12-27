@@ -52,9 +52,15 @@ def open_shop_page(request):
 @require_safe
 @shop_required
 def home_page(request, shop):
-    return render(
-        request, "sellers/home.html", {"shop": shop, "has_products": shop.products.exists()}
-    )
+    has_products = shop.products.exists()
+    was_sent = shop.status in (Shop.Status.PENDING, Shop.Status.APPROVED)
+    context = {
+        "shop": shop,
+        "has_products": has_products,
+        "steps_done": [True, shop.is_on_map, was_sent, has_products],
+        "ai_available": bool(settings.GEMINI_API_KEY),
+    }
+    return render(request, "sellers/home.html", context)
 
 
 @form_page

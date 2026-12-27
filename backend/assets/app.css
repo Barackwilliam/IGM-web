@@ -4,23 +4,24 @@
 @source "../*/forms.py";
 
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("../fonts/instrument-sans.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Figtree";
+  src: url("../fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, sans-serif;
   --color-brand: #000eb4;
-  --color-brand-dark: #00097a;
+  --color-brand-dark: #00096e;
+  --color-brand-soft: #eef0ff;
   --color-sun: #fdd401;
-  --color-ink: #11142b;
-  --color-muted: #565b78;
-  --color-line: #d5d8e6;
-  --color-field: #8c91ae;
-  --color-surface: #f4f5fb;
-  --color-danger: #a32014;
+  --color-sun-soft: #ffe66b;
+  --color-ink: #0b0d1f;
+  --color-muted: #5a5f7d;
+  --color-line: #e3e5f0;
+  --color-surface: #f3f4fa;
+  --color-danger: #b41e0e;
 }
 
 @layer base {
@@ -28,54 +29,128 @@
     @apply outline-3 outline-offset-2 outline-brand;
   }
 
+  h1 {
+    @apply text-4xl leading-none font-extrabold tracking-tighter text-balance;
+  }
+
+  h2 {
+    @apply text-xl leading-tight font-extrabold tracking-tight;
+  }
+
   a {
-    @apply font-semibold text-brand underline hover:text-brand-dark;
+    @apply font-bold text-brand underline hover:text-brand-dark;
   }
 }
 
 @layer components {
+  /* Label na sehemu ya kujaza viko ndani ya boksi moja. */
+  .field {
+    @apply flex flex-col rounded-2xl bg-surface px-4 pt-2 pb-1.5 focus-within:ring-2 focus-within:ring-brand has-[[aria-invalid=true]]:ring-2 has-[[aria-invalid=true]]:ring-danger;
+
+    label {
+      @apply text-[13px] font-semibold text-muted;
+    }
+  }
+
   .input {
-    @apply min-h-12 w-full rounded-lg border border-field bg-white px-3.5 aria-invalid:border-2 aria-invalid:border-danger;
+    @apply min-h-8 w-full resize-none bg-transparent text-[17px] font-semibold outline-none placeholder:font-normal placeholder:text-muted;
   }
 
   .button {
-    @apply flex min-h-13 w-full cursor-pointer items-center justify-center gap-2.5 rounded-lg border border-brand bg-brand px-4 text-[17px] font-semibold text-white no-underline hover:bg-brand-dark hover:text-white;
+    @apply flex min-h-14.5 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[18px] bg-brand px-5 text-[17px] font-bold text-white no-underline hover:bg-brand-dark hover:text-white;
   }
 
-  .button-outline {
-    @apply bg-white text-brand hover:bg-surface hover:text-brand-dark;
+  .button-soft {
+    @apply bg-brand-soft text-brand hover:bg-line hover:text-brand-dark;
+  }
+
+  .button-ink {
+    @apply bg-ink text-sun hover:bg-brand-dark hover:text-sun;
   }
 
   .link-button {
-    @apply min-h-11 cursor-pointer font-semibold text-brand underline hover:text-brand-dark;
+    @apply min-h-11 cursor-pointer font-bold text-brand underline hover:text-brand-dark;
+  }
+
+  .chip {
+    @apply flex min-h-11 flex-none items-center rounded-[14px] bg-surface px-4 text-[15px] font-semibold text-ink no-underline aria-[current]:bg-brand aria-[current]:text-white;
+  }
+
+  /* Vitufe vidogo vinavyokaa juu ya picha au ramani. */
+  .float {
+    @apply flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 font-bold no-underline;
+  }
+
+  .sheet {
+    @apply relative z-10 -mt-9 flex grow flex-col gap-4 rounded-t-4xl bg-white px-5 pt-6 pb-5;
+  }
+
+  .note {
+    @apply rounded-2xl bg-surface p-4 text-[15px];
+  }
+
+  .error {
+    @apply text-[15px] font-semibold text-danger;
+  }
+
+  .status {
+    @apply self-start rounded-[10px] px-2.5 py-1 text-[13px] font-bold;
   }
 
   .nav-link {
-    @apply flex min-h-15 flex-1 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[13px] font-medium text-muted no-underline aria-[current]:border-sun aria-[current]:font-bold aria-[current]:text-brand;
+    @apply flex min-h-13 flex-1 items-center justify-center gap-2 text-[15px] font-semibold text-[#b9bedc] no-underline hover:text-white aria-[current]:font-bold aria-[current]:text-white;
+  }
+
+  /* Picha ya kwanza inajaza juu ya ukurasa; nyingine ni ndogo chini yake. Angalia photos.js. */
+  .photos {
+    @apply grid grid-cols-4 gap-2.5 px-5;
+
+    > :first-child {
+      @apply col-span-full -mx-5 h-80 rounded-none rounded-b-4xl;
+    }
+  }
+
+  .photo-preview,
+  .photo-picker {
+    @apply relative h-20 overflow-hidden rounded-[18px];
+  }
+
+  .photo-preview {
+    img {
+      @apply size-full object-cover;
+    }
+
+    button {
+      @apply absolute right-0 bottom-0 flex size-11 cursor-pointer items-center justify-center rounded-2xl bg-ink bg-clip-content p-2 text-xl leading-none text-white;
+    }
+
+    &:first-child button {
+      @apply right-4 bottom-4 p-0 text-2xl;
+    }
+  }
+
+  .photo-picker {
+    @apply flex cursor-pointer flex-col items-center justify-center gap-1 bg-brand-soft font-bold text-brand focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand;
+
+    .photos &:first-child {
+      @apply bg-sun-soft text-2xl tracking-tight text-ink;
+    }
+
+    .photos &:not(:first-child) .photo-picker-text {
+      @apply sr-only;
+    }
   }
 
   .htmx-indicator:not(.htmx-request) {
     @apply hidden;
   }
 
-  /* Inatengenezwa na photos.js. */
-  .photo-preview {
-    @apply relative h-27;
-
-    img {
-      @apply size-full rounded-lg object-cover;
-    }
-
-    button {
-      @apply absolute top-0 right-0 flex size-11 cursor-pointer items-center justify-center rounded-lg bg-white/90 text-2xl leading-none;
-    }
-  }
-
   :disabled {
     @apply cursor-wait opacity-60;
   }
+}
 
-  .error {
-    @apply text-[15px] font-medium text-danger;
-  }
+/* Nje ya layer ili ishinde leaflet.css: vitufe na jina la OpenStreetMap vikae juu ya sheet. */
+.leaflet-container .leaflet-bottom {
+  bottom: 2.25rem;
 }

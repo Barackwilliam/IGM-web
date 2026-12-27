@@ -34,7 +34,7 @@ class DetailsForm(forms.Form):
     description = forms.CharField(
         label=_("Description"),
         max_length=5000,
-        widget=forms.Textarea({"class": "input py-3", "rows": 5}),
+        widget=forms.Textarea({"class": "input", "rows": 5}),
     )
     category = forms.ModelChoiceField(
         label=_("Category"),
@@ -60,7 +60,7 @@ class MinOrderForm(forms.Form):
 class ProductForm(MinOrderForm, DetailsForm):
     checked = forms.BooleanField(
         label=_("I have checked this and it describes my product."),
-        widget=forms.CheckboxInput({"class": "mt-0.5 size-5.5 flex-none accent-brand"}),
+        widget=forms.CheckboxInput({"class": "size-6 flex-none accent-brand"}),
     )
 
 

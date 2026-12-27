@@ -147,6 +147,21 @@ class ManageProductTests(ProductPageTestCase):
         self.assertContains(response, "TSh 15,000")
         self.assertContains(response, "8 left")
 
+    def test_search_and_status_filter(self):
+        self.new_product()
+        url = reverse("catalog:list")
+        for params, count in (
+            ({}, 2),
+            ({"status": "approved"}, 1),
+            ({"status": "approved", "q": "SHIRT"}, 1),
+            ({"q": "simu"}, 0),
+            ({"status": "haipo"}, 2),
+        ):
+            with self.subTest(params):
+                response = self.client.get(url, params)
+                self.assertEqual(response.context["page"].paginator.count, count)
+        self.assertContains(self.client.get(url), "All 2")
+
     def test_other_seller_cannot_touch_product(self):
         other = self.new_shop("0755555555", "Jirani", "retail")
         self.client.force_login(other.owner)
