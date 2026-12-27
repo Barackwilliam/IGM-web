@@ -1,0 +1,1 @@
+<span class="status flex-none {% if part.status == 'paid' %}bg-sun{% elif part.status == 'on_the_way' %}bg-ink text-white{% elif part.status == 'cancelled' %}bg-danger text-white{% else %}bg-brand-soft text-brand{% endif %}">{% if part.status == "paid" %}{{ new }}{% else %}{{ part.get_status_display }}{% endif %}</span>

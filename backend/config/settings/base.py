@@ -57,6 +57,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "orders.context.cart_count",
+                "orders.context.new_shop_orders",
             ],
         },
     },

@@ -3,6 +3,8 @@ from django.utils.translation import gettext_lazy as _
 
 from delivery.models import Address
 
+from .models import ShopOrder
+
 INPUT = {"class": "input"}
 
 
@@ -38,3 +40,30 @@ class CheckoutForm(forms.ModelForm):
         self.fields["region"] = forms.ChoiceField(
             label=_("Region"), choices=regions, widget=forms.Select(INPUT)
         )
+
+
+class SendForm(forms.ModelForm):
+    class Meta:
+        model = ShopOrder
+        fields = ["carrier", "carrier_contact"]
+        labels = {
+            "carrier": _("Who carries it?"),
+            "carrier_contact": _("Their phone or tracking number"),
+        }
+        widgets = {
+            "carrier": forms.TextInput({**INPUT, "placeholder": _("Bus, courier or driver")}),
+            "carrier_contact": forms.TextInput(INPUT),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.required = True
+
+
+class CancelForm(forms.Form):
+    reason = forms.ChoiceField(
+        label=_("Why can you not send it?"),
+        choices=[("", _("Choose a reason")), *ShopOrder.CancelReason.choices],
+        widget=forms.Select(INPUT),
+    )

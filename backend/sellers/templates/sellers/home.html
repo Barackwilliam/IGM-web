@@ -29,6 +29,11 @@
   {% url "sellers:verify" as verify_url %}
   <main class="sheet">
     {% include "components/messages.html" %}
+    {% with new=new_shop_orders %}
+      {% if new %}
+        <a href="{% url 'orders:shop_list' %}" class="button">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</a>
+      {% endif %}
+    {% endwith %}
     {% if shop.status == "rejected" %}
       <p class="note"><strong>IGM:</strong> {{ shop.rejection_reason }}</p>
     {% elif shop.status == "pending" %}

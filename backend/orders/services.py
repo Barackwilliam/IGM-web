@@ -19,7 +19,10 @@ Status = ShopOrder.Status
 PAY_WITHIN = timedelta(minutes=15)
 NUMBER_LETTERS = "23456789ABCDEFGHJKMNPQRSTVWXYZ"  # bila zinazofanana: 0/O, 1/I/L, U/V
 NEXT_STATUSES = {
-    Status.AWAITING_PAYMENT: {Status.CANCELLED},
+    Status.AWAITING_PAYMENT: {Status.PAID, Status.CANCELLED},
+    Status.PAID: {Status.ACCEPTED, Status.CANCELLED},
+    Status.ACCEPTED: {Status.PACKED, Status.CANCELLED},
+    Status.PACKED: {Status.ON_THE_WAY},
 }
 
 
@@ -55,12 +58,8 @@ def place_order(customer, address, *, checkout_key, seen_total):
 @transaction.atomic
 def cancel_unpaid(order, actor=None):
     """Sehemu ambazo hazijalipiwa zinafutwa na stock yake inarudi. Kurudia hakubadilishi kitu."""
-    parts = order.shop_orders.select_for_update().filter(status=Status.AWAITING_PAYMENT)
-    parts = list(parts.order_by("pk"))
-    items = OrderItem.objects.filter(shop_order__in=parts, variant__isnull=False)
-    _lock_variants(items.values("variant"))
-    for item in items:
-        ProductVariant.objects.filter(pk=item.variant_id).update(stock=F("stock") + item.quantity)
+    parts = _lock_unpaid_parts(order)
+    _return_stock(parts)
     for part in parts:
         change_status(part, Status.CANCELLED, actor)
 
@@ -77,13 +76,52 @@ def cancel_expired_orders():
     return count
 
 
-def change_status(shop_order, new_status, actor=None):
-    """Njia pekee ya kubadili hatua. Iite ukiwa umefunga `shop_order` (select_for_update)."""
+@transaction.atomic
+def mark_paid(order):
+    """Iitwe na mfumo wa malipo tu, baada ya kuthibitisha. Kurudia hakubadilishi kitu."""
+    parts = _lock_unpaid_parts(order)
+    order.refresh_from_db()
+    if order.paid_at:
+        return
+    if not parts:
+        raise ValidationError(_("This order was cancelled before it was paid."))
+    order.paid_at = timezone.now()
+    order.save(update_fields=["paid_at"])
+    for part in parts:
+        change_status(part, Status.PAID)
+
+
+@transaction.atomic
+def advance(shop_order, new_status, actor, **details):
+    """Muuzaji anasogeza sehemu yake. Kubonyeza mara mbili hakubadilishi kitu."""
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if shop_order.status != new_status:
+        change_status(shop_order, new_status, actor, **details)
+
+
+@transaction.atomic
+def cancel_by_shop(shop_order, actor, reason):
+    """Stock inarudi, isipokuwa duka likisema bidhaa imeisha: isiuzwe tena kwa mwingine."""
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if shop_order.status == Status.CANCELLED:
+        return
+    change_status(shop_order, Status.CANCELLED, actor, cancel_reason=reason)
+    if reason != ShopOrder.CancelReason.SOLD_OUT:
+        _return_stock([shop_order])
+
+
+def change_status(shop_order, new_status, actor=None, **details):
+    """Njia pekee ya kubadili hatua. Iite ukiwa umefunga `shop_order` (select_for_update).
+
+    `details` ni taarifa zinazohifadhiwa pamoja na hatua, mfano nani anabeba mzigo.
+    """
     old_status = shop_order.status
     if new_status not in NEXT_STATUSES.get(old_status, ()):
         raise ValidationError(_("This order cannot move to that step."))
     shop_order.status = new_status
-    shop_order.save(update_fields=["status"])
+    for field, value in details.items():
+        setattr(shop_order, field, value)
+    shop_order.save(update_fields=["status", *details])
     _record_step(shop_order, old_status, actor)
 
 
@@ -136,6 +174,18 @@ def _record_step(shop_order, old_status, actor):
     StatusChange.objects.create(
         shop_order=shop_order, from_status=old_status, to_status=shop_order.status, actor=actor
     )
+
+
+def _lock_unpaid_parts(order):
+    parts = order.shop_orders.select_for_update().filter(status=Status.AWAITING_PAYMENT)
+    return list(parts.order_by("pk"))
+
+
+def _return_stock(shop_orders):
+    items = OrderItem.objects.filter(shop_order__in=shop_orders, variant__isnull=False)
+    _lock_variants(items.values("variant"))
+    for item in items:
+        ProductVariant.objects.filter(pk=item.variant_id).update(stock=F("stock") + item.quantity)
 
 
 def _lock_variants(ids):

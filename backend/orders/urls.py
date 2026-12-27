@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import cart_views, views
+from . import cart_views, shop_views, views
 
 app_name = "orders"
 
@@ -16,4 +16,10 @@ urlpatterns = [
     path("orders/<str:number>/", views.order_page, name="order"),
     path("orders/<str:number>/cancel/", views.cancel_page, name="cancel"),
     path("orders/<str:number>/again/", views.again_page, name="again"),
+    path("shop/orders/", shop_views.list_page, name="shop_list"),
+    path("shop/orders/<str:number>/", shop_views.order_page, name="shop_order"),
+    path("shop/orders/<str:number>/accept/", shop_views.accept_page, name="accept"),
+    path("shop/orders/<str:number>/pack/", shop_views.pack_page, name="pack"),
+    path("shop/orders/<str:number>/send/", shop_views.send_page, name="send"),
+    path("shop/orders/<str:number>/cancel/", shop_views.cancel_page, name="shop_cancel"),
 ]

@@ -1,4 +1,5 @@
 from .cart import find_cart
+from .models import ShopOrder
 
 
 def cart_count(request):
@@ -9,3 +10,14 @@ def cart_count(request):
         return cart.items.count() if cart else 0
 
     return {"cart_count": count}
+
+
+def new_shop_orders(request):
+    """Orders zilizolipiwa ambazo muuzaji hajazikubali. Function, kwa sababu ileile."""
+
+    def count():
+        return ShopOrder.objects.filter(
+            shop__owner=request.user, status=ShopOrder.Status.PAID
+        ).count()
+
+    return {"new_shop_orders": count}

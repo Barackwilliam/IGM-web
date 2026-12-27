@@ -75,8 +75,12 @@ def order_page(request, number):
     )
     order = get_object_or_404(orders, number=number)
     parts = order.shop_orders.all()
-    awaiting = any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts)
-    return render(request, "orders/order.html", {"order": order, "awaiting": awaiting})
+    context = {
+        "order": order,
+        "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
+        "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
+    }
+    return render(request, "orders/order.html", context)
 
 
 @require_POST

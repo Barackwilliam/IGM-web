@@ -7,7 +7,7 @@
     {% url "orders:list" as list_url %}
     {% include "components/back.html" with url=list_url class="self-start bg-white" %}
     <div class="flex flex-col gap-2">
-      <h1>{% if awaiting %}{% translate "Waiting for payment" %}{% else %}{% translate "This order was cancelled" %}{% endif %}</h1>
+      <h1>{% if awaiting %}{% translate "Waiting for payment" %}{% elif not cancelled %}{% translate "Your order is confirmed" %}{% else %}{% translate "This order was cancelled" %}{% endif %}</h1>
       <p class="font-semibold">{% translate "Order" %} {{ order.number }}</p>
     </div>
   </header>
@@ -25,6 +25,8 @@
         <h2 class="min-w-0 text-[17px] font-bold wrap-anywhere">{{ part.shop.name }}</h2>
         <span class="status flex-none bg-white">{{ part.get_status_display }}</span>
       </div>
+      {% if part.cancel_reason %}<p>{{ part.get_cancel_reason_display }}</p>{% endif %}
+      {% if part.carrier %}<p class="wrap-anywhere">{% translate "Carried by" %} {{ part.carrier }}, {{ part.carrier_contact }}</p>{% endif %}
       <ul class="flex flex-col gap-3">
         {% for item in part.items.all %}
           <li class="flex items-center gap-3">
@@ -57,7 +59,7 @@
       {% csrf_token %}
       <button class="button button-soft">{% translate "Cancel this order" %}</button>
     </form>
-  {% else %}
+  {% elif cancelled %}
     <form method="post" action="{% url 'orders:again' order.number %}">
       {% csrf_token %}
       <button class="button">{% translate "Put the products back in my cart" %}</button>

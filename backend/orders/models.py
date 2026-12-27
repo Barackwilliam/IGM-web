@@ -65,6 +65,7 @@ class Order(Destination):
     # Fomu moja ya checkout = order moja, hata ikitumwa mara mbili.
     checkout_key = models.UUIDField(editable=False)
     pay_before = models.DateTimeField(_("pay before"), db_index=True)
+    paid_at = models.DateTimeField(_("paid at"), null=True, editable=False)
     created_at = models.DateTimeField(_("created at"), auto_now_add=True)
 
     class Meta:
@@ -84,7 +85,16 @@ class Order(Destination):
 class ShopOrder(models.Model):
     class Status(models.TextChoices):
         AWAITING_PAYMENT = "awaiting_payment", _("Awaiting payment")
+        PAID = "paid", _("Paid")
+        ACCEPTED = "accepted", _("Accepted")
+        PACKED = "packed", _("Packed")
+        ON_THE_WAY = "on_the_way", _("On the way")
         CANCELLED = "cancelled", _("Cancelled")
+
+    class CancelReason(models.TextChoices):
+        SOLD_OUT = "sold_out", _("The product is out of stock")
+        CANNOT_DELIVER = "cannot_deliver", _("The shop cannot deliver there")
+        OTHER = "other", _("Another reason")
 
     order = models.ForeignKey(Order, on_delete=models.PROTECT, related_name="shop_orders")
     shop = models.ForeignKey(Shop, on_delete=models.PROTECT, related_name="orders")
@@ -92,6 +102,12 @@ class ShopOrder(models.Model):
         _("status"), max_length=20, choices=Status, default=Status.AWAITING_PAYMENT, db_index=True
     )
     delivery_price = models.DecimalField(_("delivery (TSh)"), max_digits=12, decimal_places=2)
+    carrier = models.CharField(_("who carries it?"), max_length=100, blank=True)
+    carrier_contact = models.CharField(_("phone or tracking number"), max_length=60, blank=True)
+    # Tupu = haijafutwa na duka.
+    cancel_reason = models.CharField(
+        _("why was it cancelled?"), max_length=20, choices=CancelReason, blank=True
+    )
 
     class Meta:
         verbose_name = _("shop order")
@@ -103,6 +119,10 @@ class ShopOrder(models.Model):
 
     def __str__(self):
         return f"{self.order}: {self.shop}"
+
+    @property
+    def products_total(self):
+        return sum(item.total for item in self.items.all())
 
 
 class OrderItem(models.Model):
