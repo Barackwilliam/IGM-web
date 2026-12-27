@@ -186,7 +186,7 @@ Imekamilika:
 
 Inaendelea:
 - Malipo sehemu ya 3 (matatizo na refund): muundo umeamuliwa, code haijaanza.
-- Maonyesho: code iko tayari na imepimwa kwenye Postgres; kuwasha Render.
+- Maonyesho yako hewani: https://igm-demo-jhjr.onrender.com (inalala isipotumika; password iko Render > Environment).
 - Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
