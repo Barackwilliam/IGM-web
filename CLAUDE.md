@@ -110,7 +110,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Muuzaji haoni kamwe orders, wateja au fedha za muuzaji mwingine.
 - Provider wa nje (malipo, SMS, delivery, AI) wawekwe nyuma ya interface inayobadilishika, kwa sababu mteja hataki kufungwa na mmoja.
 - Malipo na callbacks ni idempotent, kuzuia order au malipo mara mbili.
-- Malipo ya mteja yanashikiliwa hadi athibitishe kupokea bidhaa, kwa kila duka peke yake; ndipo muuzaji analipwa (sharti la IGM). Muuzaji kusema "delivered" hakuachilii pesa.
+- Malipo ya mteja yanashikiliwa hadi athibitishe kupokea bidhaa, kwa kila duka peke yake; ndipo muuzaji analipwa (sharti la IGM). Muuzaji kusema "delivered" hakuachilii pesa. Asipothibitisha: akumbushwe siku 3, kisha staff waamue; pesa haziachiliwi zenyewe.
 - Refund, payout, kubadili bank details na kusimamisha akaunti lazima ziidhinishwe na binadamu (AI haiamui).
 - MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
 - Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
