@@ -52,7 +52,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
 - Ombi jipya la IGM (haijaamuliwa): mahali pa duka kwenye ramani, maduka ya karibu, na kufuatilia delivery live kama Bolt (lazima kwenye app). Live tracking inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
 - Scope ya toleo la kwanza inafuata proposal.
-- Requirements zenye namba (CART-1, ORD-3...): https://claude.ai/artifact/MAkRM8VYFNXjRjoCqbr9fn. Zenye alama "Proposed" na maamuzi D1-D9 bado hayajakubaliwa.
+- Requirements zenye namba (CART-1, ORD-3...): https://claude.ai/artifact/MAkRM8VYFNXjRjoCqbr9fn. Zenye alama "Proposed" na maamuzi D1-D10 bado hayajakubaliwa.
 
 ## 🛠️ Tech stack
 - Backend: Python, Django (+ Django REST Framework kwa API ya app)
@@ -110,6 +110,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Muuzaji haoni kamwe orders, wateja au fedha za muuzaji mwingine.
 - Provider wa nje (malipo, SMS, delivery, AI) wawekwe nyuma ya interface inayobadilishika, kwa sababu mteja hataki kufungwa na mmoja.
 - Malipo na callbacks ni idempotent, kuzuia order au malipo mara mbili.
+- Malipo ya mteja yanashikiliwa hadi athibitishe kupokea bidhaa, kwa kila duka peke yake; ndipo muuzaji analipwa (sharti la IGM). Muuzaji kusema "delivered" hakuachilii pesa.
 - Refund, payout, kubadili bank details na kusimamisha akaunti lazima ziidhinishwe na binadamu (AI haiamui).
 - MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
 - Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
@@ -175,9 +176,9 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 4. Supabase Storage kwa picha (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
-7. William akague requirements, kisha IGM wajibu maamuzi D1-D9 yaliyomo.
+7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-9. Cart na orders: mpango wa database kwa William, baada ya majibu ya D1-D4. Kisha malipo.
+9. Cart na orders: mpango wa database kwa William, baada ya majibu ya D1-D4 na D7. Kisha malipo.
 10. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).

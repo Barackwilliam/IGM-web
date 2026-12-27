@@ -122,7 +122,8 @@ Mteja akiomba kitu kipya, kinaandikwa na kukubaliwa pamoja na gharama na muda ka
 | Commission ya IGM | Asilimia moja, inayoweza kubadilishwa kwa category | IGM | Wiki 1 |
 | Gharama ya delivery | Bei maalum kwa mkoa/eneo | IGM | Wiki 1 |
 | Cash on delivery | Isiwepo toleo la kwanza | IGM | Wiki 1 |
-| Muuzaji analipwa lini | Baada ya delivery na muda wa return kuisha | IGM | Wiki 2 |
+| Muuzaji analipwa lini | IGM wameamua: mteja akithibitisha kupokea. Asipothibitisha: akumbushwe siku 3, kisha staff waamue | IGM | Wiki 2 |
+| Pesa zinashikiliwa wapi | Kwa provider au benki yenye leseni, sio akaunti ya kawaida ya IGM | IGM + mwanasheria | Wiki 2 |
 | Return: siku ngapi na nani analipia | IGM iandike sera | IGM | Wiki 2 |
 | Payment gateway na SMS | Baada ya kulinganisha gharama | IGM + William | Wiki 2 |
 
