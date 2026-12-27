@@ -116,7 +116,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
-- AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
+- AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Model ni gemini-3.5-flash-lite (sekunde 1-2); 3.8-flash ina Kiswahili bora lakini ilichukua sekunde 35+. Free tier inaruhusu maombi 15 kwa dakika. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
@@ -139,7 +139,7 @@ Imekamilika:
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin (bila kurasa za muuzaji).
 - Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
-- AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Haijajaribiwa na Gemini halisi, inasubiri key.
+- AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
@@ -147,7 +147,7 @@ Imekamilika:
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
-1. Kupata GEMINI_API_KEY na kupima ubora wa Kiswahili kwa picha halisi (`draft_product`).
+1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
 2. Supabase Storage kwa picha (LAZIMA kabla ya online).
 3. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
 4. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
