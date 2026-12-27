@@ -50,6 +50,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Vifaa: website na Android app.
 - AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
 - Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
+- Ombi jipya la IGM (haijaamuliwa): mahali pa duka kwenye ramani, maduka ya karibu, na kufuatilia delivery live kama Bolt (lazima kwenye app). Live tracking inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
 - Scope ya toleo la kwanza inafuata proposal.
 
 ## 🛠️ Tech stack
@@ -141,6 +142,9 @@ Imekamilika:
 - Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
+Inaendelea:
+- Kurasa za muuzaji: michoro inasubiri idhini ya William na IGM: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
+
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
 - Pillow 13.0.0 ina CVE-2026-137940 (haitugusi: hatutumii ImageMath wala TIFF). Ikitoka fix, sasisha na uondoe `--ignore-vuln` kwenye CI.
@@ -148,12 +152,14 @@ Imekamilika:
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
-2. Supabase Storage kwa picha (LAZIMA kabla ya online).
-3. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
-4. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
-5. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
-6. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-7. Wiki 2: database design na screens kwa idhini ya mteja.
-8. Kubaliana na mteja lini repo itahamishiwa IGM.
+2. Kurasa za muuzaji baada ya idhini, pamoja na pin ya duka.
+3. Kuamua live tracking: nani anapeleka mzigo, provider wa ramani, bei na muda wa nyongeza.
+4. Supabase Storage kwa picha (LAZIMA kabla ya online).
+5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
+6. MFA kwa staff na rate limiting ya login (LAZIMA kabla ya kuweka mfumo online).
+7. Kupata majibu ya maamuzi ya IGM (sehemu ya 7 ya muongozo).
+8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
+9. Wiki 2: database design na screens kwa idhini ya mteja.
+10. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).
