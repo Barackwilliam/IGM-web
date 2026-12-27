@@ -19,6 +19,7 @@ from .summary import summarize
 Status = ShopOrder.Status
 
 PAY_WITHIN = timedelta(minutes=15)
+PAYING_TAKES = timedelta(minutes=5)
 NUMBER_LETTERS = "23456789ABCDEFGHJKMNPQRSTVWXYZ"  # bila zinazofanana: 0/O, 1/I/L, U/V
 NEXT_STATUSES = {
     Status.AWAITING_PAYMENT: {Status.PAID, Status.CANCELLED},
@@ -76,24 +77,34 @@ def cancel_expired_orders():
     ).distinct()
     count = 0
     for order in late:
-        cancel_unpaid(order)
-        count += 1
+        count += _cancel_if_expired(order)
     return count
 
 
 @transaction.atomic
+def hold_for_payment(order):
+    """Mteja ameanza kulipa: bidhaa zisiachiliwe wakati pesa iko njiani."""
+    if not _lock_unpaid_parts(order):
+        raise ValidationError(_("This order can no longer be paid."))
+    order.refresh_from_db()
+    order.pay_before = max(order.pay_before, timezone.now() + PAYING_TAKES)
+    order.save(update_fields=["pay_before"])
+
+
+@transaction.atomic
 def mark_paid(order):
-    """Iitwe na mfumo wa malipo tu, baada ya kuthibitisha. Kurudia hakubadilishi kitu."""
+    """Iitwe na mfumo wa malipo tu, baada ya kuthibitisha. False = ilikuwa imeshalipwa."""
     parts = _lock_unpaid_parts(order)
     order.refresh_from_db()
     if order.paid_at:
-        return
+        return False
     if not parts:
         raise ValidationError(_("This order was cancelled before it was paid."))
     order.paid_at = timezone.now()
     order.save(update_fields=["paid_at"])
     for part in parts:
         change_status(part, Status.PAID)
+    return True
 
 
 @transaction.atomic
@@ -175,6 +186,17 @@ def order_again(order, cart):
         )
         for item in items
     )
+
+
+@transaction.atomic
+def _cancel_if_expired(order):
+    """Kagua muda tena ukiwa umefunga: huenda mteja ameanza kulipa sekunde hii."""
+    parts = _lock_unpaid_parts(order)
+    order.refresh_from_db()
+    if not parts or order.pay_before > timezone.now():
+        return False
+    cancel_unpaid(order)
+    return True
 
 
 def _check(summary, customer, seen_total):

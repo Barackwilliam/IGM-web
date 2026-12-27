@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 15:04+0300\n"
+"POT-Creation-Date: 2026-12-27 16:57+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -185,7 +185,7 @@ msgstr "Imekubaliwa"
 msgid "Rejected"
 msgstr "Imekataliwa"
 
-#: approval/models.py:15 orders/models.py:129
+#: approval/models.py:15 orders/models.py:129 payments/models.py:38
 msgid "status"
 msgstr "hali"
 
@@ -850,7 +850,7 @@ msgstr "Usimamizi"
 #: delivery/apps.py:7 orders/templates/orders/_cart.html:29
 #: orders/templates/orders/_cart.html:41
 #: orders/templates/orders/_totals.html:17
-#: orders/templates/orders/order.html:46
+#: orders/templates/orders/order.html:51
 #: orders/templates/orders/shop_order.html:31
 msgid "Delivery"
 msgstr "Usafirishaji"
@@ -879,7 +879,7 @@ msgstr "bei za usafirishaji"
 msgid "who receives it?"
 msgstr "nani anapokea?"
 
-#: delivery/models.py:49
+#: delivery/models.py:49 payments/models.py:32
 msgid "phone number"
 msgstr "namba ya simu"
 
@@ -1083,7 +1083,7 @@ msgstr "jumla (TSh)"
 msgid "pay before"
 msgstr "lipa kabla ya"
 
-#: orders/models.py:79
+#: orders/models.py:79 payments/models.py:26
 msgid "order"
 msgstr "oda"
 
@@ -1095,7 +1095,7 @@ msgstr "oda"
 msgid "Awaiting payment"
 msgstr "Inasubiri malipo"
 
-#: orders/models.py:95
+#: orders/models.py:95 payments/models.py:14
 msgid "Paid"
 msgstr "Imelipiwa"
 
@@ -1231,27 +1231,31 @@ msgstr "muda wa oda"
 msgid "Order deadlines"
 msgstr "Muda wa oda"
 
-#: orders/services.py:92
+#: orders/services.py:88
+msgid "This order can no longer be paid."
+msgstr "Oda hii haiwezi kulipiwa tena."
+
+#: orders/services.py:102
 msgid "This order was cancelled before it was paid."
 msgstr "Oda hii ilifutwa kabla ya kulipiwa."
 
-#: orders/services.py:117 orders/services.py:153
+#: orders/services.py:128 orders/services.py:164
 msgid "This order cannot move to that step."
 msgstr "Oda hii haiwezi kwenda kwenye hatua hiyo."
 
-#: orders/services.py:141
+#: orders/services.py:152
 msgid "This order is not waiting for a decision."
 msgstr "Oda hii haisubiri uamuzi."
 
-#: orders/services.py:182
+#: orders/services.py:204
 msgid "Some products in your cart have changed."
 msgstr "Baadhi ya bidhaa kwenye kikapu chako zimebadilika."
 
-#: orders/services.py:184
+#: orders/services.py:206
 msgid "You cannot buy from your own shop."
 msgstr "Huwezi kununua kwenye duka lako mwenyewe."
 
-#: orders/services.py:186
+#: orders/services.py:208
 msgid "The total has changed. Check it, then order again."
 msgstr "Jumla imebadilika. Iangalie, kisha agiza tena."
 
@@ -1295,7 +1299,7 @@ msgstr "Weka kikapuni"
 msgid "Your cart"
 msgstr "Kikapu chako"
 
-#: orders/templates/orders/_cart.html:12 orders/templates/orders/order.html:56
+#: orders/templates/orders/_cart.html:12 orders/templates/orders/order.html:61
 msgid "Deliver to"
 msgstr "Tupeleke wapi?"
 
@@ -1305,7 +1309,7 @@ msgstr "Bidhaa"
 
 #: orders/templates/orders/_cart.html:42
 #: orders/templates/orders/_totals.html:24
-#: orders/templates/orders/order.html:52
+#: orders/templates/orders/order.html:57
 msgid "Total"
 msgstr "Jumla"
 
@@ -1429,6 +1433,7 @@ msgstr "Oda yako"
 #: orders/templates/orders/checkout.html:4
 #: orders/templates/orders/order.html:4 orders/templates/orders/order.html:11
 #: orders/templates/orders/shop_order.html:4
+#: payments/templates/payments/pay.html:11
 msgid "Order"
 msgstr "Oda"
 
@@ -1486,17 +1491,33 @@ msgstr "Oda hii imefutwa"
 
 #: orders/templates/orders/order.html:20
 #, python-format
-msgid "Your products are held until %(time)s. Paying online is not ready yet."
-msgstr ""
-"Tumekushikia bidhaa zako hadi saa %(time)s. Kulipa mtandaoni bado hakujawa "
-"tayari."
+msgid "Your products are held until %(time)s."
+msgstr "Tumekushikia bidhaa zako hadi saa %(time)s."
 
-#: orders/templates/orders/order.html:63
+#: orders/templates/orders/order.html:20
+msgid "Paying online is not ready yet."
+msgstr "Kulipa mtandaoni bado hakujawa tayari."
+
+#: orders/templates/orders/order.html:21
+#: payments/templates/payments/pay.html:4
+#: payments/templates/payments/pay.html:25
+msgid "Pay"
+msgstr "Lipa"
+
+#: orders/templates/orders/order.html:25
+msgid ""
+"We received money that this order did not need. IGM is checking it and will "
+"contact you."
+msgstr ""
+"Tumepokea pesa ambayo oda hii haikuihitaji. IGM inaikagua na itawasiliana "
+"nawe."
+
+#: orders/templates/orders/order.html:68
 #: orders/templates/orders/shop_order.html:84
 msgid "Cancel this order"
 msgstr "Futa oda hii"
 
-#: orders/templates/orders/order.html:68
+#: orders/templates/orders/order.html:73
 msgid "Put the products back in my cart"
 msgstr "Rudisha bidhaa kwenye kikapu"
 
@@ -1557,13 +1578,161 @@ msgstr "Tunasubiri mteja athibitishe."
 msgid "I cannot send this order"
 msgstr "Siwezi kutuma oda hii"
 
-#: orders/templatetags/staff.py:20
+#: orders/templatetags/staff.py:22
 msgid "Shops to review"
 msgstr "Maduka ya kukagua"
 
-#: orders/templatetags/staff.py:25
+#: orders/templatetags/staff.py:27
 msgid "Products to review"
 msgstr "Bidhaa za kukagua"
+
+#: orders/templatetags/staff.py:32
+msgid "Payments to review"
+msgstr "Malipo ya kukagua"
+
+#: payments/apps.py:7
+msgid "Payments"
+msgstr "Malipo"
+
+#: payments/forms.py:11
+msgid "Mobile money number"
+msgstr "Namba ya kulipia"
+
+#: payments/models.py:13
+msgid "Waiting"
+msgstr "Inasubiri"
+
+#: payments/models.py:15
+msgid "Failed"
+msgstr "Imeshindikana"
+
+#: payments/models.py:17
+msgid "Received, needs a decision"
+msgstr "Imepokelewa, inahitaji uamuzi"
+
+#: payments/models.py:20
+msgid "There is not enough money in the account."
+msgstr "Salio halitoshi."
+
+#: payments/models.py:21
+msgid "The payment was declined."
+msgstr "Malipo yamekataliwa."
+
+#: payments/models.py:22
+msgid "The PIN was not entered in time."
+msgstr "PIN haikuwekwa kwa wakati."
+
+#: payments/models.py:23
+msgid "The payment did not go through."
+msgstr "Malipo hayakufanikiwa."
+
+#: payments/models.py:29
+msgid "reference"
+msgstr "kumbukumbu"
+
+#: payments/models.py:30
+msgid "provider"
+msgstr "mtoa huduma"
+
+#: payments/models.py:31
+msgid "provider's number"
+msgstr "namba ya mtoa huduma"
+
+#: payments/models.py:33
+msgid "amount (TSh)"
+msgstr "kiasi (TSh)"
+
+#: payments/models.py:35
+msgid "received (TSh)"
+msgstr "iliyopokelewa (TSh)"
+
+#: payments/models.py:40
+msgid "why it failed"
+msgstr "kwa nini ilishindikana"
+
+#: payments/models.py:41
+msgid "started at"
+msgstr "ilianza"
+
+#: payments/models.py:42
+msgid "finished at"
+msgstr "iliisha"
+
+#: payments/models.py:45
+msgid "payment"
+msgstr "malipo"
+
+#: payments/models.py:46
+msgid "payments"
+msgstr "malipo"
+
+#: payments/models.py:53
+msgid "This order is already paid."
+msgstr "Oda hii imeshalipiwa."
+
+#: payments/services.py:72
+msgid "You have tried too many times. Place the order again."
+msgstr "Umejaribu mara nyingi sana. Weka oda upya."
+
+#: payments/templates/payments/pay.html:19
+msgid "You can try again."
+msgstr "Unaweza kujaribu tena."
+
+#: payments/templates/payments/pay.html:27
+#, python-format
+msgid ""
+"We will send a request to this phone. Enter your PIN there, never here. Your"
+" products are held until %(time)s."
+msgstr ""
+"Tutatuma ombi kwenye simu hii. Weka PIN yako kwenye simu, kamwe sio hapa. "
+"Tumekushikia bidhaa zako hadi saa %(time)s."
+
+#: payments/templates/payments/pay.html:28
+msgid ""
+"IGM holds your money until you confirm that you received your products."
+msgstr "IGM inashikilia pesa yako hadi uthibitishe kuwa umepokea bidhaa zako."
+
+#: payments/templates/payments/pay.html:30
+msgid ""
+"Practice only, no money is taken. A number ending in 1 has no balance, one "
+"ending in 2 never answers."
+msgstr ""
+"Ni majaribio tu, hakuna pesa inayokatwa. Namba inayoishia na 1 haina salio, "
+"inayoishia na 2 haijibu."
+
+#: payments/templates/payments/waiting.html:4
+#: payments/templates/payments/waiting.html:11
+msgid "Check your phone"
+msgstr "Angalia simu yako"
+
+#: payments/templates/payments/waiting.html:12
+#, python-format
+msgid ""
+"We sent a request for <strong>%(amount)s</strong> to %(phone)s. Enter your "
+"PIN on that phone."
+msgstr ""
+"Tumetuma ombi la <strong>%(amount)s</strong> kwenda %(phone)s. Weka PIN yako"
+" kwenye simu hiyo."
+
+#: payments/templates/payments/waiting.html:13
+msgid "We still have no answer."
+msgstr "Bado hatujapata jibu."
+
+#: payments/templates/payments/waiting.html:13
+msgid "Waiting for the answer…"
+msgstr "Tunasubiri jibu…"
+
+#: payments/templates/payments/waiting.html:15
+msgid "If you already entered your PIN, wait a little. Do not pay twice."
+msgstr "Kama umeshaweka PIN, subiri kidogo. Usilipe mara mbili."
+
+#: payments/templates/payments/waiting.html:16
+msgid "Try again"
+msgstr "Jaribu tena"
+
+#: payments/templates/payments/waiting.html:18
+msgid "Back to the order"
+msgstr "Rudi kwenye oda"
 
 #: sellers/admin.py:29
 msgid "location"

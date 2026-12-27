@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "assistant",
     "delivery",
     "orders",
+    "payments",
 ]
 
 MIDDLEWARE = [
@@ -113,6 +114,9 @@ MAP_ATTRIBUTION = env(
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
+
+# Class ya provider wa malipo. Tupu = malipo hayajafunguliwa.
+PAYMENT_PROVIDER = ""
 
 # AI ya muuzaji. Bila key inazimika, na muuzaji anaandika mwenyewe.
 GEMINI_API_KEY = env("GEMINI_API_KEY", default="")

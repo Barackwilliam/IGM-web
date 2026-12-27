@@ -94,7 +94,7 @@ class CheckoutTests(OrderTestCase):
         response = self.client.post(
             reverse("orders:checkout"), {**DESTINATION, "checkout_key": key, "seen_total": "18000"}
         )
-        self.assertRedirects(response, reverse("orders:order", args=[first.number]))
+        self.assertRedirects(response, reverse("payments:pay", args=[first.number]))
         self.assertEqual(Order.objects.count(), 1)
         self.assertEqual(self.stock(self.medium), 4)
 

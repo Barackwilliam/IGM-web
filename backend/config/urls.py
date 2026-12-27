@@ -27,6 +27,7 @@ urlpatterns = [
     path("shop/products/suggest/", suggest, name="suggest"),
     path("shop/products/", include("catalog.urls")),
     path("", include("orders.urls")),
+    path("", include("payments.urls")),
     path("", include("catalog.storefront_urls")),
     path("", include("sellers.urls")),
 ]

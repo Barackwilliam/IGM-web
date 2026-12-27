@@ -8,4 +8,5 @@ DATABASES = {
         env("DATABASE_URL", default="") or f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
     )
 }
+PAYMENT_PROVIDER = "payments.practice.Practice"  # hakuna pesa halisi
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n money static %}
+
+{% block title %}{% translate "Check your phone" %}{% endblock %}
+{% block head %}<noscript><meta http-equiv="refresh" content="5"></noscript>{% endblock %}
+{% block header %}{% endblock %}
+{% block body %}
+<main id="waiting" class="flex grow flex-col justify-center gap-5 bg-sun p-5"
+      hx-get="{% url 'payments:waiting' payment.order.number payment.reference %}"
+      hx-trigger="every 4s" hx-select="#waiting" hx-swap="outerHTML">
+  <h1>{% translate "Check your phone" %}</h1>
+  <p class="text-lg">{% blocktranslate with amount=payment.amount|tsh phone=payment.phone %}We sent a request for <strong>{{ amount }}</strong> to {{ phone }}. Enter your PIN on that phone.{% endblocktranslate %}</p>
+  <p role="status" class="font-semibold">{% if is_slow %}{% translate "We still have no answer." %}{% else %}{% translate "Waiting for the answer…" %}{% endif %}</p>
+  {% if is_slow %}
+    <p>{% translate "If you already entered your PIN, wait a little. Do not pay twice." %}</p>
+    <a href="{% url 'payments:pay' payment.order.number %}" class="button">{% translate "Try again" %}</a>
+  {% endif %}
+  <a href="{% url 'orders:order' payment.order.number %}" class="flex min-h-11 items-center justify-center font-bold text-ink underline">{% translate "Back to the order" %}</a>
+</main>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>{% endblock %}

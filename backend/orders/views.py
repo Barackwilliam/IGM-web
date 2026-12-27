@@ -2,6 +2,7 @@
 
 import uuid
 
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
@@ -51,7 +52,7 @@ def checkout_page(request):
         except ValidationError as error:
             form.add_error(None, error)
         else:
-            return redirect("orders:order", order.number)
+            return redirect("payments:pay", order.number)
 
     summary = summarize(cart, form["region"].value())
     if not summary.lines or summary.has_problems:
@@ -162,6 +163,8 @@ def _show_order(request, number, failed=(None, None)):
         part.problem_form = failed_form if part.pk == failed_part else _problem_form(part.pk)
     context = {
         "order": order,
+        "can_pay": bool(settings.PAYMENT_PROVIDER),
+        "money_in_review": order.payments.filter(status="review").exists(),
         "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
         "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
     }

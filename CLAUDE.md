@@ -47,8 +47,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Muuzaji: kujisajili na uthibitisho, duka, bidhaa na stock, orders, mauzo na payouts.
 - Admin: kuidhinisha wauzaji na bidhaa, orders, disputes, refunds (kwa idhini), ripoti.
 - Mfumo: gateway moja (mobile money + kadi), historia ya kila order, proof of delivery, deni kwa kila muuzaji.
-- Vifaa: website na Android app.
-- AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
+- Vifaa: website na Android app. AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
 - Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
 - Ombi jipya la IGM (haijaamuliwa): mahali pa duka kwenye ramani, maduka ya karibu, na kufuatilia delivery live kama Bolt (lazima kwenye app). Live tracking inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
 - Requirements zenye namba (CART-1, ORD-3...): https://claude.ai/artifact/MAkRM8VYFNXjRjoCqbr9fn. Zenye alama "Proposed" na maamuzi D1-D10 bado hayajakubaliwa.
@@ -59,8 +58,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Mobile: Flutter (Android sasa, iOS baadaye)
 - Database: Supabase (Postgres)
 - Hosting: Render
-- Auth: Django (pendekezo; Supabase inatumika kama database)
-- Muundo: modular monolith, hakuna microservices
+- Auth: Django (Supabase ni database tu). Muundo: modular monolith, hakuna microservices
 
 ## 📁 Muundo wa project
 ```
@@ -73,6 +71,7 @@ backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
 backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), attention.py (zilizochelewa) + admin.py (staff)
+backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
 backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
@@ -90,6 +89,7 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py load_categories    # mara moja tu, kwenye database mpya
 python manage.py clear_guest_carts  # iendeshwe kila siku production: inafuta cart za wageni za zaidi ya siku 30
 python manage.py cancel_expired_orders  # kila dakika 5 production: inafuta order zisizolipiwa na kurudisha stock
+python manage.py check_payments     # kila dakika production: inauliza provider malipo yanayosubiri
 python manage.py pretend_to_pay NAMBA_YA_ORDER   # dev tu: order inakuwa "Paid" bila pesa
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
@@ -147,7 +147,10 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Mteja anafuta sehemu ya duka hadi kabla ya kufungwa. Akithibitisha kabla duka halijasema "Delivered", hatua zote mbili zinaandikwa kwa jina lake.
 - "Delivered" inahitaji picha au jina la aliyepokea. Picha iko storage ya "private" na inaonekana na mteja huyo, duka hilo na staff tu.
 - Staff wanakamilisha order kwa sababu iliyoandikwa, pale tu ina tatizo au mteja amepitisha muda wa kuthibitisha. Muda wa kuchelewa uko admin ("Order deadlines"), Admin pekee anaubadilisha.
-- Order inakuwa "Paid" kwa `mark_paid` tu, itakayoitwa na mfumo wa malipo; `pretend_to_pay` inakataa nje ya DEBUG.
+- Order inakuwa "Paid" kwa `mark_paid` tu, baada ya sisi kumuuliza provider; ujumbe wake unatufanya tuulize tu, hatuuamini.
+- Pesa isiyohitajika (order imefutwa, imelipwa mara mbili, kiasi si sahihi) inakuwa "review" na staff wanaamua. Majaribio 5 kwa order; kuanza kulipa kunashikilia bidhaa angalau dakika 5.
+- Provider anawekwa kwa `PAYMENT_PROVIDER` kwenye settings; production ni tupu (malipo yamefungwa) hadi gateway halisi iunganishwe.
+- Commission inakatwa kwenye bidhaa tu, sio delivery; asilimia inawekwa kwenye admin. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
@@ -166,19 +169,17 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 
 ## ✅ Hali ilivyo sasa
 Imekamilika:
-- Nyaraka za mteja zimesomwa; mteja amelipa malipo ya awali.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
 - Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
 - Mteja: mwanzo, utafutaji wenye vichujio (mkoa, category, bei, aina ya duka, duka moja), na ukurasa wa bidhaa.
-- Cart: bila account, kwa kila duka na bei yake ya delivery, inaunganishwa mteja akiingia.
-- Kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart. Order inaishia "Awaiting payment".
+- Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
+- Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff.
 - Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu.
 - Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Michoro ya mteja imekubaliwa na William; malipo bado hayajajengwa.
 - Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
@@ -196,7 +197,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-9. Malipo: kulipa, kushikilia pesa, refund kwa idhini, payout. Pamoja nayo: picha na majibu ya muuzaji kwenye tatizo, na uamuzi wa refund. Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
+9. Malipo, mpango umekubaliwa na William: (2) daftari la pesa, zilizoshikiliwa na commission; (3) matatizo (picha, majibu ya muuzaji) na refund, pamoja na uamuzi wa malipo ya "review"; (4) payout; (5) gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
 10. IGM watoe bei halisi za delivery za kila mkoa.
 11. Kubaliana na mteja lini repo itahamishiwa IGM.
 

@@ -17,7 +17,12 @@
 <main class="sheet">
   {% include "components/messages.html" %}
   {% if awaiting %}
-    <p class="note">{% blocktranslate with time=order.pay_before|time:"H:i" %}Your products are held until {{ time }}. Paying online is not ready yet.{% endblocktranslate %}</p>
+    <p class="note">{% blocktranslate with time=order.pay_before|time:"H:i" %}Your products are held until {{ time }}.{% endblocktranslate %}{% if not can_pay %} {% translate "Paying online is not ready yet." %}{% endif %}</p>
+    {% if can_pay %}<a href="{% url 'payments:pay' order.number %}" class="button">{% translate "Pay" %} {{ order.total|tsh }}</a>{% endif %}
+  {% endif %}
+
+  {% if money_in_review %}
+    <p role="alert" class="note">{% translate "We received money that this order did not need. IGM is checking it and will contact you." %}</p>
   {% endif %}
 
   {% for part in order.shop_orders.all %}
