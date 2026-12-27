@@ -1,4 +1,4 @@
-"""Categories za kuanzia: (Kiingereza, Kiswahili). Baada ya kupakiwa, IGM inazibadilisha kwenye admin."""
+"""Categories za kuanzia: (Kiingereza, Kiswahili). Zikishapakiwa, zinabadilishwa kwenye admin."""
 
 STARTING_CATEGORIES = {
     ("Phones & Tablets", "Simu na Tablet"): [
