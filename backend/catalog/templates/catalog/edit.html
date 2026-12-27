@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Change details" %}{% endblock %}
+{% block back %}{% url "catalog:product" product.pk %}{% endblock %}
+{% block heading %}{% translate "Change details" %}{% endblock %}
+
+{% block content %}
+  {% include "catalog/_review_warning.html" %}
+  <form method="post" class="flex flex-col gap-5">
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% include "catalog/_details_fields.html" %}
+    <button class="button">{% translate "Save" %}</button>
+  </form>
+{% endblock %}

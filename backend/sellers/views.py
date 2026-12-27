@@ -1,31 +1,16 @@
-from functools import wraps
-
 from django.conf import settings
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_http_methods, require_safe
+from django.views.decorators.http import require_safe
 
 from config.forms import add_service_errors
 
+from .decorators import form_page, shop_required
 from .forms import LocationForm, ShopForm, SignUpForm, VerificationForm
 from .models import Shop
 from .services import open_shop, register_seller, set_location, submit_for_review
-
-form_page = require_http_methods(["GET", "HEAD", "POST"])
-
-
-def shop_required(view):
-    """Ipe view duka la aliyeingia. Hakuna njia ya kutaja duka la mtu mwingine."""
-
-    @wraps(view)
-    @login_required
-    def wrapper(request):
-        shop = Shop.objects.filter(owner=request.user).first()
-        return view(request, shop) if shop else redirect("sellers:open_shop")
-
-    return wrapper
 
 
 @form_page
@@ -67,7 +52,9 @@ def open_shop_page(request):
 @require_safe
 @shop_required
 def home_page(request, shop):
-    return render(request, "sellers/home.html", {"shop": shop})
+    return render(
+        request, "sellers/home.html", {"shop": shop, "has_products": shop.products.exists()}
+    )
 
 
 @form_page

@@ -69,11 +69,11 @@ backend/accounts/   # custom User (simu + role), login kwa simu au email, admin
 backend/audit/      # AuditLog isiyobadilishwa; tumia audit.services.record()
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
 backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muuzaji (/sell/, /shop/)
-backend/catalog/    # Category, Product, ProductVariant, ProductImage; images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
+backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
-backend/static/     # css, js, font, na Leaflet (vendor/)
+backend/static/     # css, js, font, Leaflet na HTMX (vendor/)
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -121,6 +121,8 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Kila bidhaa inakaguliwa na IGM. Bei, stock, size/rangi na kiwango cha chini ni huru; jina, maelezo, category au picha vikibadilika inarudi kwenye ukaguzi na kufichwa.
 - Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
+- Kuongeza bidhaa ni ukurasa mmoja (sio miwili kama michoro), na picha zinapunguzwa kwenye browser hadi 1600px, ili muuzaji asitumie data nyingi wala kupakia mara mbili.
+- Bidhaa mpya inatumwa IGM moja kwa moja duka likiwa limekubaliwa; kabla ya hapo inabaki draft na muuzaji anaituma mwenyewe baadaye.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
 - AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Model ni gemini-3.5-flash-lite (sekunde 1-2); 3.8-flash ina Kiswahili bora lakini ilichukua sekunde 35+. Free tier inaruhusu maombi 15 kwa dakika. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
 - Ramani ni Leaflet + OpenStreetMap wakati wa kujenga, kwa sababu ni bure bila key; server yao ni ya matumizi madogo.
@@ -146,11 +148,11 @@ Imekamilika:
 - Tech stack imekubaliwa.
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
-- Bidhaa: categories, variants, picha, ukaguzi wa staff (bila kurasa za muuzaji).
-- AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo (bila kurasa za muuzaji). Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
+- Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha, kuongeza, bei na stock, picha, kubadilisha maelezo.
+- AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Kurasa za bidhaa na AI za muuzaji. Michoro (William amekubali; ya IGM bado): https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
+- IGM bado hawajaidhinisha muonekano wa kurasa za muuzaji. Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
@@ -159,7 +161,7 @@ Inaendelea:
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
-2. Kurasa za bidhaa: orodha, kuongeza, picha, AI, variants.
+2. IGM waweke categories (bila hizo muuzaji hawezi kuongeza bidhaa) na waidhinishe muonekano; kisha kurasa za mteja.
 3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Supabase Storage kwa picha (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).

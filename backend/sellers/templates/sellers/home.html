@@ -59,6 +59,15 @@
         {% translate "Sent" as detail %}
         {% include "sellers/_step.html" with done=True %}
       {% endif %}
+
+      {% translate "Add your first product" as name %}
+      {% translate "A photo, a price and stock" as detail %}
+      {% if has_products %}
+        {% include "sellers/_step.html" with done=True %}
+      {% else %}
+        {% url "catalog:add" as add_url %}
+        {% include "sellers/_step.html" with done=False link=add_url link_text=start %}
+      {% endif %}
     </ul>
   </section>
   <form method="post" action="{% url 'logout' %}" class="mt-auto">
@@ -66,3 +75,5 @@
     <button class="button button-outline">{% translate "Log out" %}</button>
   </form>
 {% endblock %}
+
+{% block nav %}{% include "components/nav.html" with current="home" %}{% endblock %}

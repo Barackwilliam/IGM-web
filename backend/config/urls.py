@@ -8,6 +8,7 @@ from django.views.i18n import set_language
 
 from accounts.forms import StaffLoginForm
 from accounts.views import LoginPage
+from assistant.views import suggest
 
 from .views import healthz
 
@@ -22,6 +23,8 @@ urlpatterns = [
     path("language/", set_language, name="set_language"),
     path("login/", LoginPage.as_view(), name="login"),
     path("logout/", LogoutView.as_view(), name="logout"),
+    path("shop/products/suggest/", suggest, name="suggest"),
+    path("shop/products/", include("catalog.urls")),
     path("", include("sellers.urls")),
 ]
 

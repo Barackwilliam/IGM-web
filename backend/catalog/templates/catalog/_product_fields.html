@@ -1,0 +1,26 @@
+{% load i18n %}
+{% include "components/form_errors.html" %}
+<div id="details" class="flex flex-col gap-5">{% include "catalog/_details_fields.html" %}</div>
+
+<div data-options class="flex flex-col gap-4">
+  {{ options.management_form }}
+  {% for error in options.non_form_errors %}<p class="error">{{ error }}</p>{% endfor %}
+  {% for option in options %}
+    {% if forloop.first %}
+      {% include "catalog/_option_row.html" with removable=False %}
+    {% else %}
+      {% include "catalog/_option_row.html" with removable=True %}
+    {% endif %}
+  {% endfor %}
+  <template>{% include "catalog/_option_row.html" with option=options.empty_form removable=True %}</template>
+  <button type="button" data-add-option class="link-button self-start">{% translate "Add sizes or colours" %}</button>
+</div>
+
+{% if form.min_order_quantity %}{% include "components/field.html" with field=form.min_order_quantity %}{% endif %}
+
+<div class="flex flex-col gap-1.5">
+  <label for="{{ form.checked.id_for_label }}" class="flex min-h-11 items-start gap-3 text-[15px]">
+    {{ form.checked }} {{ form.checked.label }}
+  </label>
+  {% if form.checked.errors %}<p class="error">{{ form.checked.errors.0 }}</p>{% endif %}
+</div>

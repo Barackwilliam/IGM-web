@@ -40,7 +40,7 @@ class Suggestion(BaseModel):
 
 def draft(photos, notes=""):
     """`photos` ni bytes za WebP. Rudisha Answer ambayo data yake ni Suggestion."""
-    categories = {category.pk: category for category in _leaf_categories()}
+    categories = {category.pk: category for category in Category.objects.leaves()}
     listing = "\n".join(f"{pk}: {category}" for pk, category in categories.items())
     answer = ask(
         INSTRUCTIONS.format(language=LANGUAGES[get_language()]),
@@ -55,10 +55,6 @@ def draft(photos, notes=""):
     if suggestion.category_id not in categories:
         suggestion.category_id = 0
     return answer
-
-
-def _leaf_categories():
-    return Category.objects.filter(children=None).select_related("parent__parent")
 
 
 def _clip(text, field):

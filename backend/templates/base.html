@@ -12,7 +12,7 @@
   <div class="mx-auto flex min-h-screen max-w-md flex-col bg-white">
     {% block header %}
       <header class="flex min-h-17 items-center gap-1 border-b border-line px-5">
-        <a href="{% url 'sellers:home' %}" aria-label="{% translate 'Back' %}"
+        <a href="{% block back %}{% url 'sellers:home' %}{% endblock %}" aria-label="{% translate 'Back' %}"
            class="-ml-3 flex size-11 items-center justify-center text-ink">
           <svg aria-hidden="true" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
@@ -21,8 +21,12 @@
       </header>
     {% endblock %}
     <main class="flex grow flex-col gap-5 p-5">
+      {% for message in messages %}
+        <p role="status" class="rounded-lg bg-surface p-3.5 font-medium {% if message.tags == 'error' %}text-danger{% endif %}">{{ message }}</p>
+      {% endfor %}
       {% block content %}{% endblock %}
     </main>
+    {% block nav %}{% endblock %}
   </div>
   {% block scripts %}{% endblock %}
 </body>

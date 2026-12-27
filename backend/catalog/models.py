@@ -8,6 +8,12 @@ from approval.models import NeedsApproval
 from sellers.models import Shop
 
 
+class CategoryQuerySet(models.QuerySet):
+    def leaves(self):
+        """Zisizo na categories ndani yake; bidhaa zinawekwa kwenye hizi."""
+        return self.filter(children=None).select_related("parent__parent")
+
+
 class Category(models.Model):
     name_en = models.CharField(_("name (English)"), max_length=60)
     name_sw = models.CharField(_("name (Swahili)"), max_length=60)
@@ -19,6 +25,8 @@ class Category(models.Model):
         related_name="children",
         verbose_name=_("parent category"),
     )
+
+    objects = CategoryQuerySet.as_manager()
 
     class Meta:
         verbose_name = _("category")

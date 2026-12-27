@@ -33,6 +33,24 @@ def create_product(shop, *, category, name, description, variants, min_order_qua
 
 
 @transaction.atomic
+def add_product(shop, *, photos, **details):
+    """Bidhaa nzima kwa hatua moja. Ikiwa duka limekubaliwa, inaenda kukaguliwa moja kwa moja."""
+    if not photos:
+        raise ValidationError(_("Add at least one photo."))
+    if len(photos) > MAX_IMAGES:
+        raise ValidationError(_("A product can have up to 6 photos."))
+    # Zote zikaguliwe kwanza: file lililokwisha hifadhiwa halifutwi na rollback.
+    prepared = [prepare_image(photo) for photo in photos]
+
+    product = create_product(shop, **details)
+    for position, files in enumerate(prepared, start=1):
+        _store_image(product, files, position)
+    if shop.status == shop.Status.APPROVED:
+        product = submit_product(product)
+    return product
+
+
+@transaction.atomic
 def edit_product(product, *, category, name, description):
     """Bidhaa iliyokubaliwa inarudi kwenye ukaguzi, ili isigeuzwe kuwa kitu kingine."""
     product = _lock(product.pk)
@@ -91,13 +109,7 @@ def add_image(product, upload):
     if product.images.count() >= MAX_IMAGES:
         raise ValidationError(_("A product can have up to 6 photos."))
 
-    full, thumbnail = prepare_image(upload)
-    image = ProductImage.objects.create(
-        product=product,
-        image=full,
-        thumbnail=thumbnail,
-        position=last.position + 1 if last else 1,
-    )
+    image = _store_image(product, prepare_image(upload), last.position + 1 if last else 1)
     _review_again(product)
     return image
 
@@ -122,6 +134,13 @@ def order_images(product, image_ids):
     for position, image_id in enumerate(image_ids, start=1):
         images[image_id].position = position
     ProductImage.objects.bulk_update(images.values(), ["position"])
+
+
+def _store_image(product, files, position):
+    image, thumbnail = files
+    return ProductImage.objects.create(
+        product=product, image=image, thumbnail=thumbnail, position=position
+    )
 
 
 def _lock(product_id):

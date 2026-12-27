@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load i18n money %}
+
+{% block title %}{% translate "Your products" %}{% endblock %}
+{% block heading %}{% translate "Your products" %}{% endblock %}
+
+{% block content %}
+  <a href="{% url 'catalog:add' %}" class="button">{% translate "Add a product" %}</a>
+  <ul>
+    {% for product in page %}
+      <li class="relative flex gap-3.5 border-b border-line py-3.5">
+        {% with cover=product.images.all.0 %}
+          {% if cover %}
+            <img src="{{ cover.thumbnail.url }}" alt="" loading="lazy" class="size-19 flex-none rounded-lg object-cover">
+          {% else %}
+            <span class="size-19 flex-none rounded-lg bg-surface"></span>
+          {% endif %}
+        {% endwith %}
+        <div class="flex min-w-0 grow flex-col gap-1">
+          <a href="{% url 'catalog:product' product.pk %}"
+             class="wrap-anywhere text-ink no-underline after:absolute after:inset-0">{{ product.name }}</a>
+          <p class="text-[15px]">
+            {% if product.lowest_price != product.highest_price %}{% translate "From" %}{% endif %}
+            {{ product.lowest_price|tsh }}
+            <span class="text-muted">
+              {% if product.stock %}
+                {% blocktranslate with stock=product.stock %}{{ stock }} left{% endblocktranslate %}
+              {% else %}
+                {% translate "Out of stock" %}
+              {% endif %}
+            </span>
+          </p>
+          {% include "catalog/_status.html" %}
+          {% if product.status == "rejected" %}<p class="text-sm">IGM: {{ product.rejection_reason }}</p>{% endif %}
+        </div>
+      </li>
+    {% empty %}
+      <li class="py-6 text-muted">{% translate "You have no products yet." %}</li>
+    {% endfor %}
+  </ul>
+  {% if page.paginator.num_pages > 1 %}
+    <div class="flex justify-between">
+      {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}" class="min-h-11">{% translate "Newer" %}</a>{% endif %}
+      {% if page.has_next %}<a href="?page={{ page.next_page_number }}" class="ml-auto min-h-11">{% translate "Older" %}</a>{% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block nav %}{% include "components/nav.html" with current="products" %}{% endblock %}

@@ -1,0 +1,30 @@
+{# Jina, maelezo na category, pamoja na alichosema AI. #}
+{% load i18n %}
+{% if ai_error %}<p class="error" role="alert">{{ ai_error }}</p>{% endif %}
+{% if suggestion %}
+  <p class="-mx-5 bg-sun px-5 py-3 text-[15px]" role="status">
+    <strong>{% translate "AI wrote this. It can be wrong." %}</strong>
+    {% translate "Correct anything that does not match your product." %}
+  </p>
+{% endif %}
+{% include "components/field.html" with field=form.name %}
+{% include "components/field.html" with field=form.description %}
+{% if suggestion.questions %}
+  <div data-questions class="flex flex-col gap-3.5 rounded-lg bg-surface p-4">
+    <h2 class="text-[17px] font-semibold">{% translate "Buyers will ask" %}</h2>
+    {% for question in suggestion.questions %}
+      <label class="flex flex-col gap-1.5 text-[15px]">
+        <span>{{ question }}</span>
+        <input data-answer class="input" placeholder="{% translate 'Your answer' %}">
+      </label>
+    {% endfor %}
+    <button type="button" data-add-answers class="button button-outline">{% translate "Add answers to description" %}</button>
+  </div>
+{% endif %}
+{% if suggestion.photo_advice %}
+  <div class="text-[15px]">
+    <h2 class="text-[17px] font-semibold">{% translate "Better photos sell more" %}</h2>
+    <ul class="list-disc pl-5">{% for advice in suggestion.photo_advice %}<li>{{ advice }}</li>{% endfor %}</ul>
+  </div>
+{% endif %}
+{% include "components/field.html" with field=form.category %}

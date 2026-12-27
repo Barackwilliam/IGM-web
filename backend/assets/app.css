@@ -46,6 +46,35 @@
     @apply bg-white text-brand hover:bg-surface hover:text-brand-dark;
   }
 
+  .link-button {
+    @apply min-h-11 cursor-pointer font-semibold text-brand underline hover:text-brand-dark;
+  }
+
+  .nav-link {
+    @apply flex min-h-15 flex-1 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[13px] font-medium text-muted no-underline aria-[current]:border-sun aria-[current]:font-bold aria-[current]:text-brand;
+  }
+
+  .htmx-indicator:not(.htmx-request) {
+    @apply hidden;
+  }
+
+  /* Inatengenezwa na photos.js. */
+  .photo-preview {
+    @apply relative h-27;
+
+    img {
+      @apply size-full rounded-lg object-cover;
+    }
+
+    button {
+      @apply absolute top-0 right-0 flex size-11 cursor-pointer items-center justify-center rounded-lg bg-white/90 text-2xl leading-none;
+    }
+  }
+
+  :disabled {
+    @apply cursor-wait opacity-60;
+  }
+
   .error {
     @apply text-[15px] font-medium text-danger;
   }

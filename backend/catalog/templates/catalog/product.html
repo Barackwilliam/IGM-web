@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ product.name }}{% endblock %}
+{% block back %}{% url "catalog:list" %}{% endblock %}
+{% block heading %}{% translate "Product" %}{% endblock %}
+
+{% block content %}
+  <section class="flex flex-col gap-2">
+    <h2 class="text-xl font-semibold wrap-anywhere">{{ product.name }}</h2>
+    {% include "catalog/_status.html" %}
+    {% if product.status == "rejected" %}<p>IGM: {{ product.rejection_reason }}</p>{% endif %}
+    <p class="text-sm text-muted">{{ product.category }}</p>
+    <p class="whitespace-pre-line wrap-anywhere">{{ product.description }}</p>
+    <a href="{% url 'catalog:edit' product.pk %}" class="flex min-h-11 items-center">{% translate "Change details" %}</a>
+  </section>
+
+  {% if product.status == "draft" or product.status == "rejected" %}
+    {% if shop.status == "approved" %}
+      <form method="post" action="{% url 'catalog:submit' product.pk %}">
+        {% csrf_token %}
+        <button class="button">{% translate "Send to IGM for checking" %}</button>
+      </form>
+    {% else %}
+      <p class="rounded-lg bg-surface p-3.5 text-[15px]">{% translate "You can send this product to IGM when your shop is approved." %}</p>
+    {% endif %}
+  {% endif %}
+
+  <section class="flex flex-col gap-4 border-t border-line pt-5">
+    <h2 class="text-lg font-semibold">{% translate "Price and stock" %}</h2>
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      {% for variant, form in options %}
+        <div class="flex flex-col gap-2 border-b border-line pb-4">
+          {% if options|length > 1 or variant.size or variant.color %}
+            <div class="flex min-h-11 items-center justify-between">
+              <h3 class="font-semibold">{% if variant.size or variant.color %}{{ variant }}{% else %}{% translate "No size or colour" %}{% endif %}</h3>
+              {% if options|length > 1 %}
+                <button class="link-button" formnovalidate aria-label="{% translate 'Remove' %} {{ variant }}"
+                        formaction="{% url 'catalog:remove_option' product.pk variant.pk %}">{% translate "Remove" %}</button>
+              {% endif %}
+            </div>
+          {% endif %}
+          <div class="grid grid-cols-2 gap-3">
+            {% include "components/field.html" with field=form.price %}
+            {% include "components/field.html" with field=form.stock %}
+          </div>
+        </div>
+      {% endfor %}
+      {% if min_order.min_order_quantity %}{% include "components/field.html" with field=min_order.min_order_quantity %}{% endif %}
+      <button data-save class="button">{% translate "Save price and stock" %}</button>
+    </form>
+    <details>
+      <summary class="flex min-h-11 cursor-pointer items-center font-semibold text-brand underline">{% translate "Add a size or colour" %}</summary>
+      <form method="post" action="{% url 'catalog:add_option' product.pk %}" class="flex flex-col gap-4 pt-2">
+        {% csrf_token %}
+        {% include "catalog/_option_row.html" with option=new_option removable=False %}
+        <button class="button button-outline">{% translate "Add" %}</button>
+      </form>
+    </details>
+  </section>
+
+  <section class="flex flex-col gap-3 border-t border-line pt-5">
+    <h2 class="text-lg font-semibold">{% translate "Photos" %}</h2>
+    {% include "catalog/_review_warning.html" %}
+    <div class="grid grid-cols-2 gap-3">
+      {% for photo in product.images.all %}
+        <div class="flex flex-col">
+          <img src="{{ photo.thumbnail.url }}" alt="{% translate 'Photo' %} {{ forloop.counter }}" loading="lazy" class="aspect-square w-full rounded-lg object-cover">
+          <form method="post" class="flex min-h-11 items-center justify-between text-[15px]">
+            {% csrf_token %}
+            {% if forloop.first %}
+              <span class="text-muted">{% translate "Main photo" %}</span>
+            {% else %}
+              <button class="link-button" formaction="{% url 'catalog:main_photo' product.pk photo.pk %}">{% translate "Make main" %}</button>
+            {% endif %}
+            <button class="link-button" formaction="{% url 'catalog:remove_photo' product.pk photo.pk %}">{% translate "Remove" %}</button>
+          </form>
+        </div>
+      {% endfor %}
+    </div>
+    {% if can_add_photos %}
+      <form method="post" enctype="multipart/form-data" action="{% url 'catalog:add_photos' product.pk %}" data-send-when-chosen>
+        {% csrf_token %}
+        <div data-photos>{% include "catalog/_photo_picker.html" %}</div>
+        <noscript><button class="button button-outline">{% translate "Add" %}</button></noscript>
+      </form>
+    {% endif %}
+  </section>
+{% endblock %}
+
+{% block scripts %}<script src="{% static 'js/photos.js' %}"></script>{% endblock %}

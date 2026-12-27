@@ -1,0 +1,15 @@
+{% load i18n %}
+<nav class="sticky bottom-0 mt-auto flex border-t border-line bg-white">
+  {% url "sellers:home" as home_url %}
+  {% url "catalog:list" as products_url %}
+  <a href="{{ home_url }}" {% if current == "home" %}aria-current="page"{% endif %} class="nav-link">
+    <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>
+    {% translate "Home" %}
+  </a>
+  <a href="{{ products_url }}" {% if current == "products" %}aria-current="page"{% endif %} class="nav-link">
+    <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>
+    {% translate "Products" %}
+  </a>
+</nav>

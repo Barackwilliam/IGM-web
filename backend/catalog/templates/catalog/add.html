@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Add a product" %}{% endblock %}
+{% block back %}{% url "catalog:list" %}{% endblock %}
+{% block heading %}{% translate "Add a product" %}{% endblock %}
+
+{% block content %}
+  <form id="product-form" method="post" enctype="multipart/form-data" class="flex flex-col gap-5"
+        hx-post="{% url 'catalog:add' %}" hx-encoding="multipart/form-data" hx-target="#fields"
+        hx-swap="innerHTML show:top" hx-disabled-elt="find button[data-send]">
+    {% csrf_token %}
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-2 text-[15px] font-semibold">
+        {% translate "Photos" %} <span class="font-normal text-muted">{% translate "(1 to 6)" %}</span>
+      </legend>
+      <div data-photos data-max="{{ max_photos }}" data-remove="{% translate 'Remove photo' %}" class="grid grid-cols-3 gap-2.5">
+        {% include "catalog/_photo_picker.html" %}
+      </div>
+    </fieldset>
+
+    {% if ai_available %}
+      <div class="flex flex-col gap-1.5">
+        <label for="notes" class="text-[15px] font-semibold">
+          {% translate "What should buyers know?" %} <span class="font-normal text-muted">{% translate "(optional)" %}</span>
+        </label>
+        <textarea id="notes" name="notes" rows="3" maxlength="500" class="input py-3"></textarea>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <button type="button" class="button button-outline" hx-post="{% url 'suggest' %}" hx-target="#details"
+                hx-swap="innerHTML show:top" hx-disabled-elt="this" hx-indicator="#writing">
+          {% translate "Write it for me" %}
+        </button>
+        <p id="writing" class="htmx-indicator text-[15px] font-medium" role="status">{% translate "Writing. This can take a few seconds." %}</p>
+        <p class="text-sm text-muted">
+          {% translate "AI writes a draft from your first 3 photos. You check it before anything is saved." %}
+          {% translate "Photos are sent to our AI provider, Google. Leave out faces and phone numbers." %}
+        </p>
+      </div>
+    {% endif %}
+
+    <div id="fields" class="flex flex-col gap-5">{% include "catalog/_product_fields.html" %}</div>
+
+    <p id="connection-error" class="error" role="alert" hidden>{% translate "It did not work. Check your internet and try again." %}</p>
+    <button data-send class="button">
+      {% if shop.status == "approved" %}{% translate "Send to IGM for checking" %}{% else %}{% translate "Save product" %}{% endif %}
+    </button>
+  </form>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>
+  <script src="{% static 'js/photos.js' %}"></script>
+  <script src="{% static 'js/product-form.js' %}"></script>
+{% endblock %}
