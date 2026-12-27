@@ -1,7 +1,9 @@
 from unittest.mock import patch
 
 from django.core.exceptions import ValidationError
+from django.db import connection
 from django.test import override_settings
+from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from approval.services import reject
@@ -146,6 +148,17 @@ class ManageProductTests(ProductPageTestCase):
         response = self.client.get(reverse("catalog:list"))
         self.assertContains(response, "TSh 15,000")
         self.assertContains(response, "8 left")
+
+    def test_list_queries_do_not_grow_with_products(self):
+        def count_queries():
+            with CaptureQueriesContext(connection) as queries:
+                self.client.get(reverse("catalog:list"))
+            return len(queries)
+
+        before = count_queries()
+        for _ in range(5):
+            self.new_product()
+        self.assertEqual(count_queries(), before)
 
     def test_search_and_status_filter(self):
         self.new_product()

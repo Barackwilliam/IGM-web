@@ -73,6 +73,7 @@ backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
+backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
 backend/static/     # css, js, font (Figtree), img (vigae vya khanga), Leaflet na HTMX (vendor/)
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
@@ -130,6 +131,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": coordinates zake kamili zisitumwe kamwe kwa mteja (ukurasa wala API), zikadiriwe kwenye server.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
 - Muonekano: vigae vya rangi vyenye wazo la khanga, picha kubwa juu na fomu kwenye sheet chini yake, label ndani ya boksi la kujaza. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie badala ya kubuni mtindo wake.
+- Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo inaonekana kwanza, kubwa inafuata; Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -137,7 +139,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Ushirikiano: eleza mpango na umwachie William maamuzi kabla ya code; andika sehemu ndogo; onyesha na ueleze code baada ya hapo.
 - Code: safi na rahisi kusoma, functions fupi, comments pale tu sababu haionekani, hakuna kitu cha "baadaye".
 - Sheria za biashara zinakaa kwenye `services.py` ya app.
-- Muundo: mobile-first, ufanye kazi kwenye internet ya polepole.
+- Muundo: mobile-first, ufanye kazi kwenye internet ya polepole. Ukurasa mpya upimwe kasi kabla ya kukamilika.
 - Rangi za brand (kutoka logo): bluu #000EB4, njano #FDD401, nyeupe, nyeusi.
 - Git: kazi kwenye branch, kisha PR kwenda main.
 - Usalama: OWASP Top 10; hakuna secrets kwenye code; test data ni ya kubuni tu, kamwe data halisi.
@@ -154,6 +156,7 @@ Imekamilika:
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
+- Michoro ya kurasa 6 za mteja iko kwenye canvas hiyo hiyo; inasubiri William aikubali kabla ya code.
 - Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana

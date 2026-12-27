@@ -90,7 +90,9 @@ Sheria za biashara zinaandikwa mara moja kwenye `services.py` ya kila app. Web n
 
 **Kasi**
 - Picha zinabanwa na kupunguzwa ukubwa; listi zina pagination.
-- Lengo: ukurasa wa bidhaa uonekane ndani ya sekunde 3 kwenye 4G ya kawaida.
+- Lengo: kila ukurasa uonekane ndani ya sekunde 0.5 kwenye 4G ya kawaida, picha ya kwanza ikiwemo.
+- Server ijibu ndani ya 100 ms hata database ikiwa na bidhaa nyingi; idadi ya queries isikue na idadi ya bidhaa (kuna test).
+- Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
 
 **Usalama**
 - MFA kwa staff, rate limiting kwenye login na OTP, HTTPS pekee, secrets kwenye environment variables.

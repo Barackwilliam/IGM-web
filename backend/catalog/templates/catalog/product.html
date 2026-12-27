@@ -6,11 +6,15 @@
 {% block header %}
   {% url "catalog:list" as list_url %}
   {% include "components/back.html" with url=list_url class="absolute top-4.5 left-4.5 z-20 bg-white" %}
-  <div class="h-92 bg-sun-soft">
-    {% with cover=product.images.first %}
-      {% if cover %}<img src="{{ cover.image.url }}" alt="" class="size-full object-cover">{% endif %}
-    {% endwith %}
-  </div>
+  {% with cover=product.images.first %}
+    {# Picha ndogo inaonekana mara moja wakati kubwa inapakuliwa juu yake. #}
+    <div class="relative h-92 bg-sun-soft">
+      {% if cover %}
+        <img src="{{ cover.thumbnail.url }}" alt="" fetchpriority="high" class="absolute size-full object-cover">
+        <img src="{{ cover.image.url }}" alt="" fetchpriority="low" class="absolute size-full object-cover">
+      {% endif %}
+    </div>
+  {% endwith %}
 {% endblock %}
 
 {% block body %}
