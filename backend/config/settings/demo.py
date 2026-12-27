@@ -1,0 +1,20 @@
+"""Maonyesho kwa mteja: kama production, ila data ni ya kubuni na malipo ni ya majaribio.
+
+Isitumike kamwe na data ya watu halisi.
+"""
+
+import os
+
+_HOST = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "localhost")
+os.environ.setdefault("ALLOWED_HOSTS", _HOST)
+os.environ.setdefault("CSRF_TRUSTED_ORIGINS", f"https://{_HOST}")
+
+from .production import *  # noqa: E402
+
+INSTALLED_APPS += ["demo"]
+ROOT_URLCONF = "demo.urls"
+PAYMENT_PROVIDER = "payments.practice.Practice"
+DEMO_PASSWORD = env("DEMO_PASSWORD", default="")
+
+# Database iko kwenye mtandao wa ndani wa Render, ambako TLS si lazima.
+DATABASES["default"]["OPTIONS"]["sslmode"] = "prefer"

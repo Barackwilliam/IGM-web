@@ -73,6 +73,7 @@ backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
 backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), attention.py (zilizochelewa) + admin.py (staff)
 backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
 backend/ledger/     # daftari la pesa: Entry (kutoka akaunti -> kwenda akaunti, append-only), services.balances(), "Your money" ya muuzaji (/shop/money/)
+backend/demo/       # maonyesho kwa mteja: data ya kubuni (`seed_demo`), settings ni config/settings/demo.py, Render inasoma render.yaml
 backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
 backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
@@ -107,6 +108,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - SECRET_KEY: siri ya Django (lazima production)
 - DATABASE_URL: Postgres ya Supabase, session pooler (tupu kwenye dev = SQLite)
 - ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS: domains za production
+- DEMO_PASSWORD: password ya akaunti zote za maonyesho (config.settings.demo tu; Render inaitengeneza)
 - MAP_TILES, MAP_ATTRIBUTION (hiari; tupu = OpenStreetMap)
 - GEMINI_API_KEY (hiari; tupu = AI imezimwa), GEMINI_MODEL, AI_MONTHLY_LIMIT
 
@@ -155,6 +157,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Commission inakatwa kwenye bidhaa tu, sio delivery; Admin anaweka asilimia moja kwenye admin (default 0), na order inahifadhi nakala ya siku ya kuagiza. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
+- Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database ya Render badala ya Supabase, ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
@@ -182,6 +185,8 @@ Imekamilika:
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
+- Malipo sehemu ya 3 (matatizo na refund): muundo umeamuliwa, code haijaanza.
+- Maonyesho: code iko tayari na imepimwa kwenye Postgres; kuwasha Render.
 - Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
 
 ## 🐛 Bugs zinazojulikana

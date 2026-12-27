@@ -1,0 +1,32 @@
+# Toleo la maonyesho tu (data ya kubuni). Production itakuwa na usanidi wake.
+services:
+  - type: web
+    name: igm-demo
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: claude/gifted-gates-fihnjb
+    rootDir: backend
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && gunicorn config.wsgi --bind 0.0.0.0:$PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.demo
+      - key: PYTHON_VERSION
+        value: 3.13.18
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEMO_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: igm-demo-db
+          property: connectionString
+
+databases:
+  - name: igm-demo-db
+    plan: free
+    region: frankfurt
+    ipAllowList: []
