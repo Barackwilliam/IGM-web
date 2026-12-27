@@ -1,0 +1,98 @@
+"""Categories za kuanzia: (Kiingereza, Kiswahili). Baada ya kupakiwa, IGM inazibadilisha kwenye admin."""
+
+STARTING_CATEGORIES = {
+    ("Phones & Tablets", "Simu na Tablet"): [
+        ("Smartphones", "Simu janja"),
+        ("Basic phones", "Simu za kawaida"),
+        ("Tablets", "Tablet"),
+        ("Chargers & cables", "Chaja na waya"),
+        ("Covers & screen protectors", "Kava na vioo vya simu"),
+        ("Phone parts", "Vipuri vya simu"),
+    ],
+    ("Electronics", "Vifaa vya Umeme"): [
+        ("TVs", "Televisheni"),
+        ("Speakers & earphones", "Spika na earphone"),
+        ("Cameras", "Kamera"),
+        ("Solar & power", "Sola na umeme"),
+        ("Bulbs & lighting", "Balbu na taa"),
+    ],
+    ("Computers", "Kompyuta"): [
+        ("Laptops", "Laptop"),
+        ("Desktop computers", "Kompyuta za mezani"),
+        ("Printers", "Printa"),
+        ("Computer accessories", "Vifaa vya kompyuta"),
+    ],
+    ("Women's Fashion", "Mitindo ya Wanawake"): [
+        ("Women's clothes", "Nguo za wanawake"),
+        ("Women's shoes", "Viatu vya wanawake"),
+        ("Handbags", "Mikoba"),
+        ("Kitenge & khanga", "Vitenge na khanga"),
+        ("Hijabs & abayas", "Hijabu na abaya"),
+        ("Women's jewellery & watches", "Vito na saa za wanawake"),
+    ],
+    ("Men's Fashion", "Mitindo ya Wanaume"): [
+        ("Men's clothes", "Nguo za wanaume"),
+        ("Men's shoes", "Viatu vya wanaume"),
+        ("Kanzu & kofia", "Kanzu na kofia"),
+        ("Belts & wallets", "Mikanda na pochi"),
+        ("Men's watches", "Saa za wanaume"),
+    ],
+    ("Children & Babies", "Watoto"): [
+        ("Children's clothes", "Nguo za watoto"),
+        ("Children's shoes", "Viatu vya watoto"),
+        ("Baby care", "Mahitaji ya mtoto mchanga"),
+        ("Toys", "Vichezeo"),
+    ],
+    ("Beauty & Personal Care", "Urembo na Usafi wa Mwili"): [
+        ("Skin care", "Mafuta na losheni"),
+        ("Hair & wigs", "Nywele na mawigi"),
+        ("Makeup", "Vipodozi vya uso"),
+        ("Perfumes", "Manukato"),
+        ("Soap & hygiene", "Sabuni na usafi"),
+    ],
+    ("Home & Kitchen", "Nyumbani na Jikoni"): [
+        ("Cookware", "Sufuria na vikaango"),
+        ("Plates, cups & cutlery", "Sahani, vikombe na vijiko"),
+        ("Kitchen appliances", "Mashine za jikoni"),
+        ("Stoves & cookers", "Majiko"),
+        ("Fridges & freezers", "Friji"),
+        ("Furniture", "Fanicha"),
+        ("Bedding & curtains", "Mashuka na mapazia"),
+        ("Decor", "Mapambo ya nyumba"),
+    ],
+    ("Food & Groceries", "Vyakula"): [
+        ("Rice, flour & grains", "Mchele, unga na nafaka"),
+        ("Cooking oil", "Mafuta ya kupikia"),
+        ("Spices", "Viungo"),
+        ("Tea, coffee & drinks", "Chai, kahawa na vinywaji"),
+        ("Snacks & sweets", "Vitafunwa na pipi"),
+    ],
+    ("Building & Hardware", "Ujenzi na Zana"): [
+        ("Building materials", "Vifaa vya ujenzi"),
+        ("Tools", "Zana za kazi"),
+        ("Paint", "Rangi za ukutani"),
+        ("Plumbing", "Mabomba"),
+        ("Electrical fittings", "Swichi, soketi na nyaya"),
+    ],
+    ("Farming", "Kilimo na Ufugaji"): [
+        ("Seeds", "Mbegu"),
+        ("Farm tools", "Zana za kilimo"),
+        ("Livestock supplies", "Vifaa vya ufugaji"),
+    ],
+    ("Vehicle Parts", "Vipuri vya Magari na Pikipiki"): [
+        ("Car parts", "Vipuri vya gari"),
+        ("Motorcycle parts", "Vipuri vya pikipiki"),
+        ("Tyres", "Matairi"),
+        ("Bicycles", "Baiskeli"),
+    ],
+    ("Books & Stationery", "Vitabu na Vifaa vya Shule"): [
+        ("Books", "Vitabu"),
+        ("School & office supplies", "Vifaa vya shule na ofisi"),
+        ("School bags", "Mabegi ya shule"),
+    ],
+    ("Sports", "Michezo"): [
+        ("Sportswear & jerseys", "Jezi na nguo za michezo"),
+        ("Sports equipment", "Vifaa vya michezo"),
+    ],
+    ("Other", "Nyingine"): [],
+}

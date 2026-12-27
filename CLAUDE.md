@@ -84,6 +84,7 @@ Ndani ya `backend/` (Python 3.13):
 ```bash
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt
 python manage.py migrate && python manage.py createsuperuser
+python manage.py load_categories    # mara moja tu, kwenye database mpya
 python manage.py runserver          # /admin/ na /healthz
 python manage.py test --settings=config.settings.test
 ruff check . && ruff format .
@@ -119,7 +120,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Anaandaa duka na bidhaa zikiwa zimefichwa wakati anasubiri idhini.
 - Bei na stock ziko kwenye variant (size/rangi); kila bidhaa ina angalau variant moja.
 - Kila bidhaa inakaguliwa na IGM. Bei, stock, size/rangi na kiwango cha chini ni huru; jina, maelezo, category au picha vikibadilika inarudi kwenye ukaguzi na kufichwa.
-- Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili.
+- Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili. Za kuanzia zinapakiwa mara moja kwa `load_categories`; baada ya hapo zinabadilishwa kwenye admin tu.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
 - Kuongeza bidhaa ni ukurasa mmoja (sio miwili kama michoro), na picha zinapunguzwa kwenye browser hadi 1600px, ili muuzaji asitumie data nyingi wala kupakia mara mbili.
 - Bidhaa mpya inatumwa IGM moja kwa moja duka likiwa limekubaliwa; kabla ya hapo inabaki draft na muuzaji anaituma mwenyewe baadaye.
@@ -161,7 +162,7 @@ Inaendelea:
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
-2. IGM waweke categories (bila hizo muuzaji hawezi kuongeza bidhaa) na waidhinishe muonekano; kisha kurasa za mteja.
+2. IGM wakague categories za kuanzia (`catalog/starting_categories.py`) na waidhinishe muonekano; kisha kurasa za mteja.
 3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Supabase Storage kwa picha (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
