@@ -1,5 +1,5 @@
 {% load i18n %}
-{% if product.status == "approved" %}<span class="status bg-ink text-white">{% translate "Live" %}</span>
-{% elif product.status == "pending" %}<span class="status bg-sun text-ink">{% translate "Being checked" %}</span>
-{% elif product.status == "rejected" %}<span class="status bg-danger text-white">{% translate "Needs changes" %}</span>
-{% else %}<span class="status bg-white text-ink ring-1 ring-ink">{% translate "Not sent to IGM" %}</span>{% endif %}
+{% if product.status == "approved" %}<span class="status status-good">{% translate "Live" %}</span>
+{% elif product.status == "pending" %}<span class="status status-wait">{% translate "Being checked" %}</span>
+{% elif product.status == "rejected" %}<span class="status status-bad">{% translate "Needs changes" %}</span>
+{% else %}<span class="status">{% translate "Not sent to IGM" %}</span>{% endif %}

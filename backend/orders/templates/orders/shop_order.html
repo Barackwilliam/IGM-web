@@ -1,45 +1,33 @@
-{% extends "base.html" %}
+{% extends "base_seller.html" %}
 {% load i18n money static %}
 
 {% block title %}{% translate "Order" %} {{ order.number }}{% endblock %}
-{% block header %}
-  <header class="flex items-center gap-3.5 px-5 pt-5">
-    {% url "orders:shop_list" as list_url %}
-    {% include "components/back.html" with url=list_url %}
-    <h1 class="grow text-3xl">{{ order.number }}</h1>
-    {% translate "New" as new %}
-    <span class="flex flex-none">{% include "orders/_shop_status.html" %}</span>
-  </header>
-{% endblock %}
+{% block back %}{% url "orders:shop_list" as list_url %}{% translate "Orders" as back %}{% include "components/back.html" with url=list_url label=back %}{% endblock %}
+{% block heading %}{% translate "Order" %} {{ order.number }}{% endblock %}
+{% block action %}{% translate "New" as new %}{% include "orders/_status.html" %}{% endblock %}
 
 {% block content %}
-  {% include "orders/_progress.html" %}
-  {% if part.carrier or part.problem %}<section class="note flex flex-col gap-2">{% include "orders/_delivery.html" %}</section>{% endif %}
-  <ul class="flex flex-col gap-3 rounded-[28px] bg-surface p-4">
-    {% for item in part.items.all %}
-      <li class="flex items-center gap-3">
-        <span class="size-16 flex-none overflow-hidden rounded-2xl bg-brand-soft">
-          {% with cover=item.variant.product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" class="size-full object-cover">{% endif %}{% endwith %}
-        </span>
-        <span class="min-w-0 grow">
-          <span class="block font-semibold wrap-anywhere">{{ item.product_name }}{% if item.option %}, {{ item.option }}{% endif %}</span>
-          <span class="text-sm text-muted">{{ item.quantity }} &times; {{ item.unit_price|tsh }}</span>
-        </span>
-        <span class="flex-none font-bold">{{ item.total|tsh }}</span>
-      </li>
-    {% endfor %}
-    <li class="flex justify-between text-muted"><span>{% translate "Delivery" %}</span><span>{{ part.delivery_price|tsh }}</span></li>
-    {% if part.commission %}<li class="flex justify-between text-muted"><span>{% translate "IGM's commission" %}</span><span>&minus;{{ part.commission|tsh }}</span></li>{% endif %}
-    {% if part.status != "cancelled" %}<li class="flex items-baseline justify-between font-bold"><span>{% translate "You get" %}</span><span class="text-xl font-extrabold tracking-tight">{{ part.shop_share|tsh }}</span></li>{% endif %}
-  </ul>
-
+<div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
+  <div class="flex flex-col gap-5">
+    <section class="card p-4 sm:p-5">{% include "orders/_progress.html" %}</section>
+    {% if part.carrier or part.problem %}<section class="card flex flex-col gap-2 p-4 sm:p-5">{% include "orders/_delivery.html" %}</section>{% endif %}
+    <section class="card flex flex-col gap-4 p-4 sm:p-5">
+      {% include "orders/_items.html" %}
+      <dl class="grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-line pt-4 text-[15px]">
+        <dt class="text-muted">{% translate "Delivery" %}</dt><dd class="text-right">{{ part.delivery_price|tsh }}</dd>
+        {% if part.commission %}<dt class="text-muted">{% translate "IGM's commission" %}</dt><dd class="text-right">&minus;{{ part.commission|tsh }}</dd>{% endif %}
+        {% if part.status != "cancelled" %}<dt class="pt-1 text-base font-bold">{% translate "You get" %}</dt><dd class="pt-1 text-right text-lg font-bold">{{ part.shop_share|tsh }}</dd>{% endif %}
+      </dl>
+    </section>
+  </div>
+  <aside class="card flex flex-col gap-5 p-4 sm:p-5 max-lg:order-first">
   {% if part.status == "cancelled" %}
-    <p class="note">{{ part.get_cancel_reason_display }}</p>
+    <p>{{ part.get_cancel_reason_display }}</p>
   {% else %}
-    <section class="note flex flex-col gap-1">
-      <h2 class="text-[15px] font-bold tracking-normal">{% translate "Send it to" %}</h2>
+    <section>
+      <h2 class="mb-1 text-sm">{% translate "Send it to" %}</h2>
       <p class="wrap-anywhere">{{ order.recipient }}<br>{{ order.street }}{% if order.landmark %}, {{ order.landmark }}{% endif %}, {{ order.get_region_display }}</p>
-      <a href="tel:{{ order.phone }}" class="flex min-h-11 items-center">{{ order.phone }}</a>
+      <a href="tel:{{ order.phone }}" class="link-button">{% include "components/icon.html" with icon="phone" class="size-4.5" %}{{ order.phone }}</a>
     </section>
   {% endif %}
 
@@ -54,20 +42,20 @@
       <button class="button">{% translate "I have packed it" %}</button>
     </form>
   {% elif part.status == "packed" %}
-    <form method="post" action="{% url 'orders:send' order.number %}" class="flex flex-col gap-2.5">
+    <form method="post" action="{% url 'orders:send' order.number %}" class="flex flex-col gap-4">
       {% csrf_token %}
       {% include "components/field.html" with field=send_form.carrier %}
       {% include "components/field.html" with field=send_form.carrier_contact %}
       <button class="button">{% translate "I have sent it" %}</button>
-      <p class="text-center text-sm text-muted">{% translate "The customer will see who carries it." %}</p>
+      <p class="text-sm text-muted">{% translate "The customer will see who carries it." %}</p>
     </form>
   {% elif part.status == "on_the_way" %}
-    <form method="post" action="{% url 'orders:deliver' order.number %}" enctype="multipart/form-data" class="flex flex-col gap-2.5">
-      <h2>{% translate "Has it arrived?" %}</h2>
+    <form method="post" action="{% url 'orders:deliver' order.number %}" enctype="multipart/form-data" class="flex flex-col gap-4">
+      <h2 class="text-base">{% translate "Has it arrived?" %}</h2>
       {% csrf_token %}
       {% include "components/form_errors.html" with form=deliver_form %}
       {% include "components/field.html" with field=deliver_form.received_by %}
-      <div data-photos data-max="1" data-remove="{% translate 'Remove photo' %}" class="*:h-44">
+      <div data-photos data-max="1" data-remove="{% translate 'Remove photo' %}" class="max-w-48">
         {% include "catalog/_photo_picker.html" with name="delivery_photo" %}
       </div>
       {% if deliver_form.delivery_photo.errors %}<p class="error">{{ deliver_form.delivery_photo.errors.0 }}</p>{% endif %}
@@ -79,14 +67,15 @@
 
   {% if can_cancel %}
     <details {% if cancel_form.errors %}open{% endif %}>
-      <summary class="flex min-h-11 cursor-pointer items-center justify-center font-bold text-brand underline">{% translate "I cannot send this order" %}</summary>
-      <form method="post" action="{% url 'orders:shop_cancel' order.number %}" class="flex flex-col gap-2.5 pt-2">
+      <summary class="link-button">{% translate "I cannot send this order" %}</summary>
+      <form method="post" action="{% url 'orders:shop_cancel' order.number %}" class="flex flex-col gap-4 pt-2">
         {% csrf_token %}
         {% include "components/field.html" with field=cancel_form.reason %}
         <button class="button button-soft">{% translate "Cancel this order" %}</button>
       </form>
     </details>
   {% endif %}
+  </aside>
+</div>
 {% endblock %}
-{% block nav %}{% include "components/nav.html" with current="orders" %}{% endblock %}
 {% block scripts %}{% if part.status == "on_the_way" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}{% endblock %}

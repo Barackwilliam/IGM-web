@@ -1,23 +1,20 @@
-{% extends "base.html" %}
+{% extends "base_auth.html" %}
 {% load i18n %}
 
 {% block title %}{% translate "Log in" %}{% endblock %}
-
-{% block header %}
-  {% translate "Log in" as title %}
-  {% include "components/brand_header.html" %}
-{% endblock %}
+{% block heading %}{% translate "Log in" %}{% endblock %}
+{% block intro %}{% translate "Follow your orders, or manage your shop." %}{% endblock %}
 
 {% block content %}
-  <form method="post" class="flex flex-col gap-2.5">
+  <form method="post" class="flex flex-col gap-4">
     {% csrf_token %}
     <input type="hidden" name="next" value="{{ next }}">
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.username %}
     {% include "components/field.html" with field=form.password %}
-    <button class="button mt-2">{% translate "Log in" %}</button>
+    <button class="button mt-1">{% translate "Log in" %}</button>
   </form>
-  <a href="{% url 'sign_up' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="button button-soft">{% translate "Create account" %}</a>
+  <a href="{% url 'sign_up' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="button button-soft -mt-2">{% translate "Create account" %}</a>
   <p class="text-center text-muted">
     {% translate "Do you have a shop?" %} <a href="{% url 'sellers:sign_up' %}">{% translate "Start selling" %}</a>
   </p>

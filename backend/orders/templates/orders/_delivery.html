@@ -2,5 +2,5 @@
 {% load i18n %}
 {% if part.carrier %}<p class="wrap-anywhere">{% translate "Carried by" %} {{ part.carrier }}, {{ part.carrier_contact }}</p>{% endif %}
 {% if part.received_by %}<p class="wrap-anywhere">{% translate "Received by" %} {{ part.received_by }}</p>{% endif %}
-{% if part.delivery_photo %}<a href="{% url 'orders:photo' order.number part.pk %}" class="flex min-h-11 items-center self-start">{% translate "See the photo of the delivery" %}</a>{% endif %}
+{% if part.delivery_photo %}<a href="{% url 'orders:photo' order.number part.pk %}" class="link-button self-start">{% translate "See the photo of the delivery" %}</a>{% endif %}
 {% if part.problem %}<p class="wrap-anywhere"><strong>{{ part.get_problem_display }}.</strong> {{ part.problem_details }}</p>{% endif %}

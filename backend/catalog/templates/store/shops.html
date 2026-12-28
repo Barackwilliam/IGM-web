@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block title %}{% translate "Shops near you" %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
+
+{% block content %}
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1>{% translate "Shops near you" %}</h1>
+      <p class="text-muted">{% translate "Your location stays on your phone. We do not save it." %}</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2.5">
+      <form data-filters>
+        <select name="region" aria-label="{% translate 'Region' %}" class="chip">
+          <option value="">{% translate "Every region" %}</option>
+          {% for value, label in regions %}<option value="{{ value }}" {% if value == region %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <noscript><button class="chip">{% translate "Search" %}</button></noscript>
+      </form>
+      <button type="button" id="near-me" class="button min-h-11 w-auto">{% include "components/icon.html" with icon="target" %}{% translate "Use where I am now" %}</button>
+    </div>
+  </div>
+  <p id="near-status" role="status" class="error -my-3 empty:hidden" data-failed="{% translate 'We could not get your location. Choose a region instead.' %}"></p>
+
+  <div id="shops-map" class="isolate h-72 overflow-hidden rounded-2xl bg-surface sm:h-96" data-tiles="{{ map_tiles }}" data-attribution="{{ map_attribution }}"
+       data-area="{% translate 'Area only' %}" data-you="{% translate 'You are here' %}"></div>
+
+  {% if shops %}
+    <ul id="shops" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+      {% for shop in shops %}{% include "store/_shop.html" %}{% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty text-muted">{% translate "No shop here yet." %}</p>
+  {% endif %}
+{% endblock %}
+{% block scripts %}
+  {{ places|json_script:"places" }}
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}"></script>
+  <script src="{% static 'js/filters.js' %}"></script>
+  <script src="{% static 'js/shops-map.js' %}"></script>
+{% endblock %}

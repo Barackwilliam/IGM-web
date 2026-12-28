@@ -7,7 +7,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.i18n import set_language
 
 from accounts.forms import StaffLoginForm
-from accounts.views import LoginPage, sign_up_page
+from accounts.views import LoginPage, account_page, sign_up_page
 from assistant.views import suggest
 
 from .views import healthz
@@ -23,6 +23,7 @@ urlpatterns = [
     path("language/", set_language, name="set_language"),
     path("login/", LoginPage.as_view(), name="login"),
     path("join/", sign_up_page, name="sign_up"),
+    path("account/", account_page, name="account"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("shop/products/suggest/", suggest, name="suggest"),
     path("shop/products/", include("catalog.urls")),

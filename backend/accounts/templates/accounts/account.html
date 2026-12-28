@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Your account" %}{% endblock %}
+{% block width %}max-w-4xl{% endblock %}
+
+{% block content %}
+  <div class="flex items-center justify-between gap-3">
+    <h1>{% translate "Your account" %}</h1>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}
+      <button class="link-button">{% include "components/icon.html" with icon="exit" class="size-5" %}{% translate "Log out" %}</button>
+    </form>
+  </div>
+
+  <div class="grid items-start gap-5 md:grid-cols-2">
+    <form method="post" class="card flex flex-col gap-4 p-5">
+      {% csrf_token %}
+      <h2>{% translate "Your details" %}</h2>
+      {% include "components/form_errors.html" with form=details %}
+      {% include "components/field.html" with field=details.full_name %}
+      {% translate "(optional)" as optional %}
+      {% include "components/field.html" with field=details.email hint=optional %}
+      <p class="text-[15px]"><span class="block text-sm font-semibold">{% translate "Phone number" %}</span>{{ user.phone }}</p>
+      <button name="save" value="details" class="button">{% translate "Save" %}</button>
+    </form>
+
+    <form method="post" class="card flex flex-col gap-4 p-5">
+      {% csrf_token %}
+      <h2>{% translate "Change your password" %}</h2>
+      {% include "components/field.html" with field=password.old_password %}
+      {% include "components/field.html" with field=password.new_password1 %}
+      {% include "components/field.html" with field=password.new_password2 %}
+      <button name="save" value="password" class="button button-soft">{% translate "Change password" %}</button>
+    </form>
+  </div>
+
+  {% if addresses %}
+    <section class="flex flex-col gap-3">
+      <h2>{% translate "Your addresses" %}</h2>
+      <ul class="rows">
+        {% for address in addresses %}
+          <li class="flex items-center justify-between gap-4 px-4 py-2">
+            <span class="min-w-0 py-1 wrap-anywhere"><span class="font-medium">{{ address.recipient }}, {{ address.phone }}</span><br><span class="text-[15px] text-muted">{{ address.street }}{% if address.landmark %}, {{ address.landmark }}{% endif %}, {{ address.get_region_display }}</span></span>
+            <form method="post" action="{% url 'orders:forget_address' address.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="from" value="account">
+              <button class="link-button text-sm" aria-label="{% translate 'Remove this address' %}">{% translate "Remove" %}</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

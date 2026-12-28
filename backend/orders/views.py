@@ -65,7 +65,7 @@ def checkout_page(request):
 @login_required
 def forget_address_page(request, address_id):
     get_object_or_404(request.user.addresses, pk=address_id).delete()
-    return redirect("orders:checkout")
+    return redirect("account" if request.POST.get("from") == "account" else "orders:checkout")
 
 
 @require_safe

@@ -12,4 +12,17 @@
     // "It is in your cart" ilihusu chaguo la awali.
     add.querySelector("[role=status]")?.remove();
   });
+
+  const gallery = document.querySelector("[data-gallery]");
+  const buttons = [...document.querySelectorAll("[data-show-photo]")];
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      gallery.scrollTo({ left: gallery.clientWidth * button.dataset.showPhoto, behavior: "smooth" });
+    });
+  }
+  // Mteja anaweza pia kutelezesha picha kwa kidole.
+  gallery.addEventListener("scroll", () => {
+    const shown = Math.round(gallery.scrollLeft / gallery.clientWidth);
+    buttons.forEach((button, index) => button.toggleAttribute("aria-current", index === shown));
+  }, { passive: true });
 })();

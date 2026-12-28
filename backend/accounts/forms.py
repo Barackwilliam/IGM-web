@@ -1,6 +1,11 @@
 from django import forms
 from django.contrib.admin.forms import AdminAuthenticationForm
-from django.contrib.auth.forms import AdminUserCreationForm, AuthenticationForm, UserChangeForm
+from django.contrib.auth.forms import (
+    AdminUserCreationForm,
+    AuthenticationForm,
+    PasswordChangeForm,
+    UserChangeForm,
+)
 from django.utils.translation import gettext_lazy as _
 
 from .models import User
@@ -53,6 +58,27 @@ class SignUpForm(forms.ModelForm):
             ),
             "password": forms.PasswordInput({"class": "input", "autocomplete": "new-password"}),
         }
+
+
+class DetailsForm(forms.ModelForm):
+    """Simu haimo: kuibadilisha kunahitaji kuthibitisha namba mpya."""
+
+    class Meta:
+        model = User
+        fields = ["full_name", "email"]
+        labels = {"full_name": _("Your name"), "email": _("Email")}
+        widgets = {
+            "full_name": forms.TextInput({"class": "input", "autocomplete": "name"}),
+            "email": forms.EmailInput({"class": "input", "autocomplete": "email"}),
+        }
+
+
+class PasswordForm(PasswordChangeForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.pop("autofocus", None)
+            field.widget.attrs["class"] = "input"
 
 
 class UserCreateForm(AdminUserCreationForm):

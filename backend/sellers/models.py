@@ -71,6 +71,15 @@ class Shop(NeedsApproval):
     def is_on_map(self):
         return self.latitude is not None
 
+    @property
+    def public_location(self):
+        """Mahali ambapo mteja anaruhusiwa kuona: penyewe, au eneo la karibu kilomita moja."""
+        if not self.is_on_map:
+            return None
+        if self.show_exact_location:
+            return self.latitude, self.longitude
+        return round(self.latitude, 2), round(self.longitude, 2)
+
 
 class SellerVerification(models.Model):
     """Taarifa binafsi za muuzaji. Zinaonwa na staff wa IGM pekee, kamwe sio wateja."""

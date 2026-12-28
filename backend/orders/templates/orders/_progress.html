@@ -2,18 +2,19 @@
 {% load i18n %}
 {% if part.status != "awaiting_payment" %}
   <details>
-    <summary class="flex min-h-11 cursor-pointer list-none flex-col justify-center gap-2 text-sm">
+    <summary class="flex min-h-11 flex-col justify-center gap-2 text-sm">
       {% if part.progress %}
         <span aria-hidden="true" class="flex gap-1.5">
-          {% for done in part.progress %}<span class="h-2 flex-1 rounded-full {% if done %}bg-brand{% else %}bg-brand/15{% endif %}"></span>{% endfor %}
+          {% for done in part.progress %}<span class="h-1.5 flex-1 rounded-full {% if done %}bg-brand{% else %}bg-line{% endif %}"></span>{% endfor %}
         </span>
       {% endif %}
-      <span class="flex justify-between"><span class="text-muted">{{ part.status_since|date:"j M, H:i" }}</span><span class="font-bold text-brand underline">{% translate "All steps" %}</span></span>
+      <span class="flex justify-between"><span class="text-muted">{{ part.status_since|date:"j M, H:i" }}</span><span class="font-semibold text-brand hover:underline">{% translate "All steps" %}</span></span>
     </summary>
-    <ol class="flex flex-col gap-1 pt-1 text-[15px]">
+    <ol class="ml-1.5 flex flex-col gap-3 border-l-2 border-line pt-2 text-[15px]">
       {% for step in part.history.all %}
-        <li>
-          <span class="flex justify-between gap-3"><span class="font-semibold">{{ step.get_to_status_display }}</span><span class="flex-none text-muted">{{ step.created_at|date:"j M, H:i" }}</span></span>
+        <li class="relative pl-5">
+          <span aria-hidden="true" class="absolute top-1.5 -left-1.75 size-3 rounded-full border-2 border-white bg-brand"></span>
+          <span class="flex justify-between gap-3"><span class="font-medium">{{ step.get_to_status_display }}</span><span class="flex-none text-muted">{{ step.created_at|date:"j M, H:i" }}</span></span>
           {% if step.note %}<span class="wrap-anywhere">IGM: {{ step.note }}</span>{% endif %}
         </li>
       {% endfor %}

@@ -1,94 +1,111 @@
-{% extends "base.html" %}
-{% load i18n static %}
+{% extends "base_seller.html" %}
+{% load i18n money %}
 
 {% block title %}{{ shop.name }}{% endblock %}
+{% block heading %}{{ shop.name }}{% endblock %}
+{% block action %}
+  {% if shop.status == "approved" %}<span class="status status-good">{% translate "Open to customers" %}</span>
+  {% elif shop.status == "pending" %}<span class="status status-wait">{% translate "Being checked" %}</span>
+  {% elif shop.status == "rejected" %}<span class="status status-bad">{% translate "Needs changes" %}</span>{% endif %}
+{% endblock %}
 
-{% block header %}
-  {% include "components/language.html" %}
-  <header class="relative min-h-83 overflow-hidden bg-brand text-white">
-    <img src="{% static 'img/khanga.svg' %}" alt="" width="132" height="330" class="absolute top-0 right-0">
-    <span aria-hidden="true" class="absolute top-5.5 left-5 flex size-13.5 items-center justify-center rounded-[18px] bg-white text-2xl font-extrabold text-brand">{{ shop.name|first|upper }}</span>
-    <div class="flex flex-col gap-1 pt-26 pr-37 pb-15 pl-5">
-      <p class="wrap-anywhere">{{ shop.name }}</p>
-      <h1 class="text-3xl">
+{% block content %}
+  {% translate "Done" as done_text %}
+  {% url "sellers:location" as location_url %}
+  {% url "sellers:verify" as verify_url %}
+  {% with new=new_shop_orders %}
+    {% if new %}
+      <a href="{% url 'orders:shop_list' %}" class="flex min-h-14 items-center gap-3 rounded-xl bg-brand px-5 text-white hover:bg-brand-dark hover:no-underline">{% include "components/icon.html" with icon="orders" %}<span class="grow">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</span>{% include "components/icon.html" with icon="next" class="size-5" %}</a>
+    {% endif %}
+  {% endwith %}
+
+  {% if days %}
+    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% blocktranslate %}Sales, last {{ days }} days{% endblocktranslate %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ sales|tsh }}</dd></div>
+      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Orders to send" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ to_do }}</dd></div>
+      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Products on sale" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ live }}</dd></div>
+      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Out of stock" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl {% if sold_out %}text-danger{% endif %}">{{ sold_out }}</dd></div>
+    </dl>
+    <div class="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
+      <section class="flex min-w-0 flex-col gap-3">
+        <div class="flex items-center justify-between"><h2>{% translate "Latest orders" %}</h2><a href="{% url 'orders:shop_list' %}" class="link-button">{% translate "See all" %}</a></div>
+        {% if latest %}<ul class="rows">{% for part in latest %}<li>{% include "orders/_shop_row.html" %}</li>{% endfor %}</ul>
+        {% else %}<p class="empty bg-white text-muted">{% translate "Your sales will appear here." %}</p>{% endif %}
+      </section>
+      {% if best_sellers %}
+        <section class="flex min-w-0 flex-col gap-3">
+          <h2 class="flex min-h-11 items-center">{% translate "Selling best" %}</h2>
+          <ol class="rows">
+            {% for product in best_sellers %}
+              <li class="flex items-center justify-between gap-4 p-4 text-[15px]"><span class="min-w-0"><span class="block font-medium wrap-anywhere">{{ product.product_name }}</span><span class="text-sm text-muted">{% blocktranslate with quantity=product.sold %}{{ quantity }} sold{% endblocktranslate %}</span></span><span class="flex-none font-semibold">{{ product.amount|tsh }}</span></li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  {% if not days or not shop.is_on_map %}
+    <section class="card p-5">
+      <h2>
         {% if shop.status == "approved" %}{% translate "Your shop is approved." %}
         {% elif shop.status == "pending" %}{% translate "IGM is checking your shop." %}
         {% elif shop.status == "rejected" %}{% translate "IGM did not approve your shop." %}
         {% else %}{% translate "Get your shop ready" %}{% endif %}
-      </h1>
+      </h2>
+      {% if shop.status == "rejected" %}
+        <p class="mt-2 rounded-lg bg-danger-soft p-3.5 text-[15px]"><strong>IGM:</strong> {{ shop.rejection_reason }}</p>
+      {% elif shop.status == "pending" %}
+        <p class="text-muted">{% translate "Customers cannot see it yet." %}</p>
+      {% elif shop.status == "draft" %}
+        <p class="text-muted">{% translate "Customers cannot see your shop yet." %} {% translate "Finish the steps below and IGM will check it." %}</p>
+      {% endif %}
       <div aria-hidden="true" class="mt-4 flex gap-1.5">
-        {% for done in steps_done %}<span class="h-2 flex-1 rounded-full {% if done %}bg-sun{% else %}bg-white/25{% endif %}"></span>{% endfor %}
+        {% for done in steps_done %}<span class="h-1.5 flex-1 rounded-full {% if done %}bg-brand{% else %}bg-line{% endif %}"></span>{% endfor %}
       </div>
-    </div>
-  </header>
+      <ul class="mt-2 divide-y divide-line">
+        {% translate "Open your shop" as name %}
+        {% with detail=shop.get_type_display|add:", "|add:shop.get_region_display %}
+          {% include "sellers/_step.html" with done=True icon="shop" %}
+        {% endwith %}
+
+        {% translate "Put your shop on the map" as name %}
+        {% if not shop.is_on_map %}
+          {% translate "Customers can find shops near them" as detail %}
+        {% elif shop.show_exact_location %}
+          {% translate "Customers will see the exact place" as detail %}
+        {% else %}
+          {% translate "Customers will see the area only" as detail %}
+        {% endif %}
+        {% include "sellers/_step.html" with done=shop.is_on_map icon="pin" link=location_url %}
+
+        {% translate "Send your NIDA number" as name %}
+        {% if shop.status == "draft" %}
+          {% translate "IGM needs it to approve you" as detail %}
+          {% include "sellers/_step.html" with done=False icon="card" link=verify_url %}
+        {% elif shop.status == "rejected" %}
+          {% translate "Correct what IGM told you, then send again" as detail %}
+          {% include "sellers/_step.html" with done=False icon="card" link=verify_url %}
+        {% else %}
+          {% translate "Sent" as detail %}
+          {% include "sellers/_step.html" with done=True icon="card" %}
+        {% endif %}
+
+        {% if not has_products %}
+          {% translate "Add your first product" as name %}
+          {% translate "A photo, a price and stock" as detail %}
+          {% url "catalog:add" as add_url %}
+          {% include "sellers/_step.html" with done=False icon="box" link=add_url %}
+        {% endif %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if ai_available %}
+    <a href="{% url 'catalog:add' %}" class="card row">
+      <span class="flex size-11 flex-none items-center justify-center rounded-full bg-sun">{% include "components/icon.html" with icon="spark" %}</span>
+      <span class="grow font-semibold">{% translate "Take a photo. We write the rest." %}</span>
+      {% include "components/icon.html" with icon="next" class="size-5 text-muted" %}
+    </a>
+  {% endif %}
 {% endblock %}
-
-{% block body %}
-  {% translate "Done" as done_text %}
-  {% url "sellers:location" as location_url %}
-  {% url "sellers:verify" as verify_url %}
-  <main class="sheet">
-    {% include "components/messages.html" %}
-    {% with new=new_shop_orders %}
-      {% if new %}
-        <a href="{% url 'orders:shop_list' %}" class="button">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</a>
-      {% endif %}
-    {% endwith %}
-    {% if shop.status == "approved" %}<a href="{% url 'ledger:shop' %}" class="button button-soft">{% translate "Your money" %}</a>{% endif %}
-    {% if shop.status == "rejected" %}
-      <p class="note"><strong>IGM:</strong> {{ shop.rejection_reason }}</p>
-    {% elif shop.status == "pending" %}
-      <p class="note">{% translate "Customers cannot see it yet." %}</p>
-    {% elif shop.status == "draft" %}
-      <p class="note">{% translate "Customers cannot see your shop yet." %} {% translate "Finish the steps below and IGM will check it." %}</p>
-    {% endif %}
-    <ul>
-      {% translate "Open your shop" as name %}
-      {% with detail=shop.get_type_display|add:", "|add:shop.get_region_display %}
-        {% include "sellers/_step.html" with done=True icon="shop" %}
-      {% endwith %}
-
-      {% translate "Put your shop on the map" as name %}
-      {% if not shop.is_on_map %}
-        {% translate "Customers can find shops near them" as detail %}
-      {% elif shop.show_exact_location %}
-        {% translate "Customers will see the exact place" as detail %}
-      {% else %}
-        {% translate "Customers will see the area only" as detail %}
-      {% endif %}
-      {% include "sellers/_step.html" with done=shop.is_on_map icon="pin" link=location_url %}
-
-      {% translate "Send your NIDA number" as name %}
-      {% if shop.status == "draft" %}
-        {% translate "IGM needs it to approve you" as detail %}
-        {% include "sellers/_step.html" with done=False icon="card" link=verify_url %}
-      {% elif shop.status == "rejected" %}
-        {% translate "Correct what IGM told you, then send again" as detail %}
-        {% include "sellers/_step.html" with done=False icon="card" link=verify_url %}
-      {% else %}
-        {% translate "Sent" as detail %}
-        {% include "sellers/_step.html" with done=True icon="card" %}
-      {% endif %}
-
-      {% if not has_products %}
-        {% translate "Add your first product" as name %}
-        {% translate "A photo, a price and stock" as detail %}
-        {% url "catalog:add" as add_url %}
-        {% include "sellers/_step.html" with done=False icon="box" link=add_url %}
-      {% endif %}
-    </ul>
-
-    {% if ai_available %}
-      <a href="{% url 'catalog:add' %}" class="relative block h-42 flex-none overflow-hidden rounded-[28px] bg-sun text-ink no-underline">
-        <span class="absolute top-5.5 left-5 w-46 text-2xl leading-tight font-extrabold tracking-tight">{% translate "Take a photo. We write the rest." %}</span>
-        <img src="{% static 'img/phone.svg' %}" alt="" width="176" height="176" class="absolute top-4 -right-4 rotate-10">
-      </a>
-    {% endif %}
-    <form method="post" action="{% url 'logout' %}" class="self-center">
-      {% csrf_token %}
-      <button class="link-button">{% translate "Log out" %}</button>
-    </form>
-  </main>
-{% endblock %}
-
-{% block nav %}{% include "components/nav.html" with current="home" %}{% endblock %}

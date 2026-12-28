@@ -1,22 +1,21 @@
-{% extends "base.html" %}
-{% load i18n %}
+{% extends "base_auth.html" %}
+{% load i18n static %}
 
 {% block title %}{% translate "Sell on IGM" %}{% endblock %}
-
-{% block header %}
-  {% translate "Open your shop today" as title %}
-  {% include "components/brand_header.html" %}
-{% endblock %}
+{% block heading %}{% translate "Open your shop today" %}{% endblock %}
+{% block intro %}{% translate "Create an account, then add your shop and products. IGM checks them before customers see them." %}{% endblock %}
+{% block photo %}{% static 'img/seller.webp' %}{% endblock %}
+{% block promise %}{% translate "Sell to customers in every region, from your phone." %}{% endblock %}
 
 {% block content %}
-  <form method="post" class="flex flex-col gap-2.5">
+  <form method="post" class="flex flex-col gap-4">
     {% csrf_token %}
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.full_name %}
     {% include "components/field.html" with field=form.phone %}
     {% include "components/field.html" with field=form.email %}
     {% include "components/field.html" with field=form.password %}
-    <button class="button mt-2">{% translate "Create account" %}</button>
+    <button class="button mt-1">{% translate "Create account" %}</button>
   </form>
   <p class="text-center text-muted">
     {% translate "Already have an account?" %} <a href="{% url 'login' %}">{% translate "Log in" %}</a>

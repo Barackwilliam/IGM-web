@@ -1,8 +1,8 @@
 {% load i18n %}{% get_current_language as language %}
-<form method="post" action="{% url 'set_language' %}" class="absolute top-4.5 right-4.5 z-20">
+<form method="post" action="{% url 'set_language' %}">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  <button name="language" value="{% if language == 'sw' %}en{% else %}sw{% endif %}" class="float min-h-11 bg-ink text-[15px] text-white">
-    {% if language == "sw" %}English{% else %}Kiswahili{% endif %}
+  <button name="language" value="{% if language == 'sw' %}en{% else %}sw{% endif %}" class="flex min-h-11 items-center gap-1.5 px-1 text-sm font-medium hover:underline">
+    {% include "components/icon.html" with icon="globe" class="size-4.5" %}{% if language == "sw" %}English{% else %}Kiswahili{% endif %}
   </button>
 </form>

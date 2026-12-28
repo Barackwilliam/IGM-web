@@ -2,32 +2,30 @@
 {% load i18n money %}
 
 {% block title %}{% translate "Pay" %} {{ order.number }}{% endblock %}
-{% block header %}
-  <header class="relative flex min-h-64 flex-col gap-5 bg-sun px-5 pt-4.5 pb-14">
-    {% url "orders:order" order.number as order_url %}
-    {% include "components/back.html" with url=order_url class="self-start bg-white" %}
-    <div class="flex flex-col gap-2">
-      <h1>{{ order.total|tsh }}</h1>
-      <p class="font-semibold">{% translate "Order" %} {{ order.number }}</p>
-    </div>
-  </header>
-{% endblock %}
+{% block width %}max-w-lg{% endblock %}
+{% block back %}{% url "orders:order" order.number as order_url %}{% translate "Back to the order" as back %}{% include "components/back.html" with url=order_url label=back %}{% endblock %}
 
-{% block body %}
-<main class="sheet">
-  {% if last.failure and not form.errors %}
-    <p role="alert" class="note"><strong>{{ last.get_failure_display }}</strong> {% translate "You can try again." %}</p>
-  {% endif %}
-  <form method="post" class="flex flex-col gap-3">
-    {% csrf_token %}
-    {% include "components/form_errors.html" %}
-    {% include "components/field.html" with field=form.phone %}
-    <button class="button">{% translate "Pay" %} {{ order.total|tsh }}</button>
-  </form>
-  <p class="text-muted">{% blocktranslate with time=order.pay_before|time:"H:i" %}We will send a request to this phone. Enter your PIN there, never here. Your products are held until {{ time }}.{% endblocktranslate %}</p>
-  <p class="note">{% translate "IGM holds your money until you confirm that you received your products." %}</p>
+{% block content %}
+  <section class="card -mt-3 flex flex-col gap-5 p-5 sm:p-7">
+    <div>
+      <h1 class="text-3xl font-extrabold sm:text-4xl">{{ order.total|tsh }}</h1>
+      <p class="text-muted">{% translate "Order" %} {{ order.number }}</p>
+    </div>
+    {% if last.failure and not form.errors %}
+      <p role="alert" class="rounded-lg bg-danger-soft p-3.5 text-[15px] text-danger"><strong>{{ last.get_failure_display }}</strong> {% translate "You can try again." %}</p>
+    {% endif %}
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      {% include "components/form_errors.html" %}
+      {% include "components/field.html" with field=form.phone %}
+      <button class="button">{% translate "Pay" %} {{ order.total|tsh }}</button>
+    </form>
+    <ul class="flex flex-col gap-3 border-t border-line pt-5 text-[15px] text-muted">
+      <li class="flex gap-3">{% include "components/icon.html" with icon="phone" class="size-5.5 text-brand" %}<span>{% blocktranslate with time=order.pay_before|time:"H:i" %}We will send a request to this phone. Enter your PIN there, never here. Your products are held until {{ time }}.{% endblocktranslate %}</span></li>
+      <li class="flex gap-3">{% include "components/icon.html" with icon="shield" class="size-5.5 text-brand" %}<span>{% translate "IGM holds your money until you confirm that you received your products." %}</span></li>
+    </ul>
+  </section>
   {% if is_practice %}
     <p class="note">{% translate "Practice only, no money is taken. A number ending in 1 has no balance, one ending in 2 never answers." %}</p>
   {% endif %}
-</main>
 {% endblock %}

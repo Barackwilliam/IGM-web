@@ -49,7 +49,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Mfumo: gateway moja (mobile money + kadi), historia ya kila order, proof of delivery, deni kwa kila muuzaji.
 - Vifaa: website na Android app. AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
 - Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
-- Ombi jipya la IGM (haijaamuliwa): mahali pa duka kwenye ramani, maduka ya karibu, na kufuatilia delivery live kama Bolt (lazima kwenye app). Live tracking inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
+- Ombi jipya la IGM (haijaamuliwa): kufuatilia delivery live kama Bolt (lazima kwenye app). Inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
 - Requirements zenye namba (CART-1, ORD-3...): https://claude.ai/artifact/MAkRM8VYFNXjRjoCqbr9fn. Zenye alama "Proposed" na maamuzi D1-D10 bado hayajakubaliwa.
 
 ## 🛠️ Tech stack
@@ -63,21 +63,21 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 ## 📁 Muundo wa project
 ```
 backend/config/     # settings (base, dev, test, production), urls, healthz
-backend/accounts/   # custom User (simu + role), kujisajili (services.register), login kwa simu au email, admin
+backend/accounts/   # custom User (simu + role), kujisajili (services.register), login kwa simu au email, admin, ukurasa wa akaunti (/account/)
 backend/audit/      # AuditLog; tumia audit.services.record(). AppendOnlyModel = historia isiyobadilishwa
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin
 backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muuzaji (/sell/, /shop/)
-backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/) na za mteja (storefront.py: /, /search/, /products/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
+backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/) na za mteja (storefront.py: /, /search/, /products/, /shops/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
-backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), attention.py (zilizochelewa) + admin.py (staff)
+backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), sales.py (takwimu za mauzo), attention.py (zilizochelewa) + admin.py (staff)
 backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
 backend/ledger/     # daftari la pesa: Entry (kutoka akaunti -> kwenda akaunti, append-only), services.balances(), "Your money" ya muuzaji (/shop/money/)
 backend/demo/       # maonyesho kwa mteja: data ya kubuni (`seed_demo`), settings ni config/settings/demo.py, Render inasoma render.yaml
-backend/templates/  # base.html na components (field, choices); templates za app ziko ndani ya app yake
+backend/templates/  # base.html (mteja), base_seller.html (dashibodi), base_auth.html (kuingia), components (icon, field, choices...); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
 backend/gunicorn.conf.py  # server ya production: inapakia code kabla ya mteja wa kwanza
-backend/static/     # css, js, font (Figtree), img (vigae vya khanga), Leaflet na HTMX (vendor/)
+backend/static/     # css, js, font (Figtree), img (picha halisi za Pexels, WebP), Leaflet na HTMX (vendor/)
 backend/locale/     # tafsiri ya Kiswahili (.po na .mo zote zina-commit)
 docs/               # MUONGOZO.md: mpango wa ujenzi na muundo kamili uliopangwa
 .github/workflows/  # CI: ruff, migrations, tests kwenye Postgres, pip-audit
@@ -137,11 +137,11 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
 - AI ni Gemini free tier wakati wa kujenga, kwa sababu ni bure; tukipata wateja wengi tunalipia. Model ni gemini-3.5-flash-lite (sekunde 1-2); 3.8-flash ina Kiswahili bora lakini ilichukua sekunde 35+. Free tier inaruhusu maombi 15 kwa dakika. Free tier: Google inaweza kutumia na kusoma picha na maelezo yaliyotumwa, kwa hiyo tusitume data binafsi.
 - Ramani ni Leaflet + OpenStreetMap wakati wa kujenga, kwa sababu ni bure bila key; server yao ni ya matumizi madogo.
-- Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": coordinates zake kamili zisitumwe kamwe kwa mteja (ukurasa wala API), zikadiriwe kwenye server.
+- Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": mteja (ukurasa au API) anapata `Shop.public_location` tu, iliyokadiriwa kwa karibu kilomita moja.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
-- Muonekano: vigae vya rangi vyenye wazo la khanga, picha kubwa juu na fomu kwenye sheet chini yake, label ndani ya boksi la kujaza. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie badala ya kubuni mtindo wake.
-- Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo inaonekana kwanza, kubwa inafuata; Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
-- Mteja anatazama na kutafuta bila kuingia. Kurasa zake zinaonyesha vitu vinavyofanya kazi tu: kitufe cha kulipa na ramani ya maduka vinaongezwa vikijengwa.
+- Muonekano: soko la kisasa, safi na jeupe; picha halisi tu (Pexels, leseni ya bure), kamwe michoro, kwa sababu William aliukataa muonekano wa khanga kuwa kama cartoon. Bluu ni ya vitendo, njano kidogo tu. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie, na ufanye kazi kwenye simu na kompyuta.
+- Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo kwanza, kubwa inafuata; browser inapakua ukurasa kabla hujabonyeza (speculation rules, kurasa za soko tu); Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
+- Mteja anatazama na kutafuta bila kuingia. Umbali hadi kwenye maduka unahesabiwa kwenye browser yake; mahali alipo hapatumwi kwetu.
 - Bei ya delivery ni mbili kwa kila mkoa (kutoka duka la mkoa huohuo, na la mkoa mwingine), inatozwa mara moja kwa kila duka. Staff wanaiweka kwenye admin; mkoa usio na bei haupelekewi.
 - Cart haishikilii stock. Bidhaa yenye stock chini ya kiwango cha chini cha kuuza inahesabika imeisha.
 - Order = malipo moja; kila duka lina ShopOrder yake yenye status yake. Order inahifadhi nakala ya anwani, majina na bei, ili mabadiliko ya baadaye yasiiguse.
@@ -177,21 +177,21 @@ Imekamilika:
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
 - Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
-- Mteja: mwanzo, utafutaji wenye vichujio (mkoa, category, bei, aina ya duka, duka moja), na ukurasa wa bidhaa.
+- Mteja: mwanzo, utafutaji wenye vichujio, ukurasa wa bidhaa (zenye kufanana), maduka ya karibu kwenye ramani, na akaunti (taarifa, nywila, anwani).
 - Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
 - Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff. Daftari la pesa: muuzaji anaona zilizoshikiliwa na zilizo tayari, staff wanaona pesa yote iko wapi.
-- Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu.
+- Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu. Dashibodi: mauzo ya siku 30, zinazouzika zaidi, zilizoisha.
 - Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
 - Malipo sehemu ya 3 (matatizo na refund): muundo umeamuliwa, code haijaanza.
 - Maonyesho yako hewani: https://igm-demo-jhjr.onrender.com (inalala isipotumika; password iko Render > Environment).
-- Muonekano mpya uko kwenye kurasa zote za muuzaji; William ameukubali, IGM bado. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Michoro: https://claude.ai/artifact/SPdRuXdeUQPkoRoHdVY974
+- Muonekano mpya (picha halisi) uko kwenye kurasa zote; William na IGM bado hawajauidhinisha. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Kurasa za staff ni Django admin yenye rangi za IGM.
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha (za bidhaa na za ushahidi) kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
-- Kurasa za mteja kwenye kompyuta: ukurasa wa bidhaa bado ni safu moja nyembamba kama kwenye simu.
+- Order iliyofungwa ("Packed") lakini haikutumwa haiwezi kufutwa na mtu yeyote, hata staff; ishughulikiwe pamoja na refund.
 - Pillow 13.0.0 ina CVE-2026-137940 (haitugusi: hatutumii ImageMath wala TIFF). Ikitoka fix, sasisha na uondoe `--ignore-vuln` kwenye CI.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
@@ -208,4 +208,4 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 10. IGM watoe bei halisi za delivery za kila mkoa na asilimia ya commission (LAZIMA kabla ya online).
 11. Kubaliana na mteja lini repo itahamishiwa IGM.
 
-Ilisasishwa mwisho: 2026-12-27 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-28 (Claude ataisasisha kila update).

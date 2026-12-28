@@ -1,0 +1,27 @@
+{% load i18n %}
+<footer class="border-t border-line bg-surface text-[15px]">
+  <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-10 sm:px-6 lg:grid-cols-4">
+    <div class="col-span-2 flex flex-col gap-3 lg:col-span-1">
+      {% include "components/logo.html" %}
+      <p class="max-w-72 text-muted">{% translate "Shops from all over Tanzania in one place. IGM checks every shop and every product." %}</p>
+    </div>
+    <nav aria-labelledby="footer-buy" class="flex flex-col">
+      <h2 id="footer-buy" class="mb-1 text-[15px]">{% translate "Buy" %}</h2>
+      <a href="{% url 'store:search' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "All products" %}</a>
+      <a href="{% url 'store:search' %}?type=wholesale" class="flex min-h-10 items-center font-normal text-muted">{% translate "Wholesale prices" %}</a>
+      <a href="{% url 'store:shops' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Shops near you" %}</a>
+    </nav>
+    <nav aria-labelledby="footer-account" class="flex flex-col">
+      <h2 id="footer-account" class="mb-1 text-[15px]">{% translate "Your account" %}</h2>
+      <a href="{% url 'orders:list' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Your orders" %}</a>
+      <a href="{% url 'orders:cart' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Your cart" %}</a>
+      <a href="{% url 'account' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Details and addresses" %}</a>
+    </nav>
+    <nav aria-labelledby="footer-sell" class="flex flex-col">
+      <h2 id="footer-sell" class="mb-1 text-[15px]">{% translate "Sell" %}</h2>
+      <a href="{% url 'sellers:sign_up' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Open a shop" %}</a>
+      <a href="{% url 'sellers:home' %}" class="flex min-h-10 items-center font-normal text-muted">{% translate "Manage your shop" %}</a>
+    </nav>
+  </div>
+  <p class="border-t border-line px-4 py-4 text-center text-sm text-muted">&copy; {% now "Y" %} IGM Horizon Limited</p>
+</footer>

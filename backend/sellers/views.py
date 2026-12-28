@@ -1,16 +1,23 @@
+from datetime import timedelta
+
 from django.conf import settings
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.views.decorators.http import require_safe
 
 from config.forms import add_service_errors
+from orders.models import ShopOrder
+from orders.sales import best_sellers, sales_since
 
 from .decorators import form_page, shop_required
 from .forms import LocationForm, SellerSignUpForm, ShopForm, VerificationForm
 from .models import Shop
 from .services import open_shop, register_seller, set_location, submit_for_review
+
+SALES_DAYS = 30
 
 
 @form_page
@@ -46,7 +53,8 @@ def open_shop_page(request):
             add_service_errors(form, error)
         else:
             return redirect("sellers:home")
-    return render(request, "sellers/open_shop.html", {"form": form, **_map_settings()})
+    context = {"form": form, "layout": "base.html", **_map_settings()}
+    return render(request, "sellers/open_shop.html", context)
 
 
 @require_safe
@@ -60,6 +68,8 @@ def home_page(request, shop):
         "steps_done": [True, shop.is_on_map, was_sent, has_products],
         "ai_available": bool(settings.GEMINI_API_KEY),
     }
+    if shop.status == Shop.Status.APPROVED and has_products:
+        context |= _sales(shop)
     return render(request, "sellers/home.html", context)
 
 
@@ -88,6 +98,22 @@ def verify_page(request, shop):
         else:
             return redirect("sellers:home")
     return render(request, "sellers/verify.html", {"form": form})
+
+
+def _sales(shop):
+    since = timezone.now() - timedelta(days=SALES_DAYS)
+    live = shop.products.filter(status=Shop.Status.APPROVED).for_cards()
+    paid = shop.orders.filter(order__paid_at__isnull=False).select_related("order")
+    to_do = [ShopOrder.Status.PAID, ShopOrder.Status.ACCEPTED, ShopOrder.Status.PACKED]
+    return {
+        "days": SALES_DAYS,
+        "sales": sales_since(shop, since),
+        "best_sellers": best_sellers(shop, since),
+        "to_do": paid.filter(status__in=to_do).count(),
+        "live": live.count(),
+        "sold_out": live.filter(in_stock=False).count(),
+        "latest": paid.prefetch_related("items").order_by("-order__paid_at", "-pk")[:4],
+    }
 
 
 def _map_settings():

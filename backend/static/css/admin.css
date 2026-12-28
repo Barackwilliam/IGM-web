@@ -1,0 +1,45 @@
+/* Rangi za IGM kwenye kurasa za staff. */
+@font-face {
+  font-family: "Figtree";
+  src: url("../fonts/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+html[data-theme="light"],
+:root {
+  --primary: #000eb4;
+  --secondary: #00096e;
+  --accent: #fdd401;
+  --primary-fg: #fff;
+  --link-fg: #000eb4;
+  --link-hover-color: #00096e;
+  --link-selected-fg: #000eb4;
+  --header-bg: #00096e;
+  --header-link-color: #fff;
+  --breadcrumbs-bg: #000eb4;
+  --button-bg: #000eb4;
+  --button-hover-bg: #00096e;
+  --default-button-bg: #000eb4;
+  --default-button-hover-bg: #00096e;
+  --font-family-primary: "Figtree", system-ui, sans-serif;
+}
+
+#site-name a {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.module {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.button,
+input[type="submit"],
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  border-radius: 7px !important;
+}

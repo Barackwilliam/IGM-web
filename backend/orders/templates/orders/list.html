@@ -2,38 +2,34 @@
 {% load i18n money %}
 
 {% block title %}{% translate "Your orders" %}{% endblock %}
-{% block back %}{% endblock %}
-{% block heading %}{% translate "Your orders" %}{% endblock %}
+{% block width %}max-w-4xl{% endblock %}
 
 {% block content %}
+  <h1>{% translate "Your orders" %}</h1>
   {% if page.object_list %}
-    <ul class="flex flex-col gap-3">
+    <ul class="flex flex-col gap-4">
       {% for order in page %}
         <li>
-          <a href="{% url 'orders:order' order.number %}" class="flex flex-col gap-1 rounded-3xl bg-surface p-4 font-normal text-ink no-underline">
-            <span class="flex items-baseline justify-between gap-3">
-              <span class="font-bold">{{ order.number }}</span>
-              <span class="text-lg font-extrabold tracking-tight">{{ order.total|tsh }}</span>
+          <a href="{% url 'orders:order' order.number %}" class="card block font-normal text-ink transition hover:border-brand hover:no-underline">
+            <span class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-4 py-3 sm:px-5">
+              <span><span class="font-semibold">{{ order.number }}</span> <span class="ml-2 text-sm text-muted">{{ order.created_at|date:"j M Y, H:i" }}</span></span>
+              <span class="font-bold">{{ order.total|tsh }}</span>
             </span>
-            <span class="text-sm text-muted">{{ order.created_at|date:"j M Y, H:i" }}</span>
-            {% for part in order.shop_orders.all %}
-              <span class="flex justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span><span class="flex-none font-semibold">{% if part.status == "delivered" %}<span class="text-brand">{% translate "Did you receive it?" %}</span>{% else %}{{ part.get_status_display }}{% endif %}</span></span>
-            {% endfor %}
+            <span class="flex flex-col gap-2.5 px-4 py-3.5 sm:px-5">
+              {% for part in order.shop_orders.all %}
+                <span class="flex items-center justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span>{% if part.status == "delivered" %}<span class="status status-wait">{% translate "Did you receive it?" %}</span>{% else %}{% include "orders/_status.html" %}{% endif %}</span>
+              {% endfor %}
+            </span>
           </a>
         </li>
       {% endfor %}
     </ul>
     {% include "components/pages.html" with older=_("Older") newer=_("Newer") %}
   {% else %}
-    <div class="flex flex-col gap-4 rounded-[28px] bg-sun p-5">
-      <p class="text-xl font-bold">{% translate "You have not ordered anything yet." %}</p>
-      <a href="{% url 'store:search' %}" class="button button-ink">{% translate "See products" %}</a>
+    <div class="empty">
+      {% include "components/icon.html" with icon="orders" class="size-10 text-muted" %}
+      <p class="text-lg">{% translate "You have not ordered anything yet." %}</p>
+      <a href="{% url 'store:search' %}" class="button w-auto">{% translate "See products" %}</a>
     </div>
   {% endif %}
-  <form method="post" action="{% url 'logout' %}" class="mt-auto flex items-center justify-between gap-3">
-    {% csrf_token %}
-    <span class="min-w-0 truncate text-muted">{{ user.full_name }}</span>
-    <button class="link-button flex-none">{% translate "Log out" %}</button>
-  </form>
 {% endblock %}
-{% block nav %}{% include "store/_nav.html" with current="orders" %}{% endblock %}

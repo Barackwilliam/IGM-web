@@ -104,6 +104,39 @@ class StorefrontTests(CatalogTestCase):
         for secret in (NIDA, "712345678", "2.5164", "32.9175"):
             self.assertNotContains(page, secret)
 
+    def test_area_only_shop_never_shows_its_exact_place(self):
+        shops = type(self.shop).objects
+        shops.update(latitude="-2.516400", longitude="32.917500", show_exact_location=False)
+        page = self.client.get(reverse("store:shops"))
+        self.assertContains(page, "-2.52")
+        for secret in ("2.5164", "32.9175"):
+            self.assertNotContains(page, secret)
+        shops.update(show_exact_location=True)
+        self.assertContains(self.client.get(reverse("store:shops")), "-2.5164")
+
+    def test_shops_page_lists_only_shops_that_sell(self):
+        def shown(**params):
+            page = self.client.get(reverse("store:shops"), params)
+            return [shop.product_count for shop in page.context["shops"]]
+
+        self.publish()
+        self.assertEqual(shown(), [2])
+        self.assertEqual(shown(region="haipo"), [2])
+        self.assertEqual(shown(region="arusha"), [])
+        Product.objects.update(status=Product.Status.PENDING)
+        self.assertEqual(shown(), [])
+
+    def test_home_shows_a_photo_for_each_category(self):
+        cover = self.product.images.first().thumbnail
+        self.assertEqual(
+            [category.cover for category in self.client.get("/").context["categories"]],
+            [cover.name],
+        )
+
+    def test_similar_products_leave_out_this_one(self):
+        other = self.publish()
+        self.assertEqual(list(self.product_page().context["similar"]), [other])
+
     def test_back_returns_to_same_results(self):
         search = reverse("store:search")
         for came_from, expected in (

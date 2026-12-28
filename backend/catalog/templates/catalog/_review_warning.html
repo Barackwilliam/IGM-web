@@ -1,6 +1,6 @@
 {% load i18n %}
 {% if product.status == "approved" or product.status == "pending" %}
-  <p class="note">
+  <p class="rounded-lg bg-wait-soft p-3.5 text-[15px] text-wait">
     {% translate "If you change this, IGM checks the product again. Customers will not see it until then." %}
   </p>
 {% endif %}

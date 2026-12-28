@@ -2,6 +2,6 @@
 {% load i18n static %}
 
 {% block title %}{% translate "Your cart" %}{% endblock %}
-{% block header %}{% endblock %}
-{% block body %}<div id="cart" class="flex grow flex-col">{% include "orders/_cart.html" %}</div>{% endblock %}
+{% block width %}max-w-6xl{% endblock %}
+{% block content %}<div id="cart">{% include "orders/_cart.html" %}</div>{% endblock %}
 {% block scripts %}<script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>{% endblock %}

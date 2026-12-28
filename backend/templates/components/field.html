@@ -1,10 +1,8 @@
 {# Field moja: label, sehemu ya kujaza, na kosa lake. #}
-<div class="flex flex-col gap-1.5">
-  <div class="field">
-    <label for="{{ field.id_for_label }}">
-      {{ field.label }}{% if hint %} <span class="font-normal">{{ hint }}</span>{% endif %}
-    </label>
-    {{ field }}
-  </div>
+<div class="field">
+  <label for="{{ field.id_for_label }}">
+    {{ field.label }}{% if hint %} <span class="font-normal text-muted">{{ hint }}</span>{% endif %}
+  </label>
+  {{ field }}
   {% if field.errors %}<p id="{{ field.auto_id }}_error" class="error">{{ field.errors.0 }}</p>{% endif %}
 </div>

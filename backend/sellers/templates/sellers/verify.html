@@ -1,22 +1,24 @@
-{% extends "base.html" %}
+{% extends "base_seller.html" %}
 {% load i18n %}
 
 {% block title %}{% translate "Get approved" %}{% endblock %}
+{% block width %}max-w-xl{% endblock %}
 {% block heading %}{% translate "Get approved" %}{% endblock %}
 
 {% block content %}
-  <p>{% translate "IGM checks every shop before customers see it." %}</p>
-  <form method="post" class="flex flex-col gap-4">
+  <p class="-mt-3 text-muted">{% translate "IGM checks every shop before customers see it." %}</p>
+  <form method="post" class="card flex flex-col gap-5 p-5">
     {% csrf_token %}
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.national_id %}
     {% translate "(if you have one)" as optional %}
     {% include "components/field.html" with field=form.tin hint=optional %}
-    <div class="note bg-brand-soft">
-      <p class="font-bold">{% translate "Who can see this?" %}</p>
-      <p class="text-muted">
-        {% translate "Only IGM staff. Customers and other sellers never see your NIDA number or TIN." %}
-      </p>
+    <div class="note flex gap-3">
+      {% include "components/icon.html" with icon="shield" class="size-5.5 text-brand" %}
+      <div>
+        <p class="font-semibold">{% translate "Who can see this?" %}</p>
+        <p class="text-muted">{% translate "Only IGM staff. Customers and other sellers never see your NIDA number or TIN." %}</p>
+      </div>
     </div>
     <button class="button">{% translate "Send to IGM" %}</button>
   </form>

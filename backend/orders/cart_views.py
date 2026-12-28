@@ -35,7 +35,10 @@ def add_page(request):
         error = problem.message
     if is_htmx(request):
         context = {"product": variant.product, "chosen": variant, "error": error}
-        return render(request, "orders/_added.html", {**context, "added": not error})
+        response = render(request, "orders/_added.html", {**context, "added": not error})
+        # Kurasa ambazo browser ilizipakua mapema zina idadi ya zamani ya cart.
+        response["Clear-Site-Data"] = '"prefetchCache"'
+        return response
     if error:
         messages.error(request, error)
     return redirect("orders:cart")

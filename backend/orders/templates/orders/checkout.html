@@ -2,45 +2,49 @@
 {% load i18n static money %}
 
 {% block title %}{% translate "Order" %}{% endblock %}
-{% block header %}
-  <header class="flex items-center gap-3.5 px-5 pt-5">
-    {% url "orders:cart" as cart_url %}
-    {% include "components/back.html" with url=cart_url %}
-    <h1 class="text-3xl">{% translate "Where do we deliver?" %}</h1>
-  </header>
-{% endblock %}
+{% block width %}max-w-6xl{% endblock %}
+{% block back %}{% url "orders:cart" as cart_url %}{% translate "Back to cart" as back %}{% include "components/back.html" with url=cart_url label=back %}{% endblock %}
 
 {% block content %}
+  <h1 class="-mt-3">{% translate "Where do we deliver?" %}</h1>
   {% if addresses %}
-    <nav aria-label="{% translate 'Your addresses' %}" class="-mx-5 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none]">
-      {% for saved in addresses %}
-        <a href="?address={{ saved.pk }}" {% if saved == address %}aria-current="true"{% endif %} class="chip max-w-60"><span class="truncate">{{ saved }}</span></a>
-      {% endfor %}
-      <a href="?address=" class="chip">+ {% translate "New address" %}</a>
-    </nav>
-    {% if address.pk %}
-      <form method="post" action="{% url 'orders:forget_address' address.pk %}" class="-my-4 self-end">
-        {% csrf_token %}
-        <button class="link-button text-sm">{% translate "Remove this address" %}</button>
-      </form>
-    {% endif %}
+    <div class="flex flex-wrap items-center gap-2.5">
+      <nav aria-label="{% translate 'Your addresses' %}" class="contents">
+        {% for saved in addresses %}
+          <a href="?address={{ saved.pk }}" {% if saved == address %}aria-current="true"{% endif %} class="chip max-w-72"><span class="truncate">{{ saved }}</span></a>
+        {% endfor %}
+        <a href="?address=" class="chip">{% include "components/icon.html" with icon="plus" class="mr-1.5 size-4" %}{% translate "New address" %}</a>
+      </nav>
+      {% if address.pk %}
+        <form method="post" action="{% url 'orders:forget_address' address.pk %}">
+          {% csrf_token %}
+          <button class="link-button text-sm">{% translate "Remove this address" %}</button>
+        </form>
+      {% endif %}
+    </div>
   {% endif %}
 
-  <form method="post" class="flex grow flex-col gap-2.5">
+  <form method="post" class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-8">
     {% csrf_token %}
     {{ form.checkout_key }}
-    {% include "components/form_errors.html" %}
-    {% include "components/field.html" with field=form.recipient %}
-    {% include "components/field.html" with field=form.phone %}
-    <div hx-get="{% url 'orders:checkout' %}" hx-trigger="change" hx-include="find select" hx-target="#totals" hx-select="#totals" hx-swap="outerHTML">
-      {% include "components/field.html" with field=form.region %}
+    <div class="card flex flex-col gap-4 p-5 sm:p-6">
+      {% include "components/form_errors.html" %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        {% include "components/field.html" with field=form.recipient %}
+        {% include "components/field.html" with field=form.phone %}
+      </div>
+      <div hx-get="{% url 'orders:checkout' %}" hx-trigger="change" hx-include="find select" hx-target="#totals" hx-select="#totals" hx-swap="outerHTML">
+        {% include "components/field.html" with field=form.region %}
+      </div>
+      {% include "components/field.html" with field=form.street %}
+      {% translate "(optional)" as optional %}
+      {% include "components/field.html" with field=form.landmark hint=optional %}
     </div>
-    {% include "components/field.html" with field=form.street %}
-    {% translate "(optional)" as optional %}
-    {% include "components/field.html" with field=form.landmark hint=optional %}
-    {% include "orders/_totals.html" %}
-    <button class="button">{% translate "Place order" %}</button>
-    <p class="text-center text-sm text-muted">{% translate "Your products will be held for 15 minutes while you pay." %}</p>
+    <div class="card flex flex-col gap-4 p-5 lg:sticky lg:top-28">
+      {% include "orders/_totals.html" %}
+      <button class="button">{% translate "Place order" %}</button>
+      <p class="text-center text-sm text-muted">{% translate "Your products will be held for 15 minutes while you pay." %}</p>
+    </div>
   </form>
 {% endblock %}
 {% block scripts %}<script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>{% endblock %}

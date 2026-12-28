@@ -1,0 +1,28 @@
+{# Kuingia na kujisajili: fomu upande mmoja, picha upande wa pili. #}
+{% extends "base.html" %}
+{% load i18n static %}
+
+{% block shell %}
+<div class="grid grow lg:grid-cols-2">
+  <div class="flex flex-col px-4 sm:px-6">
+    <header class="flex items-center justify-between py-3">
+      <a href="{% url 'store:home' %}" aria-label="IGM" class="flex min-h-11 items-center hover:no-underline">{% include "components/logo.html" %}</a>
+      {% include "components/language.html" %}
+    </header>
+    <main class="mx-auto flex w-full max-w-md grow flex-col justify-center gap-6 py-8">
+      <div class="flex flex-col gap-1.5">
+        <h1>{% block heading %}{% endblock %}</h1>
+        <p class="text-muted">{% block intro %}{% endblock %}</p>
+      </div>
+      {% include "components/messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <div class="relative hidden bg-surface lg:block">
+    <img src="{% block photo %}{% static 'img/customer.webp' %}{% endblock %}" alt="" loading="lazy" class="absolute size-full object-cover">
+    <div class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/75 to-transparent px-10 pt-28 pb-10 text-white">
+      <p class="max-w-md text-2xl leading-snug font-bold">{% block promise %}{% translate "The shop is paid only after you confirm that you received your order." %}{% endblock %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

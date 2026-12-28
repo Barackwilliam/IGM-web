@@ -1,18 +1,17 @@
 {% load i18n money %}
-<li class="relative min-w-0">
-  <div class="aspect-square overflow-hidden rounded-3xl bg-brand-soft">
+<li class="group relative flex min-w-0 flex-col">
+  <div class="relative aspect-square overflow-hidden rounded-xl bg-surface">
     {% with cover=product.images.all.0 %}
-      {% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" {% if lazy %}loading="lazy"{% endif %} class="size-full object-cover">{% endif %}
+      {% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" width="400" height="400" {% if lazy %}loading="lazy"{% endif %} class="size-full object-cover transition duration-300 group-hover:scale-105">{% endif %}
     {% endwith %}
+    {% if not product.in_stock %}<span class="status status-bad absolute top-2.5 left-2.5">{% translate "Out of stock" %}</span>
+    {% elif product.min_order_quantity > 1 %}<span class="status absolute top-2.5 left-2.5 bg-white text-ink">{% blocktranslate with quantity=product.min_order_quantity %}From {{ quantity }} pieces{% endblocktranslate %}</span>{% endif %}
   </div>
-  <div class="px-1 pt-2">
-    <a href="{% url 'store:product' product.pk %}"
-       class="block truncate text-[15px] font-semibold text-ink no-underline after:absolute after:inset-0">{{ product.name }}</a>
-    <p class="text-lg leading-snug font-extrabold tracking-tight">
-      {% if product.lowest_price != product.highest_price %}<span class="text-sm font-semibold">{% translate "From" %}</span>{% endif %}
-      {{ product.lowest_price|tsh }}
-    </p>
-    <p class="truncate text-sm text-muted">{{ product.shop.name }}</p>
-    {% if not product.in_stock %}<p class="text-sm font-semibold text-danger">{% translate "Out of stock" %}</p>{% endif %}
-  </div>
+  <a href="{% url 'store:product' product.pk %}"
+     class="mt-2.5 line-clamp-2 text-[15px] leading-snug font-normal text-ink after:absolute after:inset-0">{{ product.name }}</a>
+  <p class="mt-1 text-[17px] leading-snug font-bold">
+    {% if product.lowest_price != product.highest_price %}<span class="text-sm font-normal text-muted">{% translate "From" %}</span>{% endif %}
+    {{ product.lowest_price|tsh }}
+  </p>
+  <p class="mt-0.5 truncate text-sm text-muted">{{ product.shop.name }}, {{ product.shop.get_region_display }}</p>
 </li>

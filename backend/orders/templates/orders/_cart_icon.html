@@ -1,10 +1,9 @@
 {% load i18n %}
 {% with count=cart_count %}
-<span class="relative flex" id="cart-icon" {% if swap %}hx-swap-oob="true"{% endif %}>
-  <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.500l2.300 11h10l2.200-8H6.500"/><circle cx="9" cy="19.500" r="1.300"/><circle cx="16.500" cy="19.500" r="1.300"/></svg>
+<span class="relative flex" id="{{ id }}" {% if swap %}hx-swap-oob="true"{% endif %}>
+  {% include "components/icon.html" with icon="cart" %}
   {% if count %}
-    <span class="absolute -top-2 -right-3 h-5 min-w-5 rounded-full bg-sun px-1 text-center text-[13px] leading-5 font-extrabold text-ink"><span aria-hidden="true">{{ count }}</span><span class="sr-only">{% blocktranslate count n=count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</span></span>
+    <span class="badge absolute -top-2 -right-2.5"><span aria-hidden="true">{{ count }}</span><span class="sr-only">{% blocktranslate count n=count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</span></span>
   {% endif %}
 </span>
 {% endwith %}

@@ -101,7 +101,8 @@ class SearchForm(forms.Form):
         widget=forms.TextInput(
             attrs={
                 "type": "search",
-                "class": "input min-h-9",
+                "class": "input min-h-11 rounded-r-none border-r-0",
+                "form": "filters",
                 "enterkeyhint": "search",
                 "placeholder": _("What are you looking for?"),
                 "aria-label": _("What are you looking for?"),

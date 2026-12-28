@@ -1,22 +1,10 @@
 {% load i18n %}
-<nav class="sticky bottom-4 z-20 mx-4 mt-6 mb-4 flex h-17 items-center rounded-3xl bg-ink px-2 shadow-xl">
-  <a href="{% url 'store:home' %}" {% if current == "home" %}aria-current="page"{% endif %} class="nav-link">
-    <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>
-    <span class="nav-text">{% translate "Home" %}</span>
-  </a>
-  <a href="{% url 'store:search' %}" {% if current == "search" %}aria-current="page"{% endif %} class="nav-link">
-    <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg>
-    <span class="nav-text">{% translate "Search" %}</span>
-  </a>
-  <a href="{% url 'orders:cart' %}" {% if current == "cart" %}aria-current="page"{% endif %} class="nav-link">
-    {% include "orders/_cart_icon.html" %}
-    <span class="nav-text ml-2">{% translate "Cart" %}</span>
-  </a>
-  <a href="{% url 'orders:list' %}" {% if current == "orders" %}aria-current="page"{% endif %} class="nav-link">
-    <svg aria-hidden="true" class="size-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9.500 8h5M9.500 12h5"/></svg>
-    <span class="nav-text">{% translate "Orders" %}</span>
-  </a>
+{% with here=request.resolver_match.view_name %}
+<nav aria-label="{% translate 'Main menu' %}" class="bottom-nav">
+  <a href="{% url 'store:home' %}" {% if here == "store:home" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="home" %}{% translate "Home" %}</a>
+  <a href="{% url 'store:search' %}" {% if here == "store:search" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="search" %}{% translate "Products" %}</a>
+  <a href="{% url 'orders:cart' %}" {% if here == "orders:cart" %}aria-current="page"{% endif %}>{% include "orders/_cart_icon.html" with id="cart-icon" %}{% translate "Cart" %}</a>
+  <a href="{% url 'orders:list' %}" {% if here == "orders:list" or here == "orders:order" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="orders" %}{% translate "Orders" %}</a>
+  <a href="{% url 'account' %}" {% if here == "account" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="user" %}{% translate "Account" %}</a>
 </nav>
+{% endwith %}

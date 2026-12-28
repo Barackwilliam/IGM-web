@@ -1,0 +1,2 @@
+{# Rangi moja kwa hatua ileile kwenye kurasa zote. `new` ni jina la "paid" kwa muuzaji. #}
+<span class="status {% if part.status == 'paid' or part.status == 'awaiting_payment' %}status-wait{% elif part.status == 'completed' %}status-good{% elif part.status == 'cancelled' or part.status == 'problem' %}status-bad{% else %}bg-brand-soft text-brand{% endif %}">{% if new and part.status == "paid" %}{{ new }}{% else %}{{ part.get_status_display }}{% endif %}</span>

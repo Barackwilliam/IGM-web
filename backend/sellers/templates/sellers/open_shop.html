@@ -2,7 +2,12 @@
 {% load i18n %}
 
 {% block title %}{% translate "Open your shop" %}{% endblock %}
-{% block over_map %}{% include "components/language.html" %}{% endblock %}
+{% block top %}
+  <div>
+    <h1>{% translate "Open your shop" %}</h1>
+    <p class="text-muted">{% translate "Name it and show us where it is. You can change the place later." %}</p>
+  </div>
+{% endblock %}
 
 {% block shop_fields %}
   {% include "components/field.html" with field=form.name %}

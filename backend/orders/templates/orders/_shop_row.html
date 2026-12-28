@@ -1,0 +1,12 @@
+{% load i18n money %}
+{% translate "New" as new %}
+<a href="{% url 'orders:shop_order' part.order.number %}" class="row items-start">
+  <span class="min-w-0 grow">
+    <span class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-semibold">{{ part.order.number }}</span>{% include "orders/_status.html" %}</span>
+    {% for item in part.items.all %}
+      <span class="mt-1 block text-[15px] wrap-anywhere">{{ item.quantity }} &times; {{ item.product_name }}{% if item.option %}, {{ item.option }}{% endif %}</span>
+    {% endfor %}
+    <span class="mt-1 block text-sm text-muted">{{ part.order.get_region_display }}, {{ part.order.paid_at|date:"j M, H:i" }}</span>
+  </span>
+  <span class="flex-none font-bold">{{ part.products_total|tsh }}</span>
+</a>

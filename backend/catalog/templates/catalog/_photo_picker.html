@@ -1,7 +1,6 @@
 {% load i18n %}
 <label class="photo-picker">
-  <svg aria-hidden="true" class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-       stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg>
-  <span class="photo-picker-text">{% translate "Add photo" %}</span>
+  {% include "components/icon.html" with icon="camera" class="size-7" %}
+  <span>{% translate "Add photo" %}</span>
   <input type="file" name="{{ name|default:"photos" }}" accept="image/jpeg,image/png,image/webp" {% if not name %}multiple{% endif %} class="sr-only">
 </label>

@@ -1,42 +1,42 @@
 {% load i18n money %}
 {% with item=line.item variant=line.variant product=line.variant.product %}
-<li class="flex gap-3.5">
-  <div class="size-20 flex-none overflow-hidden rounded-[20px] bg-brand-soft">
+<li class="flex gap-4 py-4 sm:py-5">
+  <div class="thumb size-20 sm:size-24">
     {% with cover=product.images.all.0 %}
       {% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" class="size-full object-cover {% if not line.sold %}opacity-50{% endif %}">{% endif %}
     {% endwith %}
   </div>
   <div class="min-w-0 grow">
     {% if line.sold %}
-      <a href="{% url 'store:product' product.pk %}" class="block truncate font-semibold text-ink no-underline">{{ product.name }}</a>
+      <a href="{% url 'store:product' product.pk %}" class="block truncate font-medium text-ink">{{ product.name }}</a>
     {% else %}
-      <p class="truncate font-semibold">{{ product.name }}</p>
+      <p class="truncate font-medium">{{ product.name }}</p>
     {% endif %}
     {% if variant.size or variant.color %}<p class="truncate text-sm text-muted">{{ variant }}</p>{% endif %}
     {% if line.old_price %}
-      <p class="mt-1 rounded-lg bg-sun px-2 py-1 text-sm font-semibold">{% blocktranslate with price=line.old_price|tsh %}The price has changed. It was {{ price }}.{% endblocktranslate %}</p>
+      <p class="my-1 rounded-md bg-wait-soft px-2 py-1 text-sm text-wait">{% blocktranslate with price=line.old_price|tsh %}The price has changed. It was {{ price }}.{% endblocktranslate %}</p>
     {% endif %}
     {% if line.problem %}<p class="error">{{ line.problem }}</p>{% endif %}
     {% if error and item == changed %}<p role="alert" class="error">{{ error }}</p>{% endif %}
-    <p class="text-lg font-extrabold tracking-tight">{{ variant.price|tsh }}</p>
-    <div class="flex items-center justify-between gap-2">
+    <p class="text-[17px] font-bold">{{ variant.price|tsh }}</p>
+    <div class="mt-2 flex items-center justify-between gap-2">
       {% if line.sold %}
         <form method="post" action="{% url 'orders:quantity' item.pk %}" hx-post="{% url 'orders:quantity' item.pk %}"
-              hx-target="#cart" hx-trigger="submit, change" hx-sync="this:drop" class="flex items-center rounded-[14px] bg-white">
+              hx-target="#cart" hx-trigger="submit, change" hx-sync="this:drop" class="flex items-center rounded-lg border border-line">
           {% csrf_token %}
           {# Enter kwenye boksi inabonyeza kitufe cha kwanza; bila hiki ingepunguza moja. #}
           <button tabindex="-1" class="sr-only">{% translate "Save" %}</button>
           <button id="less-{{ item.pk }}" name="step" value="{{ item.quantity|add:-1 }}" {% if item.quantity <= product.min_order_quantity %}disabled{% endif %}
-                  aria-label="{% blocktranslate with name=product.name %}One fewer: {{ name }}{% endblocktranslate %}" class="size-11 cursor-pointer disabled:cursor-default text-xl font-bold">&minus;</button>
+                  aria-label="{% blocktranslate with name=product.name %}One fewer: {{ name }}{% endblocktranslate %}" class="size-11 rounded-lg text-xl hover:bg-surface">&minus;</button>
           <input id="quantity-{{ item.pk }}" name="quantity" value="{{ item.quantity }}" inputmode="numeric" autocomplete="off" maxlength="7"
-                 aria-label="{% blocktranslate with name=product.name %}Quantity: {{ name }}{% endblocktranslate %}" class="h-11 w-10 rounded-lg text-center font-bold">
+                 aria-label="{% blocktranslate with name=product.name %}Quantity: {{ name }}{% endblocktranslate %}" class="h-11 w-10 text-center font-semibold">
           <button id="more-{{ item.pk }}" name="step" value="{{ item.quantity|add:1 }}" {% if item.quantity >= variant.stock %}disabled{% endif %}
-                  aria-label="{% blocktranslate with name=product.name %}One more: {{ name }}{% endblocktranslate %}" class="size-11 cursor-pointer disabled:cursor-default text-xl font-bold">+</button>
+                  aria-label="{% blocktranslate with name=product.name %}One more: {{ name }}{% endblocktranslate %}" class="size-11 rounded-lg text-xl hover:bg-surface">+</button>
         </form>
       {% endif %}
       <form method="post" action="{% url 'orders:remove' item.pk %}" hx-post="{% url 'orders:remove' item.pk %}" hx-target="#cart">
         {% csrf_token %}
-        <button class="link-button text-sm" aria-label="{% blocktranslate with name=product.name %}Remove {{ name }}{% endblocktranslate %}">{% translate "Remove" %}</button>
+        <button class="link-button text-sm text-muted hover:text-danger" aria-label="{% blocktranslate with name=product.name %}Remove {{ name }}{% endblocktranslate %}">{% translate "Remove" %}</button>
       </form>
     </div>
   </div>

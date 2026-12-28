@@ -16,12 +16,31 @@
   --color-brand-dark: #00096e;
   --color-brand-soft: #eef0ff;
   --color-sun: #fdd401;
-  --color-sun-soft: #ffe66b;
-  --color-ink: #0b0d1f;
-  --color-muted: #5a5f7d;
-  --color-line: #e3e5f0;
-  --color-surface: #f3f4fa;
+  --color-ink: #11142a;
+  --color-muted: #5b6078;
+  --color-line: #e2e4ec;
+  --color-surface: #f6f7fa;
+  --color-good: #0a6b3b;
+  --color-good-soft: #e5f5ec;
+  --color-wait: #7a5200;
+  --color-wait-soft: #fff5cc;
   --color-danger: #b41e0e;
+  --color-danger-soft: #fdecea;
+}
+
+/* Kurasa zinabadilika kwa ulaini, bila kuongeza JS. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }
 
 @layer base {
@@ -30,106 +49,164 @@
   }
 
   h1 {
-    @apply text-4xl leading-none font-extrabold tracking-tighter text-balance;
+    @apply text-2xl leading-tight font-bold tracking-tight text-balance sm:text-[28px];
   }
 
   h2 {
-    @apply text-xl leading-tight font-extrabold tracking-tight;
+    @apply text-lg leading-snug font-bold tracking-tight;
   }
 
   a {
-    @apply font-bold text-brand underline hover:text-brand-dark;
+    @apply font-semibold text-brand hover:underline;
+  }
+
+  button,
+  summary {
+    @apply cursor-pointer;
   }
 }
 
 @layer components {
-  /* Label na sehemu ya kujaza viko ndani ya boksi moja. */
   .field {
-    @apply flex flex-col rounded-2xl bg-surface px-4 pt-2 pb-1.5 focus-within:ring-2 focus-within:ring-brand has-[[aria-invalid=true]]:ring-2 has-[[aria-invalid=true]]:ring-danger;
+    @apply flex flex-col gap-1.5;
 
     label {
-      @apply text-[13px] font-semibold text-muted;
+      @apply text-sm font-semibold;
     }
   }
 
   .input {
-    @apply min-h-8 w-full resize-none bg-transparent text-[17px] font-semibold outline-none placeholder:font-normal placeholder:text-muted;
+    @apply min-h-12 w-full resize-y rounded-lg border border-[#8b90a7] bg-white px-3.5 py-2 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger;
+  }
+
+  select.input {
+    @apply appearance-none pr-10;
+    background: #fff no-repeat right 0.9rem center / 0.75rem var(--arrow);
+  }
+
+  :root {
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%235b6078' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
   }
 
   .button {
-    @apply flex min-h-14.5 w-full cursor-pointer items-center justify-center gap-2.5 rounded-[18px] bg-brand px-5 text-[17px] font-bold text-white no-underline hover:bg-brand-dark hover:text-white;
+    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 text-center font-semibold text-white transition hover:bg-brand-dark hover:text-white hover:no-underline active:scale-[0.985];
   }
 
   .button-soft {
-    @apply bg-brand-soft text-brand hover:bg-line hover:text-brand-dark;
+    @apply border border-line bg-white text-ink hover:border-brand hover:bg-white hover:text-brand;
   }
 
-  .button-ink {
-    @apply bg-ink text-sun hover:bg-brand-dark hover:text-sun;
+  .button-sun {
+    @apply bg-sun text-ink hover:bg-white hover:text-ink;
   }
 
   .link-button {
-    @apply min-h-11 cursor-pointer font-bold text-brand underline hover:text-brand-dark;
+    @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline;
+  }
+
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+
+  /* Orodha ndani ya kadi moja, yenye mistari katikati. */
+  .rows {
+    @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-white;
+  }
+
+  .row {
+    @apply flex items-center gap-4 p-4 font-normal text-ink transition hover:bg-surface hover:no-underline;
+  }
+
+  .tabs {
+    @apply -mx-4 flex gap-6 overflow-x-auto border-b border-line px-4 [scrollbar-width:none] sm:mx-0 sm:px-0;
+
+    a {
+      @apply -mb-px flex min-h-12 flex-none items-center gap-1.5 border-b-2 border-transparent text-[15px] text-muted hover:text-ink hover:no-underline aria-[current]:border-brand aria-[current]:text-brand;
+    }
   }
 
   .chip {
-    @apply flex min-h-11 flex-none items-center rounded-[14px] bg-surface px-4 text-[15px] font-semibold text-ink no-underline aria-[current]:bg-brand aria-[current]:text-white;
+    @apply flex min-h-11 flex-none items-center rounded-lg border border-line bg-white px-3.5 text-[15px] font-medium text-ink hover:border-brand hover:no-underline aria-[current]:border-brand aria-[current]:bg-brand-soft aria-[current]:text-brand;
   }
 
   select.chip {
-    background: no-repeat right 0.9rem center / 0.75rem
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%238c91ae' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    @apply max-w-44 cursor-pointer appearance-none truncate bg-surface pr-9 has-[option:checked:not([value=""])]:bg-brand has-[option:checked:not([value=""])]:text-white;
+    background: #fff no-repeat right 0.8rem center / 0.7rem var(--arrow);
+    @apply max-w-48 appearance-none truncate pr-8 has-[option:checked:not([value=""])]:border-brand has-[option:checked:not([value=""])]:bg-brand-soft has-[option:checked:not([value=""])]:text-brand lg:w-full lg:max-w-none;
 
     option {
       @apply bg-white text-ink;
     }
   }
 
-  /* Vitufe vidogo vinavyokaa juu ya picha au ramani. */
-  .float {
-    @apply flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-2xl px-4 font-bold no-underline;
-  }
-
-  .sheet {
-    @apply relative z-10 -mt-9 flex grow flex-col gap-4 rounded-t-4xl bg-white px-5 pt-6 pb-5;
-  }
-
   .note {
-    @apply rounded-2xl bg-surface p-4 text-[15px];
+    @apply rounded-lg bg-surface p-4 text-[15px];
   }
 
   .error {
-    @apply text-[15px] font-semibold text-danger;
+    @apply text-sm font-medium text-danger;
+  }
+
+  .error[role="alert"] {
+    @apply rounded-lg bg-danger-soft p-3.5 text-[15px];
   }
 
   .status {
-    @apply self-start rounded-[10px] px-2.5 py-1 text-[13px] font-bold;
+    @apply inline-flex flex-none items-center self-start rounded-full bg-surface px-2.5 py-0.5 text-[13px] font-semibold text-muted;
   }
 
-  .nav-link {
-    @apply flex min-h-13 flex-1 items-center justify-center gap-2 text-[15px] font-semibold text-[#b9bedc] no-underline hover:text-white aria-[current]:flex-auto aria-[current]:px-3 aria-[current]:font-bold aria-[current]:text-white;
+  .status-good {
+    @apply bg-good-soft text-good;
   }
 
-  /* Ukurasa ulipo unaonyesha jina lake; vingine ni icon tu, ili vinne vienee kwenye simu. */
-  .nav-text {
-    a:not([aria-current]) > & {
-      @apply sr-only;
+  .status-wait {
+    @apply bg-wait-soft text-wait;
+  }
+
+  .status-bad {
+    @apply bg-danger-soft text-danger;
+  }
+
+  .thumb {
+    @apply block size-16 flex-none overflow-hidden rounded-lg bg-surface;
+
+    img {
+      @apply size-full object-cover;
     }
   }
 
-  /* Picha ya kwanza inajaza juu ya ukurasa; nyingine ni ndogo chini yake. Angalia photos.js. */
+  .empty {
+    @apply flex flex-col items-center gap-4 rounded-xl border border-dashed border-line px-6 py-14 text-center;
+  }
+
+  .top-link {
+    @apply flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-[15px] text-ink hover:bg-surface hover:no-underline;
+  }
+
+  .side-link {
+    @apply flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink hover:no-underline aria-[current]:bg-brand-soft aria-[current]:font-semibold aria-[current]:text-brand;
+  }
+
+  /* Menyu ya chini ya simu. */
+  .bottom-nav {
+    @apply sticky bottom-0 z-30 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] lg:hidden;
+
+    a {
+      @apply flex min-h-15 min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs font-medium text-muted hover:no-underline aria-[current]:font-semibold aria-[current]:text-brand;
+    }
+  }
+
+  .badge {
+    @apply h-4.5 min-w-4.5 rounded-full bg-sun px-1 text-center text-xs leading-4.5 font-bold text-ink;
+  }
+
+  /* Picha za bidhaa anazopakia muuzaji. Angalia photos.js. */
   .photos {
-    @apply grid grid-cols-4 gap-2.5 px-5;
-
-    > :first-child {
-      @apply col-span-full -mx-5 h-80 rounded-none rounded-b-4xl;
-    }
+    @apply grid grid-cols-3 gap-3 sm:grid-cols-4;
   }
 
   .photo-preview,
   .photo-picker {
-    @apply relative h-20 overflow-hidden rounded-[18px];
+    @apply relative aspect-square overflow-hidden rounded-lg;
   }
 
   .photo-preview {
@@ -138,24 +215,12 @@
     }
 
     button {
-      @apply absolute right-0 bottom-0 flex size-11 cursor-pointer items-center justify-center rounded-2xl bg-ink bg-clip-content p-2 text-xl leading-none text-white;
-    }
-
-    &:first-child button {
-      @apply right-4 bottom-4 p-0 text-2xl;
+      @apply absolute top-1 right-1 flex size-9 items-center justify-center rounded-full bg-ink/80 text-xl leading-none text-white hover:bg-ink;
     }
   }
 
   .photo-picker {
-    @apply flex cursor-pointer flex-col items-center justify-center gap-1 bg-brand-soft font-bold text-brand focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand;
-
-    .photos &:first-child {
-      @apply bg-sun-soft text-2xl tracking-tight text-ink;
-    }
-
-    .photos &:not(:first-child) .photo-picker-text {
-      @apply sr-only;
-    }
+    @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 border-2 border-dashed border-line bg-surface p-2 text-center text-sm font-semibold text-brand focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand;
   }
 
   .htmx-indicator:not(.htmx-request) {
@@ -163,11 +228,10 @@
   }
 
   :disabled {
-    @apply cursor-wait opacity-60;
+    @apply cursor-not-allowed opacity-50;
   }
-}
 
-/* Nje ya layer ili ishinde leaflet.css: vitufe na jina la OpenStreetMap vikae juu ya sheet. */
-.leaflet-container .leaflet-bottom {
-  bottom: 2.25rem;
+  summary::-webkit-details-marker {
+    @apply hidden;
+  }
 }

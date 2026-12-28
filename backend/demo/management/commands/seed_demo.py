@@ -3,7 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
-from django.core.files import File
+from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -12,7 +12,7 @@ from django.utils import timezone
 from accounts.models import User
 from approval.services import approve
 from catalog.images import prepare_image
-from catalog.models import Category, Product
+from catalog.models import Category, Product, ProductImage
 from catalog.services import add_product
 from delivery.models import Address, DeliveryRate
 from demo import content
@@ -38,6 +38,7 @@ class Command(BaseCommand):
         people = {phone: self.person(phone, name, role) for phone, name, role in content.PEOPLE}
         if not Shop.objects.exists():
             self.fill(people)
+        self.update_products(people["0700000002"])
         restore_photos()
         self.stdout.write("Data ya maonyesho iko tayari.")
 
@@ -59,8 +60,7 @@ class Command(BaseCommand):
         for number, shop in enumerate(content.SHOPS):
             approve(new_shop(people, *shop, number), staff)
         new_shop(people, *content.WAITING_SHOP, len(content.SHOPS))
-        for product in content.PRODUCTS:
-            approve(new_product(*product), staff)
+        self.update_products(staff)
         new_product(*content.WAITING_PRODUCT)
 
         Address.objects.create(customer=customer, **content.ADDRESS)
@@ -69,6 +69,24 @@ class Command(BaseCommand):
         send(done)
         confirm_received(done, customer)
         send(buy(customer, "T-shirt ya pamba").shop_orders.get())
+
+    @transaction.atomic
+    def update_products(self, staff):
+        """Database ya maonyesho iliyopo nayo inafuata `content`."""
+        for product in content.PRODUCTS:
+            shop, _photos, _category, name, _description, _minimum, variants = product
+            existing = Product.objects.filter(shop__name=shop, name=name).first()
+            if not existing:
+                approve(new_product(*product), staff)
+                continue
+            for variant, (size, color, price, _stock) in zip(
+                existing.variants.order_by("pk"), variants, strict=False
+            ):
+                variant.size, variant.color, variant.price = size, color, price
+                variant.save()
+        retired = Product.objects.filter(name__in=content.RETIRED_PRODUCTS)
+        ProductImage.objects.filter(product__in=retired).delete()
+        retired.update(status=Product.Status.DRAFT)
 
 
 def new_shop(people, phone, name, type, region, latitude, longitude, number):
@@ -79,25 +97,28 @@ def new_shop(people, phone, name, type, region, latitude, longitude, number):
         region=region,
         latitude=latitude,
         longitude=longitude,
-        show_exact_location=bool(latitude),
+        show_exact_location=type == Shop.Type.RETAIL,
     )
     return submit_for_review(shop, national_id=f"{19900101000000000000 + number}")
 
 
-def new_product(shop, photo, category, name, description, minimum, variants):
-    with open(PHOTOS / f"{photo}.jpg", "rb") as file:
-        return add_product(
-            Shop.objects.get(name=shop),
-            photos=[File(file)],
-            category=Category.objects.get(name_en=category),
-            name=name,
-            description=description,
-            min_order_quantity=minimum,
-            variants=[
-                {"size": size, "color": color, "price": price, "stock": stock}
-                for size, color, price, stock in variants
-            ],
-        )
+def new_product(shop, photos, category, name, description, minimum, variants):
+    return add_product(
+        Shop.objects.get(name=shop),
+        photos=[read_photo(photo) for photo in photos],
+        category=Category.objects.get(name_en=category),
+        name=name,
+        description=description,
+        min_order_quantity=minimum,
+        variants=[
+            {"size": size, "color": color, "price": price, "stock": stock}
+            for size, color, price, stock in variants
+        ],
+    )
+
+
+def read_photo(name):
+    return ContentFile((PHOTOS / f"{name}.jpg").read_bytes(), name=f"{name}.jpg")
 
 
 def buy(customer, *names):
@@ -125,14 +146,13 @@ def send(part):
 
 def restore_photos():
     """Disk ya server ya maonyesho inafutwa ikizima; picha za mfano zinarudishwa hapa."""
-    for _shop, photo, _category, name, *_rest in [*content.PRODUCTS, content.WAITING_PRODUCT]:
-        product = Product.objects.filter(name=name).first()
-        image = product and product.images.first()
-        if not image or image.image.storage.exists(image.image.name):
+    for shop, photos, _category, name, *_rest in [*content.PRODUCTS, content.WAITING_PRODUCT]:
+        product = Product.objects.filter(shop__name=shop, name=name).first()
+        if not product:
             continue
-        with open(PHOTOS / f"{photo}.jpg", "rb") as file:
-            versions = prepare_image(File(file))
-        for field, version in zip(
-            (image.image, image.medium, image.thumbnail), versions, strict=True
-        ):
-            field.storage.save(field.name, version)
+        for image, photo in zip(product.images.all(), photos, strict=False):
+            if image.image.storage.exists(image.image.name):
+                continue
+            fields = (image.image, image.medium, image.thumbnail)
+            for field, version in zip(fields, prepare_image(read_photo(photo)), strict=True):
+                field.storage.save(field.name, version)

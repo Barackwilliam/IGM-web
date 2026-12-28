@@ -2,10 +2,5 @@
 {% load i18n %}
 
 {% block title %}{% translate "Shop location" %}{% endblock %}
-
-{% block over_map %}
-  {% url "sellers:home" as home_url %}
-  {% include "components/back.html" with url=home_url class="absolute top-4.5 left-4.5 z-20 bg-white" %}
-{% endblock %}
-
+{% block heading %}{% translate "Where is your shop?" %}{% endblock %}
 {% block save %}{% translate "Save location" %}{% endblock %}

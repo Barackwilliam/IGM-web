@@ -1,0 +1,12 @@
+{% load i18n photos %}
+<li class="card relative flex items-center gap-4 p-3.5 transition hover:border-brand hover:shadow-md" {% if shop.public_location %}data-shop="{{ shop.pk }}"{% endif %}>
+  <span class="thumb size-22">{% if shop.cover %}<img src="{{ shop.cover|photo_url }}" alt="" loading="lazy">{% endif %}</span>
+  <div class="flex min-w-0 grow flex-col gap-0.5">
+    <a href="{% url 'store:search' %}?shop={{ shop.pk }}" class="truncate text-ink after:absolute after:inset-0">{{ shop.name }}</a>
+    <p class="text-sm text-muted">{{ shop.get_type_display }}, {{ shop.get_region_display }}</p>
+    <p class="flex justify-between gap-3 text-sm text-muted">
+      <span>{% blocktranslate count n=shop.product_count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</span>
+      <span data-distance class="font-semibold text-brand"></span>
+    </p>
+  </div>
+</li>
