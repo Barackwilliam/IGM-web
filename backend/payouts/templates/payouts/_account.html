@@ -1,0 +1,19 @@
+{# Namba ya kupokelea pesa: inayotumika, na ombi la mwisho kama halijakubaliwa. #}
+{% load i18n %}
+{% url "payouts:account" as account_url %}
+<section class="card flex flex-col gap-3 p-5">
+  <div class="flex items-center gap-4">
+    <span class="flex size-11 flex-none items-center justify-center rounded-full bg-brand-soft text-brand">{% include "components/icon.html" with icon="card" %}</span>
+    <div class="min-w-0 grow">
+      <h2 class="text-base">{% if account %}{% translate "We send your money to" %}{% else %}{% translate "Where should we send your money?" %}{% endif %}</h2>
+      <p class="text-[15px] wrap-anywhere text-muted">{% if account %}{{ account }}, {{ account.holder_name }}{% elif new_account.status != "waiting" %}{% translate "Add your phone or bank account number. IGM checks it once." %}{% endif %}</p>
+    </div>
+    {% if account %}<a href="{{ account_url }}" class="link-button flex-none">{% translate "Change" %}</a>{% endif %}
+  </div>
+  {% if new_account.status == "waiting" %}
+    <p class="rounded-xl bg-wait-soft p-3.5 text-[15px] text-wait">{% blocktranslate %}IGM is checking {{ new_account }}. We will not send any money until this is done.{% endblocktranslate %}</p>
+  {% elif new_account.status == "rejected" %}
+    <p class="rounded-xl bg-danger-soft p-3.5 text-[15px] text-danger">{% blocktranslate with reason=new_account.reject_reason %}IGM did not accept {{ new_account }}. {{ reason }}{% endblocktranslate %}</p>
+  {% endif %}
+  {% if not account and new_account.status != "waiting" %}<a href="{{ account_url }}" class="button sm:w-auto sm:self-start">{% translate "Add a number" %}</a>{% endif %}
+</section>

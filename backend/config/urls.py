@@ -30,6 +30,7 @@ urlpatterns = [
     path("", include("orders.urls")),
     path("", include("payments.urls")),
     path("", include("ledger.urls")),
+    path("", include("payouts.urls")),
     path("", include("catalog.storefront_urls")),
     path("", include("sellers.urls")),
 ]

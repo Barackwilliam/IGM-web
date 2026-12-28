@@ -68,6 +68,8 @@ def home_page(request, shop):
         "steps_done": [True, shop.is_on_map, was_sent, has_products],
         "ai_available": bool(settings.GEMINI_API_KEY),
     }
+    if shop.status == Shop.Status.APPROVED:
+        context["needs_payout_account"] = not shop.payout_accounts.exists()
     if shop.status == Shop.Status.APPROVED and has_products:
         context |= _sales(shop)
     return render(request, "sellers/home.html", context)

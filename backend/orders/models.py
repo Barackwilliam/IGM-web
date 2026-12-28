@@ -151,6 +151,15 @@ class ShopOrder(models.Model):
     refunded = models.DecimalField(
         _("returned to the customer (TSh)"), max_digits=12, decimal_places=2, default=0
     )
+    # Payout iliyobeba pesa ya sehemu hii. Tupu = bado haijaandaliwa.
+    payout = models.ForeignKey(
+        "payouts.Payout",
+        on_delete=models.PROTECT,
+        null=True,
+        editable=False,
+        related_name="orders",
+        verbose_name=_("payout"),
+    )
     # Tupu = haijafutwa baada ya kulipiwa.
     cancel_reason = models.CharField(
         _("why was it cancelled?"), max_length=20, choices=CancelReason, blank=True

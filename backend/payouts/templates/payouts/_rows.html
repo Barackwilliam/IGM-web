@@ -1,0 +1,12 @@
+{% load i18n money %}
+<ul class="rows">
+  {% for payout in payouts %}
+    <li>
+      <a href="{% url 'payouts:payout' payout.pk %}" class="row">
+        <span class="min-w-0 grow"><span class="block font-semibold">{{ payout.sent_at|date:"j M Y" }}</span><span class="block truncate text-sm text-muted">{{ payout.transaction_number }}</span></span>
+        <span class="flex-none font-bold">{{ payout.amount|tsh }}</span>
+        {% include "components/icon.html" with icon="next" class="size-5 text-muted" %}
+      </a>
+    </li>
+  {% endfor %}
+</ul>

@@ -23,6 +23,8 @@ from orders.services import advance, confirm_received, place_order
 from orders.summary import summarize
 from payments.models import Payment
 from payments.services import check_payment, start_payment
+from payouts import services as payouts
+from payouts.accounts import approve_account, submit_account
 from sellers.models import Shop
 from sellers.services import open_shop, submit_for_review
 
@@ -69,6 +71,7 @@ class Command(BaseCommand):
         done = buy(customer, "Earphone za Bluetooth").shop_orders.get()
         send(done)
         confirm_received(done, customer)
+        pay(done.shop, staff, people["0700000001"])
         send(buy(customer, "T-shirt ya pamba").shop_orders.get())
         wrong = buy(customer, "Raba za kutembea").shop_orders.get()
         send(wrong)
@@ -141,6 +144,17 @@ def buy(customer, *names):
     payment.refresh_from_db()
     check_payment(payment)
     return order
+
+
+def pay(shop, staff, admin):
+    owner = shop.owner
+    account = submit_account(
+        shop, provider="mpesa", number=owner.phone, holder_name=owner.full_name
+    )
+    approve_account(account, admin)
+    for payout in payouts.prepare_payouts(staff):
+        payouts.approve(payout, admin)
+        payouts.mark_sent(payout, staff, "MFANO-0001")
 
 
 def send(part):

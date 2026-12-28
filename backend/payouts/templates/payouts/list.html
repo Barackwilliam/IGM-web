@@ -1,0 +1,15 @@
+{% extends "base_seller.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Paid to you" %}{% endblock %}
+{% block back %}{% url "ledger:shop" as money_url %}{% translate "Your money" as back %}{% include "components/back.html" with url=money_url label=back %}{% endblock %}
+{% block heading %}{% translate "Paid to you" %}{% endblock %}
+
+{% block content %}
+  {% if page.object_list %}
+    {% include "payouts/_rows.html" with payouts=page %}
+  {% else %}
+    <p class="empty bg-white text-muted">{% translate "Money we send you will appear here." %}</p>
+  {% endif %}
+  {% include "components/pages.html" with older=_("Next") newer=_("Previous") %}
+{% endblock %}

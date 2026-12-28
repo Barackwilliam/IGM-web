@@ -6,9 +6,13 @@
 
 {% block content %}
   <div class="grid gap-4 sm:grid-cols-2">
-    <section class="rounded-xl bg-brand p-5 text-white">
-      <h2 class="text-[15px] font-medium">{% translate "Ready to be paid to you" %}</h2>
-      <p class="mt-1 text-3xl font-extrabold tracking-tight">{{ ready|tsh }}</p>
+    <section class="on-brand rounded-2xl p-5">
+      <h2 class="relative text-[15px] font-medium">{% translate "Ready to be paid to you" %}</h2>
+      <p class="relative mt-1 text-3xl font-extrabold tracking-tight">{{ ready|tsh }}</p>
+      <p class="relative mt-1 text-sm text-white/85">
+        {% if sending %}{% blocktranslate with amount=sending.amount|tsh number=sending.account.number %}{{ amount }} is on its way to {{ number }}.{% endblocktranslate %}
+        {% elif ready and ready < minimum %}{% blocktranslate with amount=minimum|tsh %}We send it when it reaches {{ amount }}.{% endblocktranslate %}{% endif %}
+      </p>
     </section>
     <section class="card p-5">
       <h2 class="text-[15px] font-medium text-muted">{% translate "Held by IGM" %}</h2>
@@ -17,6 +21,13 @@
     </section>
   </div>
 
+  {% include "payouts/_account.html" %}
+
+  {% if payouts %}
+    <div class="mt-2 flex items-center justify-between"><h2>{% translate "Paid to you" %}</h2><a href="{% url 'payouts:list' %}" class="link-button">{% translate "See all" %}</a></div>
+    {% include "payouts/_rows.html" %}
+  {% endif %}
+
   <h2 class="mt-2">{% translate "Sales" %}</h2>
   {% if page.object_list %}
     <ul class="rows">
@@ -24,7 +35,7 @@
         <li>
           <a href="{% url 'orders:shop_order' part.order.number %}" class="row">
             <span class="grow"><span class="block font-semibold">{{ part.order.number }}</span><span class="text-sm text-muted">{{ part.order.paid_at|date:"j M, H:i" }}</span></span>
-            <span class="status {% if part.status == 'completed' %}status-good{% elif part.status == 'cancelled' %}status-bad{% else %}status-wait{% endif %} self-center">{% if part.status == "completed" %}{% translate "Yours" %}{% elif part.status == "cancelled" %}{% translate "Cancelled" %}{% else %}{% translate "Held" %}{% endif %}</span>
+            <span class="status {% if part.status == 'completed' %}status-good{% elif part.status == 'cancelled' %}status-bad{% else %}status-wait{% endif %} self-center">{% if part.payout.status == "sent" %}{% translate "Paid to you" %}{% elif part.status == "completed" %}{% translate "Yours" %}{% elif part.status == "cancelled" %}{% translate "Cancelled" %}{% else %}{% translate "Held" %}{% endif %}</span>
             <span class="w-28 flex-none text-right font-bold {% if part.status == 'cancelled' %}text-muted line-through{% endif %}">{{ part.shop_share|tsh }}</span>
           </a>
         </li>

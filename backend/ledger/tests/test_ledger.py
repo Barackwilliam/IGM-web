@@ -149,6 +149,6 @@ class PagesTests(LedgerTestCase):
         self.assertEqual(self.client.get(url).status_code, 302)  # mteja haingii
         self.client.force_login(self.staff)
         page = self.client.get(url, {"q": self.order.number})
-        self.assertEqual(page.context["from_customers"], 40000)
+        self.assertEqual(page.context["at_provider"], 40000)
         self.assertEqual(page.context["cl"].result_count, 4)
         self.assertEqual(self.client.get(reverse("admin:ledger_entry_add")).status_code, 403)

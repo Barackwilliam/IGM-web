@@ -26,10 +26,11 @@ class EntryAdmin(StaffAdmin):
 
     def changelist_view(self, request, extra_context=None):
         money = balances(Entry.objects.all())
-        from_customers = -money.pop(Account.CUSTOMER)
+        # Iliyotoka kwa wateja, ukitoa iliyoshatumwa kwa maduka.
+        at_provider = -money.pop(Account.CUSTOMER) - money.pop(Account.SHOP)
         context = {
             "balances": [(account.label, amount) for account, amount in money.items()],
-            "from_customers": from_customers,
+            "at_provider": at_provider,
         }
         return super().changelist_view(request, {**context, **(extra_context or {})})
 

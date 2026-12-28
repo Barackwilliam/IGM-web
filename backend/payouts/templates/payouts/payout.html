@@ -1,0 +1,22 @@
+{% extends "base_seller.html" %}
+{% load i18n money %}
+
+{% block title %}{{ payout.amount|tsh }}{% endblock %}
+{% block width %}max-w-2xl{% endblock %}
+{% block back %}{% url "ledger:shop" as money_url %}{% translate "Your money" as back %}{% include "components/back.html" with url=money_url label=back %}{% endblock %}
+{% block heading %}{{ payout.amount|tsh }}{% endblock %}
+{% block action %}<span class="status status-good">{{ payout.get_status_display }}</span>{% endblock %}
+
+{% block content %}
+  <dl class="card grid grid-cols-[auto_1fr] gap-x-6 gap-y-2.5 p-5 text-[15px]">
+    <dt class="text-muted">{% translate "Date" %}</dt><dd class="text-right">{{ payout.sent_at|date:"j M Y, H:i" }}</dd>
+    <dt class="text-muted">{% translate "Sent to" %}</dt><dd class="text-right wrap-anywhere">{{ payout.account }}, {{ payout.account.holder_name }}</dd>
+    <dt class="text-muted">{% translate "Transaction number" %}</dt><dd class="text-right font-semibold wrap-anywhere">{{ payout.transaction_number }}</dd>
+  </dl>
+  <h2>{% translate "Orders in this payment" %}</h2>
+  <ul class="rows">
+    {% for part in parts %}
+      <li><a href="{% url 'orders:shop_order' part.order.number %}" class="row"><span class="grow font-semibold">{{ part.order.number }}</span><span class="font-bold">{{ part.shop_share|tsh }}</span></a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}

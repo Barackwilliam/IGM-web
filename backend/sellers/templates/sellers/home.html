@@ -101,6 +101,14 @@
     </section>
   {% endif %}
 
+  {% if needs_payout_account %}
+    <a href="{% url 'payouts:account' %}" class="card row">
+      <span class="flex size-11 flex-none items-center justify-center rounded-full bg-sun">{% include "components/icon.html" with icon="money" %}</span>
+      <span class="grow"><span class="block font-semibold">{% translate "Where should we send your money?" %}</span><span class="text-sm text-muted">{% translate "Add your phone or bank account number. IGM checks it once." %}</span></span>
+      {% include "components/icon.html" with icon="next" class="size-5 text-muted" %}
+    </a>
+  {% endif %}
+
   {% if ai_available %}
     <a href="{% url 'catalog:add' %}" class="card row">
       <span class="flex size-11 flex-none items-center justify-center rounded-full bg-sun">{% include "components/icon.html" with icon="spark" %}</span>

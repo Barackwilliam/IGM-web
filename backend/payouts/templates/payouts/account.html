@@ -1,0 +1,21 @@
+{% extends "base_seller.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Where we send your money" %}{% endblock %}
+{% block width %}max-w-xl{% endblock %}
+{% block back %}{% url "ledger:shop" as money_url %}{% translate "Your money" as back %}{% include "components/back.html" with url=money_url label=back %}{% endblock %}
+{% block heading %}{% translate "Where we send your money" %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="group card flex flex-col gap-5 p-5">
+    {% csrf_token %}
+    {% include "components/form_errors.html" %}
+    {% include "components/field.html" with field=form.provider %}
+    <div class="hidden group-has-[option[value=bank]:checked]:block">{% include "components/field.html" with field=form.bank_name %}</div>
+    {% include "components/field.html" with field=form.number %}
+    {% include "components/field.html" with field=form.holder_name %}
+    {% include "components/field.html" with field=form.password %}
+    <p class="note text-muted">{% translate "IGM checks the number before it is used. The name should be yours or your shop's." %}</p>
+    <button class="button">{% translate "Send to IGM" %}</button>
+  </form>
+{% endblock %}

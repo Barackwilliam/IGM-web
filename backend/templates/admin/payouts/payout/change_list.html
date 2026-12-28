@@ -1,0 +1,26 @@
+{% extends "admin/change_list.html" %}
+{% load i18n money %}
+
+{% block content %}
+  <div class="module">
+    <table>
+      <caption>{% translate "Shops with money ready" %}</caption>
+      {% for shop, reason in owed %}
+        <tr>
+          <th scope="row">{{ shop.name }}</th>
+          <td style="text-align: right">{{ shop.owed|tsh }}</td>
+          <td>{{ reason|default:_("Can be paid now") }}</td>
+        </tr>
+      {% empty %}
+        <tr><td>{% translate "No shop has money ready." %}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% if can_pay %}
+    <form method="post" action="{% url 'admin:payouts_prepare' %}" style="margin-bottom: 24px">
+      {% csrf_token %}
+      <input type="submit" value="{% blocktranslate count n=can_pay with total=can_pay_total|tsh %}Prepare {{ n }} payout, {{ total }}{% plural %}Prepare {{ n }} payouts, {{ total }}{% endblocktranslate %}">
+    </form>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}

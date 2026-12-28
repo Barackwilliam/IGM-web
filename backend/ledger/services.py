@@ -45,6 +45,12 @@ def return_to_customer(refund):
     _move(Reason.REFUNDED, owed, Account.CUSTOMER, refund.amount, **source)
 
 
+def pay_shop(part):
+    """Payout imetumwa: pesa ya sehemu hii imefika kwa muuzaji."""
+    ready = balances(part.entries)[Account.READY]
+    _move(Reason.PAID_OUT, Account.READY, Account.SHOP, ready, shop_order=part)
+
+
 def balances(entries):
     """Kiasi kilichomo kwenye kila akaunti, kwa mistari uliyopewa."""
     sums = entries.aggregate(

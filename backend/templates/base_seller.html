@@ -11,7 +11,7 @@
       <a href="{% url 'sellers:home' %}" {% if here == "sellers:home" %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="home" %}{% translate "Overview" %}</a>
       <a href="{% url 'orders:shop_list' %}" {% if here == "orders:shop_list" or here == "orders:shop_order" %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="orders" %}{% translate "Orders" %}{% if new %}<span class="badge ml-auto">{{ new }}</span>{% endif %}</a>
       <a href="{% url 'catalog:list' %}" {% if "catalog:" in here %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="box" %}{% translate "Products" %}</a>
-      <a href="{% url 'ledger:shop' %}" {% if here == "ledger:shop" %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="money" %}{% translate "Money" %}</a>
+      <a href="{% url 'ledger:shop' %}" {% if here == "ledger:shop" or "payouts:" in here %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="money" %}{% translate "Money" %}</a>
       <a href="{% url 'sellers:location' %}" {% if here == "sellers:location" %}aria-current="page"{% endif %} class="side-link">{% include "components/icon.html" with icon="pin" %}{% translate "Shop location" %}</a>
     </nav>
     <div class="mt-auto flex flex-col gap-1 border-t border-line pt-3">
@@ -40,7 +40,7 @@
     <a href="{% url 'sellers:home' %}" {% if here == "sellers:home" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="home" %}{% translate "Overview" %}</a>
     <a href="{% url 'orders:shop_list' %}" {% if here == "orders:shop_list" or here == "orders:shop_order" %}aria-current="page"{% endif %}><span class="relative">{% include "components/icon.html" with icon="orders" %}{% if new %}<span class="badge absolute -top-1.5 -right-3">{{ new }}</span>{% endif %}</span>{% translate "Orders" %}</a>
     <a href="{% url 'catalog:list' %}" {% if "catalog:" in here %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="box" %}{% translate "Products" %}</a>
-    <a href="{% url 'ledger:shop' %}" {% if here == "ledger:shop" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="money" %}{% translate "Money" %}</a>
+    <a href="{% url 'ledger:shop' %}" {% if here == "ledger:shop" or "payouts:" in here %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="money" %}{% translate "Money" %}</a>
     <a href="{% url 'store:home' %}">{% include "components/icon.html" with icon="shop" %}{% translate "Market" %}</a>
   </nav>
 </div>

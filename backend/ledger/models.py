@@ -5,7 +5,7 @@ from audit.models import AppendOnlyModel
 
 
 class Account(models.TextChoices):
-    """Pesa iko wapi. CUSTOMER ni nje ya IGM; nyingine zote ziko kwa provider kwa sasa."""
+    """Pesa iko wapi. CUSTOMER na SHOP ni nje ya IGM; nyingine ziko kwa provider kwa sasa."""
 
     CUSTOMER = "customer", _("Customer")
     HELD = "held", _("Held until the customer confirms")
@@ -13,6 +13,7 @@ class Account(models.TextChoices):
     COMMISSION = "commission", _("IGM's commission")
     TO_REFUND = "to_refund", _("To return to customers")
     REVIEW = "review", _("Received, needs a decision")
+    SHOP = "shop", _("Paid to shops")
 
 
 class Entry(AppendOnlyModel):
@@ -27,6 +28,7 @@ class Entry(AppendOnlyModel):
         PROBLEM = "problem", _("Problem, owed to the customer")
         UNEXPECTED = "unexpected", _("Money the order did not need")
         REFUNDED = "refunded", _("Returned to the customer")
+        PAID_OUT = "paid_out", _("Sent to the shop")
 
     reason = models.CharField(_("reason"), max_length=20, choices=Reason)
     from_account = models.CharField(_("from"), max_length=20, choices=Account)
