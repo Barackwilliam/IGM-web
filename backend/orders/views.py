@@ -12,6 +12,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
+from accounts.decorators import phone_required
 from delivery.models import Address, DeliveryRate
 from refunds.models import Refund
 
@@ -35,7 +36,7 @@ SHOWN_ADDRESSES = 5
 
 @never_cache
 @require_http_methods(["GET", "HEAD", "POST"])
-@login_required
+@phone_required
 def checkout_page(request):
     cancel_expired_orders()  # stock ya wengine wasiolipa irudi kabla ya kuhesabu
     cart = open_cart(request)

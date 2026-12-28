@@ -7,7 +7,7 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import timezone
 
-from accounts.models import User
+from accounts.tests.people import verified_user
 from approval.services import approve
 from catalog.models import Product
 from catalog.tests.test_catalog import NIDA, CatalogTestCase
@@ -160,7 +160,7 @@ class CartTests(CatalogTestCase):
         self.assertContains(self.cart(), "Nothing here yet")
 
     def test_cart_survives_login(self):
-        customer = User.objects.create_user("0755000111", PASSWORD, full_name="Juma")
+        customer = verified_user("0755000111", PASSWORD, full_name="Juma")
         saved = Cart.objects.create(customer=customer)
         saved.items.create(variant=self.medium, quantity=1, seen_price=15000)
         for variant in (self.medium, self.medium, self.large):
@@ -174,7 +174,7 @@ class CartTests(CatalogTestCase):
         self.assertContains(self.cart(), "Nothing here yet")
 
     def test_old_guest_carts_are_deleted(self):
-        customer = User.objects.create_user("0755000111", full_name="Juma")
+        customer = verified_user("0755000111", full_name="Juma")
         old, recent = Cart.objects.create(), Cart.objects.create()
         kept = Cart.objects.create(customer=customer)
         long_ago = timezone.now() - timedelta(days=31)

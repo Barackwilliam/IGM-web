@@ -14,6 +14,7 @@ from django.views.decorators.http import require_http_methods
 from audit.services import record
 from config.forms import add_service_errors
 
+from . import limits
 from .forms import DetailsForm, LoginForm, PasswordForm, SignUpForm
 from .models import Role
 from .services import register
@@ -25,25 +26,26 @@ class LoginPage(LoginView):
     redirect_authenticated_user = True
 
     def get_default_redirect_url(self):
-        return _home_of(self.request.user)
+        return home_of(self.request.user)
 
 
 @require_http_methods(["GET", "HEAD", "POST"])
 def sign_up_page(request):
     """Account ya mteja. Muuzaji ana ukurasa wake: sellers.views.sign_up_page."""
-    next_url = _safe_next(request)
+    next_url = safe_next(request)
     if request.user.is_authenticated:
-        return redirect(next_url or _home_of(request.user))
+        return redirect(next_url or home_of(request.user))
 
     form = SignUpForm(request.POST or None)
     if form.is_valid():
         try:
+            limits.spend(limits.SIGN_UP, limits.network_of(request))
             customer = register(role=Role.CUSTOMER, **form.cleaned_data)
         except ValidationError as error:
             add_service_errors(form, error)
         else:
             login(request, customer)
-            return redirect(next_url or _home_of(customer))
+            return redirect(next_url or home_of(customer))
     return render(request, "accounts/sign_up.html", {"form": form, "next": next_url})
 
 
@@ -73,13 +75,13 @@ def account_page(request):
     return render(request, "accounts/account.html", context)
 
 
-def _home_of(user):
+def home_of(user):
     if user.is_staff:
         return reverse("admin:index")
     return reverse("sellers:home" if user.role == Role.SELLER else "store:home")
 
 
-def _safe_next(request):
+def safe_next(request):
     """Ukurasa wa kurudi baada ya kujisajili; wa tovuti nyingine unapuuzwa."""
     url = request.POST.get("next") or request.GET.get("next") or ""
     is_ours = url_has_allowed_host_and_scheme(

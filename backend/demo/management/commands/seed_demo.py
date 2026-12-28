@@ -49,6 +49,7 @@ class Command(BaseCommand):
         user = User.objects.filter(phone=f"+255{phone[1:]}").first()
         user = user or User.objects.create_user(phone, full_name=name, role=role)
         user.set_password(settings.DEMO_PASSWORD)
+        user.phone_verified_at = user.phone_verified_at or timezone.now()
         user.save()
         return user
 

@@ -4,6 +4,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
 from django.utils.translation import gettext as _
 
+from accounts.codes import require_verified_phone
 from accounts.models import Role
 from accounts.services import register
 from approval.services import submit
@@ -64,6 +65,7 @@ def set_location(shop, *, latitude, longitude, show_exact_location):
 
 @transaction.atomic
 def submit_for_review(shop, *, national_id, tin=""):
+    require_verified_phone(shop.owner)
     verification = SellerVerification.objects.filter(shop=shop).first()
     verification = verification or SellerVerification(shop=shop)
     verification.national_id = _digits(national_id)

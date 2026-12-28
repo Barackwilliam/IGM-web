@@ -1,0 +1,42 @@
+{% extends "base_auth.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Two-step login" %}{% endblock %}
+{% block heading %}{% if backup_codes %}{% translate "Save your backup codes" %}{% elif device.confirmed_at %}{% translate "Enter your code" %}{% else %}{% translate "Set up two-step login" %}{% endif %}{% endblock %}
+{% block intro %}
+  {% if backup_codes %}{% translate "Each code works once, if you lose your phone. We will not show them again." %}
+  {% elif device.confirmed_at %}{% translate "Open the authenticator app on your phone. A backup code works too." %}
+  {% else %}{% translate "IGM staff need a code from their phone as well as a password." %}{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if backup_codes %}
+    <ul class="card grid grid-cols-2 gap-x-6 gap-y-2 p-5 text-center font-semibold tabular-nums">
+      {% for code in backup_codes %}<li>{{ code|slice:":5" }} {{ code|slice:"5:" }}</li>{% endfor %}
+    </ul>
+    <a href="{{ next }}" class="button">{% translate "I have saved them" %}</a>
+  {% else %}
+    {% if qr %}
+      <ol class="flex list-decimal flex-col gap-2 pl-5">
+        <li>{% translate "Install Google Authenticator, or a similar app." %}</li>
+        <li>{% translate "In the app, scan this picture." %}</li>
+        <li>{% translate "Enter the code that the app shows." %}</li>
+      </ol>
+      <div class="card flex flex-col items-center gap-2 p-5">
+        <img src="{{ qr }}" alt="{% translate 'QR code for your app' %}" class="size-48">
+        <p class="text-center text-sm text-muted">{% translate "Cannot scan? Type this key into the app:" %}<br><span class="font-semibold wrap-anywhere text-ink">{{ secret }}</span></p>
+      </div>
+    {% endif %}
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "components/form_errors.html" %}
+      {% include "components/field.html" with field=form.code %}
+      <button class="button mt-1">{% translate "Continue" %}</button>
+    </form>
+    <form method="post" action="{% url 'logout' %}" class="flex justify-center">
+      {% csrf_token %}
+      <button class="link-button">{% translate "Log out" %}</button>
+    </form>
+  {% endif %}
+{% endblock %}

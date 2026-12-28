@@ -8,6 +8,8 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_safe
 
+from accounts import limits
+from accounts.decorators import phone_required
 from config.forms import add_service_errors
 from orders.models import ShopOrder
 from orders.sales import best_sellers, sales_since
@@ -28,6 +30,7 @@ def sign_up_page(request):
     form = SellerSignUpForm(request.POST or None)
     if form.is_valid():
         try:
+            limits.spend(limits.SIGN_UP, limits.network_of(request))
             seller = register_seller(**form.cleaned_data)
         except ValidationError as error:
             add_service_errors(form, error)
@@ -86,6 +89,7 @@ def location_page(request, shop):
 
 
 @form_page
+@phone_required
 @shop_required
 def verify_page(request, shop):
     if shop.status not in (Shop.Status.DRAFT, Shop.Status.REJECTED):

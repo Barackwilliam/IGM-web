@@ -44,6 +44,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "accounts.middleware.staff_two_step",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
@@ -118,6 +119,15 @@ MAP_ATTRIBUTION = env(
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
 }
+
+# Header yenye IP halisi ya mteja. Production inapitia proxy, kwa hiyo ina yake.
+CLIENT_IP_HEADER = "REMOTE_ADDR"
+
+# Staff na Admin wanahitaji code ya app baada ya password. Inazimwa dev na kwenye maonyesho tu.
+STAFF_TWO_STEP = True
+
+# Class ya kampuni ya SMS. Tupu = simu haziwezi kuthibitishwa, kwa hiyo hakuna anayeagiza.
+SMS_PROVIDER = ""
 
 # Class ya provider wa malipo. Tupu = malipo hayajafunguliwa.
 PAYMENT_PROVIDER = ""

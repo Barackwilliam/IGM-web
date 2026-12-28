@@ -63,7 +63,8 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 ## 📁 Muundo wa project
 ```
 backend/config/     # settings (base, dev, test, production), urls, healthz
-backend/accounts/   # custom User (simu + role), kujisajili (services.register), login kwa simu au email, admin, ukurasa wa akaunti (/account/)
+backend/accounts/   # custom User (simu + role), login kwa simu au email, akaunti; limits.py (vikomo vya majaribio), codes.py (code za SMS: kuthibitisha simu, password iliyosahaulika), two_step.py + middleware.py (hatua ya pili ya staff)
+backend/notifications/  # sms.py: mkataba wa kampuni ya SMS na ya majaribio
 backend/audit/      # AuditLog; tumia audit.services.record(). AppendOnlyModel = historia isiyobadilishwa
 backend/approval/   # mzunguko wa idhini unaotumiwa na duka na bidhaa: submit, approve, reject, ReviewAdmin; money_admin.py = ukurasa wa staff wa pesa inayotoka (refund na payout)
 backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muuzaji (/sell/, /shop/)
@@ -93,6 +94,8 @@ python manage.py migrate && python manage.py createsuperuser
 python manage.py load_categories    # mara moja tu, kwenye database mpya
 python manage.py clear_guest_carts  # iendeshwe kila siku production: inafuta cart za wageni za zaidi ya siku 30
 python manage.py cancel_expired_orders  # kila dakika 5 production: inafuta order zisizolipiwa na kurudisha stock
+python manage.py clear_login_records  # kila siku production: inafuta majaribio ya login na code za zamani
+python manage.py remove_two_step SIMU  # Admin aliyepoteza simu na code za akiba (wengine: action kwenye admin)
 python manage.py check_payments     # kila dakika production: inauliza provider malipo yanayosubiri
 python manage.py pretend_to_pay NAMBA_YA_ORDER   # dev tu: order inakuwa "Paid" bila pesa
 python manage.py runserver          # /admin/ na /healthz
@@ -121,13 +124,17 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Malipo na callbacks ni idempotent, kuzuia order au malipo mara mbili.
 - Malipo ya mteja yanashikiliwa hadi athibitishe kupokea bidhaa, kwa kila duka peke yake; ndipo muuzaji analipwa (sharti la IGM). Muuzaji kusema "delivered" hakuachilii pesa. Asipothibitisha: akumbushwe siku 3, kisha staff waamue; pesa haziachiliwi zenyewe.
 - Refund, payout, kubadili bank details na kusimamisha akaunti lazima ziidhinishwe na binadamu (AI haiamui).
-- MFA kwa staff, audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
+- Audit log kwa vitendo muhimu, dev/staging/production zimetenganishwa.
 - Mpangilio: backend + website, kisha Android ya mteja, iOS baadaye; kwa sababu app inategemea API na bidhaa zilizowekwa kupitia web.
 - Rejea ya kazi ni proposal na maelekezo ya mteja. Rasimu ya mkataba ya 19 Des 2026 ISITUMIKE, kwa sababu ilikuwa na makosa na imerekebishwa.
 - Django 5.2 LTS (sio 6.x), kwa sababu ina support hadi 2028.
 - Simu (+255...) ndiyo utambulisho mkuu wa user na email ni hiari, kwa sababu wateja wengi wanatumia simu.
 - Role moja kwa kila user; ADMIN pekee ndiye superuser (database inalazimisha). Akaunti zinazimwa, hazifutwi.
 - Usajili wa muuzaji ni mfupi (jina, simu, email, password), kwa sababu mchakato mrefu unawakimbiza; NIDA inaombwa anapoomba idhini ya duka.
+- Simu inathibitishwa kwa SMS mteja anapoagiza mara ya kwanza na muuzaji anapoomba idhini, sio wakati wa kujisajili, ili tusiwakimbize watu wala kulipia SMS za wasionunua. Namba mpya inaanza kutumika ikithibitishwa tu.
+- Login: makosa 5 kwa akaunti kutoka mtandao mmoja (20 kutoka popote) ndani ya dakika 15; kikomo cha mtandao ni kikubwa (50) kwa sababu mitandao ya simu inawapa wateja wengi IP moja. SMS: 5 kwa namba kwa siku.
+- Staff na Admin wanahitaji code ya app (TOTP) baada ya password, kila saa 12. Hawawezi kubadilisha password kwa SMS (namba inaweza kuibwa); Admin anawabadilishia. Siri ya TOTP inatokana na SECRET_KEY: ikibadilishwa, staff wote wanaanza upya (`remove_two_step`).
+- `SMS_PROVIDER` tupu (production) = hakuna simu inayothibitishwa, kwa hiyo hakuna anayeagiza. Dev na maonyesho: code inaonekana kwenye ukurasa, na `STAFF_TWO_STEP` imezimwa.
 - Muuzaji ana duka moja, la rejareja au jumla. Jumla = kiwango cha chini kwa kila bidhaa; quotations ni baadaye.
 - Anaandaa duka na bidhaa zikiwa zimefichwa wakati anasubiri idhini.
 - Bei na stock ziko kwenye variant (size/rangi); kila bidhaa ina angalau variant moja.
@@ -184,6 +191,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 Imekamilika:
 - Msingi wa Django: settings, User na roles, audit log, health check, tests, CI.
 - Muuzaji: kufungua account, duka, kuomba idhini, ukaguzi wa staff kwenye admin na kurasa zake: kujisajili, login, duka na pin, home, NIDA.
+- Usalama wa akaunti: vikomo vya majaribio, kuthibitisha na kubadilisha simu, "Forgot your password?", hatua ya pili ya staff na code za akiba.
 - Bidhaa: categories, variants, picha, ukaguzi wa staff, na kurasa za muuzaji: orodha (utafutaji na vichujio vya hali), kuongeza, bei na stock, picha, kubadilisha maelezo.
 - Mteja: mwanzo, utafutaji wenye vichujio, ukurasa wa bidhaa (zenye kufanana), maduka ya karibu kwenye ramani, na akaunti (taarifa, nywila, anwani).
 - Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
@@ -209,7 +217,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Supabase Storage kwa picha; za ushahidi ziwe bucket ya private (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha na Terms and Conditions (ikieleza pesa kushikiliwa, refund na return; mwanasheria azikague) (LAZIMA kabla ya online).
-6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
+6. Kuunganisha kampuni ya SMS (class moja kwenye `notifications/`), na siku ya kwanza Render kuthibitisha kuwa header ya CF-Connecting-IP inafika na haiwezi kughushiwa (`CLIENT_IP_HEADER`) (LAZIMA kabla ya online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
 9. Malipo, mpango umekubaliwa na William: kilichobaki ni gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.

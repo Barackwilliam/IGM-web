@@ -7,6 +7,7 @@ from django.urls import reverse
 from django.utils import translation
 
 from accounts.models import Role, User
+from accounts.tests.people import verified_user
 from approval.services import approve, reject
 from catalog.models import Category, Product
 from catalog.services import (
@@ -36,7 +37,7 @@ class CatalogTestCase(TestCase):
         self.shop = self.new_shop("0712345678", "Asha Fashion", "retail")
 
     def new_shop(self, phone, name, type):
-        owner = User.objects.create_user(phone, full_name="Asha", role=Role.SELLER)
+        owner = verified_user(phone, full_name="Asha", role=Role.SELLER)
         return open_shop(owner, name=name, type=type, region="mwanza")
 
     def approve_shop(self):

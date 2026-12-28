@@ -12,6 +12,7 @@
     {% include "components/form_errors.html" %}
     {% include "components/field.html" with field=form.username %}
     {% include "components/field.html" with field=form.password %}
+    <a href="{% url 'forgot_password' %}" class="-mt-1 self-end text-[15px]">{% translate "Forgot your password?" %}</a>
     <button class="button mt-1">{% translate "Log in" %}</button>
   </form>
   <a href="{% url 'sign_up' %}{% if next %}?next={{ next|urlencode }}{% endif %}" class="button button-soft -mt-2">{% translate "Create account" %}</a>

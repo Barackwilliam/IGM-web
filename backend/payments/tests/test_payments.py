@@ -9,6 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
+from accounts.tests.people import verified_user
 from orders.cart import add_to_cart
 from orders.models import Order
 from orders.services import cancel_expired_orders, cancel_unpaid
@@ -197,11 +198,11 @@ class SameMomentTests(TransactionTestCase):
     """Maombi mawili kwa wakati mmoja. Postgres tu: SQLite haina lock za mistari."""
 
     def setUp(self):
-        owner = User.objects.create_user("0712345678", full_name="Asha")
+        owner = verified_user("0712345678", full_name="Asha")
         shop = Shop.objects.create(owner=owner, name="Asha", region="mwanza", status="approved")
         self.order = Order.objects.create(
             number="ABCDEFG",
-            customer=User.objects.create_user("0755000111", full_name="Juma"),
+            customer=verified_user("0755000111", full_name="Juma"),
             total=18000,
             checkout_key=uuid.uuid4(),
             pay_before=timezone.now() + timedelta(minutes=15),

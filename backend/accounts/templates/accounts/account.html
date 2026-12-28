@@ -21,7 +21,9 @@
       {% include "components/field.html" with field=details.full_name %}
       {% translate "(optional)" as optional %}
       {% include "components/field.html" with field=details.email hint=optional %}
-      <p class="text-[15px]"><span class="block text-sm font-semibold">{% translate "Phone number" %}</span>{{ user.phone }}</p>
+      <p class="text-[15px]"><span class="block text-sm font-semibold">{% translate "Phone number" %}</span>{{ user.phone }}
+        <span class="mt-1 flex gap-4">{% if not user.phone_verified_at %}<a href="{% url 'verify_phone' %}">{% translate "Confirm this number" %}</a>{% endif %}<a href="{% url 'change_phone' %}">{% translate "Change it" %}</a></span>
+      </p>
       <button name="save" value="details" class="button">{% translate "Save" %}</button>
     </form>
 

@@ -2,6 +2,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from accounts.models import Role, User
+from accounts.tests.people import verify
 from approval.services import reject
 from sellers.models import Shop
 from sellers.services import open_shop, register_seller, submit_for_review
@@ -30,7 +31,7 @@ class PageTestCase(TestCase):
         return self.client.post(url, data) if data else self.client.get(url)
 
     def log_in_seller(self, with_shop=True):
-        self.seller = register_seller(**SIGN_UP)
+        self.seller = verify(register_seller(**SIGN_UP))
         self.client.force_login(self.seller)
         if with_shop:
             self.shop = open_shop(self.seller, name="Asha Fashion", type="retail", region="mwanza")
@@ -40,6 +41,10 @@ class SignUpPageTests(PageTestCase):
     def test_from_sign_up_to_sent_for_review(self):
         self.assertRedirects(self.go("sellers:sign_up", **SIGN_UP), reverse("sellers:open_shop"))
         self.assertRedirects(self.go("sellers:open_shop", **SHOP), reverse("sellers:home"))
+        self.assertRedirects(
+            self.go("sellers:verify"), f"{reverse('verify_phone')}?next={reverse('sellers:verify')}"
+        )
+        verify(User.objects.get())
         self.assertRedirects(self.go("sellers:verify", national_id=NIDA), reverse("sellers:home"))
 
         shop = Shop.objects.get()

@@ -100,6 +100,10 @@
     @apply bg-sun text-ink hover:bg-white hover:text-ink;
   }
 
+  .code {
+    @apply text-center text-xl font-semibold tracking-[0.3em];
+  }
+
   .search-input {
     @apply rounded-full border-transparent bg-surface pr-16 pl-5 focus:bg-white;
   }

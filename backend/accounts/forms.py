@@ -8,7 +8,11 @@ from django.contrib.auth.forms import (
 )
 from django.utils.translation import gettext_lazy as _
 
+from . import limits
+from .backends import find_user
 from .models import User
+from .phone import normalize_phone
+from .services import is_own_password
 
 
 class PhoneOrEmailMixin:
@@ -19,6 +23,26 @@ class PhoneOrEmailMixin:
         username.max_length = 254
         username.widget.attrs["maxlength"] = 254
         username.label = _("Phone or email")
+
+    def clean(self):
+        """Jaribio linahesabiwa kabla ya password kukaguliwa, na linafutwa akifanikiwa."""
+        typed = self.cleaned_data.get("username", "").strip().lower()
+        user = find_user(typed)
+        account = user.pk if user else typed
+        network = limits.network_of(self.request)
+        here = f"{account} {network}"
+        attempts = [
+            limits.spend(limits.LOGIN_FROM_NETWORK, network),
+            limits.spend(limits.LOGIN_FROM_HERE, here),
+            limits.spend(limits.LOGIN_TO_ACCOUNT, account),
+        ]
+        cleaned = super().clean()
+        if self.user_cache:
+            limits.forgive(limits.LOGIN_FROM_HERE, here)
+            for attempt in attempts:
+                if attempt and attempt.pk:
+                    attempt.delete()
+        return cleaned
 
 
 class StaffLoginForm(PhoneOrEmailMixin, AdminAuthenticationForm):
@@ -79,6 +103,61 @@ class PasswordForm(PasswordChangeForm):
         for field in self.fields.values():
             field.widget.attrs.pop("autofocus", None)
             field.widget.attrs["class"] = "input"
+
+    def clean_old_password(self):
+        password = self.cleaned_data["old_password"]
+        if not is_own_password(self.user, password):
+            raise forms.ValidationError(self.error_messages["password_incorrect"])
+        return password
+
+
+def _phone_field(label):
+    widget = SignUpForm.Meta.widgets["phone"]
+    return forms.CharField(label=label, max_length=20, widget=widget)
+
+
+class PhoneForm(forms.Form):
+    phone = _phone_field(_("Phone number"))
+
+    def clean_phone(self):
+        return normalize_phone(self.cleaned_data["phone"])
+
+
+class ChangePhoneForm(PhoneForm):
+    """Nywila inaombwa kwa sababu simu ndiyo inayorudisha account."""
+
+    phone = _phone_field(_("New phone number"))
+    password = forms.CharField(
+        label=_("Your password"),
+        widget=forms.PasswordInput({"class": "input", "autocomplete": "current-password"}),
+    )
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if not is_own_password(self.user, password):
+            raise forms.ValidationError(_("That is not your password."))
+        return password
+
+
+class CodeForm(forms.Form):
+    code = forms.CharField(
+        label=_("Code"),
+        max_length=12,
+        widget=forms.TextInput(
+            {"class": "input code", "inputmode": "numeric", "autocomplete": "one-time-code"}
+        ),
+    )
+
+
+class NewPasswordForm(CodeForm):
+    password = forms.CharField(
+        label=_("New password"),
+        widget=forms.PasswordInput({"class": "input", "autocomplete": "new-password"}),
+    )
 
 
 class UserCreateForm(AdminUserCreationForm):

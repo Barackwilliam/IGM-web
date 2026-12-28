@@ -1,6 +1,8 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from accounts.services import is_own_password
+
 from .models import PayoutAccount
 
 INPUT = {"class": "input"}
@@ -37,6 +39,6 @@ class AccountForm(forms.ModelForm):
 
     def clean_password(self):
         password = self.cleaned_data["password"]
-        if not self.owner.check_password(password):
+        if not is_own_password(self.owner, password):
             raise forms.ValidationError(_("That is not your password."))
         return password

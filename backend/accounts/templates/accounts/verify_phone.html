@@ -1,0 +1,30 @@
+{% extends "base_auth.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Confirm your phone" %}{% endblock %}
+{% block heading %}{% translate "Confirm your phone" %}{% endblock %}
+{% block intro %}
+  {% if waiting %}{% blocktranslate trimmed with phone=waiting.phone %}Enter the 6-digit code we sent to {{ phone }}.{% endblocktranslate %}
+  {% else %}{% blocktranslate trimmed with phone=user.phone %}We will send a code by SMS to {{ phone }}. You only do this once.{% endblocktranslate %}{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if waiting %}
+    {% include "accounts/_practice_code.html" %}
+    <form method="post" class="flex flex-col gap-4">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      {% include "components/form_errors.html" %}
+      {% include "components/field.html" with field=form.code %}
+      <button class="button mt-1">{% translate "Confirm" %}</button>
+    </form>
+  {% endif %}
+  <form method="post" class="flex flex-col">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button name="send" class="button {% if waiting %}button-soft -mt-2{% endif %}">{% if waiting %}{% translate "Send a new code" %}{% else %}{% translate "Send the code" %}{% endif %}</button>
+  </form>
+  <p class="text-center text-muted">
+    {% translate "Wrong number?" %} <a href="{% url 'change_phone' %}{% if next %}?next={{ next|urlencode }}{% endif %}">{% translate "Change it" %}</a>
+  </p>
+{% endblock %}

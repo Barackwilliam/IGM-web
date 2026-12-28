@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 05:00+0300\n"
+"POT-Creation-Date: 2026-12-28 05:09+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -17,110 +17,197 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/admin.py:25
+#: accounts/admin.py:27
 msgid "Personal info"
 msgstr "Taarifa binafsi"
 
-#: accounts/admin.py:26
+#: accounts/admin.py:28
 msgid "Permissions"
 msgstr "Ruhusa"
 
-#: accounts/admin.py:27
+#: accounts/admin.py:29
 msgid "Dates"
 msgstr "Tarehe"
+
+#: accounts/admin.py:60
+msgid "two-step login"
+msgstr "login ya hatua mbili"
+
+#: accounts/admin.py:64
+msgid "Remove two-step login (lost phone)"
+msgstr "Ondoa login ya hatua mbili (simu imepotea)"
+
+#: accounts/admin.py:68
+msgid "They will set it up again when they log in."
+msgstr "Wataiweka upya wakiingia."
 
 #: accounts/apps.py:7
 msgid "Accounts"
 msgstr "Akaunti"
 
-#: accounts/forms.py:21
-msgid "Phone or email"
-msgstr "Simu au email"
+#: accounts/codes.py:77
+msgid "Confirm your phone number first."
+msgstr "Thibitisha kwanza namba yako ya simu."
 
-#: accounts/forms.py:31
-msgid "Wrong phone, email or password."
-msgstr "Simu, email au nenosiri si sahihi."
-
-#: accounts/forms.py:45 accounts/forms.py:69
-msgid "Your name"
-msgstr "Jina lako"
-
-#: accounts/forms.py:46 accounts/templates/accounts/account.html:24
-#: orders/forms.py:30
-msgid "Phone number"
-msgstr "Namba ya simu"
-
-#: accounts/forms.py:47
-msgid "Password"
-msgstr "Nenosiri"
-
-#: accounts/forms.py:69 sellers/forms.py:15
-msgid "Email"
-msgstr "Email"
-
-#: accounts/models.py:12 ledger/models.py:10 orders/models.py:266
-msgid "Customer"
-msgstr "Mteja"
-
-#: accounts/models.py:13
-msgid "Seller"
-msgstr "Muuzaji"
-
-#: accounts/models.py:14
-msgid "IGM staff"
-msgstr "Staff wa IGM"
-
-#: accounts/models.py:15
-msgid "Administrator"
-msgstr "Msimamizi mkuu"
-
-#: accounts/models.py:39 sellers/admin.py:21
-msgid "phone"
-msgstr "simu"
-
-#: accounts/models.py:42
+#: accounts/codes.py:87 accounts/models.py:47
 msgid "This phone number is already in use."
 msgstr "Namba hii ya simu tayari inatumika."
 
-#: accounts/models.py:44 sellers/admin.py:25
+#: accounts/codes.py:101
+#, python-format
+msgid "%(code)s is your IGM code. Never share it, not even with IGM."
+msgstr "%(code)s ni code yako ya IGM. Usimpe mtu yeyote, hata IGM."
+
+#: accounts/codes.py:106
+msgid "We could not send the SMS. Try again later."
+msgstr "Hatukuweza kutuma SMS. Jaribu tena baadaye."
+
+#: accounts/codes.py:140
+msgid "This code is wrong or has expired."
+msgstr "Code hii si sahihi au muda wake umeisha."
+
+#: accounts/forms.py:25
+msgid "Phone or email"
+msgstr "Simu au email"
+
+#: accounts/forms.py:55
+msgid "Wrong phone, email or password."
+msgstr "Simu, email au nenosiri si sahihi."
+
+#: accounts/forms.py:69 accounts/forms.py:93
+msgid "Your name"
+msgstr "Jina lako"
+
+#: accounts/forms.py:70 accounts/forms.py:120
+#: accounts/templates/accounts/account.html:24 orders/forms.py:30
+msgid "Phone number"
+msgstr "Namba ya simu"
+
+#: accounts/forms.py:71
+msgid "Password"
+msgstr "Nenosiri"
+
+#: accounts/forms.py:93 sellers/forms.py:15
+msgid "Email"
+msgstr "Email"
+
+#: accounts/forms.py:129
+msgid "New phone number"
+msgstr "Namba mpya ya simu"
+
+#: accounts/forms.py:131 payouts/forms.py:15
+msgid "Your password"
+msgstr "Nywila yako"
+
+#: accounts/forms.py:142 payouts/forms.py:43
+msgid "That is not your password."
+msgstr "Hiyo si nywila yako."
+
+#: accounts/forms.py:148
+msgid "Code"
+msgstr "Code"
+
+#: accounts/forms.py:158
+msgid "New password"
+msgstr "Nywila mpya"
+
+#: accounts/limits.py:81
+msgid "Too many attempts. Try again tomorrow."
+msgstr "Umejaribu mara nyingi mno. Jaribu tena kesho."
+
+#: accounts/limits.py:84
+#, python-format
+msgid "Too many attempts. Wait %(minutes)d minute, then try again."
+msgid_plural "Too many attempts. Wait %(minutes)d minutes, then try again."
+msgstr[0] ""
+"Umejaribu mara nyingi mno. Subiri dakika %(minutes)d, kisha jaribu tena."
+msgstr[1] ""
+"Umejaribu mara nyingi mno. Subiri dakika %(minutes)d, kisha jaribu tena."
+
+#: accounts/models.py:17 ledger/models.py:10 orders/models.py:266
+msgid "Customer"
+msgstr "Mteja"
+
+#: accounts/models.py:18
+msgid "Seller"
+msgstr "Muuzaji"
+
+#: accounts/models.py:19
+msgid "IGM staff"
+msgstr "Staff wa IGM"
+
+#: accounts/models.py:20
+msgid "Administrator"
+msgstr "Msimamizi mkuu"
+
+#: accounts/models.py:44 sellers/admin.py:21
+msgid "phone"
+msgstr "simu"
+
+#: accounts/models.py:49 sellers/admin.py:25
 msgid "email"
 msgstr "email"
 
-#: accounts/models.py:45
+#: accounts/models.py:50
 msgid "full name"
 msgstr "jina kamili"
 
-#: accounts/models.py:46
+#: accounts/models.py:51
 msgid "role"
 msgstr "wadhifa"
 
-#: accounts/models.py:47
+#: accounts/models.py:52
 msgid "active"
 msgstr "hai"
 
-#: accounts/models.py:48
+#: accounts/models.py:53
 msgid "phone verified at"
 msgstr "simu ilithibitishwa"
 
-#: accounts/models.py:49
+#: accounts/models.py:54
 msgid "date joined"
 msgstr "alijiunga"
 
-#: accounts/models.py:58
+#: accounts/models.py:63
 msgid "user"
 msgstr "mtumiaji"
 
-#: accounts/models.py:59
+#: accounts/models.py:64
 msgid "users"
 msgstr "watumiaji"
 
-#: accounts/models.py:64
+#: accounts/models.py:69
 msgid "This email is already in use."
 msgstr "Email hii tayari inatumika."
+
+#: accounts/models.py:129
+msgid "Confirm phone"
+msgstr "Thibitisha simu"
+
+#: accounts/models.py:130
+msgid "Reset password"
+msgstr "Badilisha nywila"
 
 #: accounts/phone.py:19
 msgid "Enter a valid Tanzanian phone number, e.g. 0712 345 678."
 msgstr "Weka namba sahihi ya simu ya Tanzania, mfano 0712 345 678."
+
+#: accounts/security_views.py:53
+msgid "Your phone number is confirmed."
+msgstr "Namba yako ya simu imethibitishwa."
+
+#: accounts/security_views.py:109 accounts/views.py:68
+msgid "Your password was changed."
+msgstr "Nywila yako imebadilishwa."
+
+#: accounts/templates/accounts/_practice_code.html:2
+#, python-format
+msgid ""
+"Practice only, no SMS was sent. Your code is "
+"<strong>%(practice_code)s</strong>."
+msgstr ""
+"Ni majaribio tu, hakuna SMS iliyotumwa. Code yako ni "
+"<strong>%(practice_code)s</strong>."
 
 #: accounts/templates/accounts/account.html:4
 #: accounts/templates/accounts/account.html:9 templates/base_seller.html:27
@@ -130,6 +217,7 @@ msgid "Your account"
 msgstr "Akaunti yako"
 
 #: accounts/templates/accounts/account.html:12
+#: accounts/templates/accounts/two_step.html:39
 msgid "Log out"
 msgstr "Toka"
 
@@ -145,30 +233,39 @@ msgid "(optional)"
 msgstr "(si lazima)"
 
 #: accounts/templates/accounts/account.html:25
+msgid "Confirm this number"
+msgstr "Thibitisha namba hii"
+
+#: accounts/templates/accounts/account.html:25
+#: accounts/templates/accounts/verify_phone.html:28
+msgid "Change it"
+msgstr "Ibadilishe"
+
+#: accounts/templates/accounts/account.html:27
 #: catalog/templates/catalog/edit.html:15
 #: orders/templates/orders/_cart.html:36 orders/templates/orders/_line.html:28
 msgid "Save"
 msgstr "Hifadhi"
 
-#: accounts/templates/accounts/account.html:30
+#: accounts/templates/accounts/account.html:32
 msgid "Change your password"
 msgstr "Badilisha nywila yako"
 
-#: accounts/templates/accounts/account.html:34
+#: accounts/templates/accounts/account.html:36
 msgid "Change password"
 msgstr "Badilisha nywila"
 
-#: accounts/templates/accounts/account.html:40
+#: accounts/templates/accounts/account.html:42
 #: orders/templates/orders/checkout.html:12
 msgid "Your addresses"
 msgstr "Anwani zako"
 
-#: accounts/templates/accounts/account.html:48
+#: accounts/templates/accounts/account.html:50
 #: orders/templates/orders/checkout.html:21
 msgid "Remove this address"
 msgstr "Ondoa anwani hii"
 
-#: accounts/templates/accounts/account.html:48
+#: accounts/templates/accounts/account.html:50
 #: catalog/templates/catalog/_option_row.html:13
 #: catalog/templates/catalog/product.html:39
 #: catalog/templates/catalog/product.html:40
@@ -177,9 +274,47 @@ msgstr "Ondoa anwani hii"
 msgid "Remove"
 msgstr "Ondoa"
 
+#: accounts/templates/accounts/change_phone.html:4
+#: accounts/templates/accounts/change_phone.html:5
+msgid "Change your number"
+msgstr "Badilisha namba yako"
+
+#: accounts/templates/accounts/change_phone.html:6
+#, python-format
+msgid ""
+"We will send a code to the new number. Until you confirm it, you log in with"
+" %(phone)s."
+msgstr ""
+"Tutatuma code kwenye namba mpya. Hadi uithibitishe, utaingia kwa %(phone)s."
+
+#: accounts/templates/accounts/change_phone.html:15
+#: accounts/templates/accounts/forgot_password.html:13
+#: accounts/templates/accounts/verify_phone.html:25
+msgid "Send the code"
+msgstr "Tuma code"
+
+#: accounts/templates/accounts/change_phone.html:17
+msgid "Cancel"
+msgstr "Ghairi"
+
+#: accounts/templates/accounts/forgot_password.html:4
+#: accounts/templates/accounts/forgot_password.html:5
+#: accounts/templates/accounts/login.html:15
+msgid "Forgot your password?"
+msgstr "Umesahau nywila?"
+
+#: accounts/templates/accounts/forgot_password.html:6
+msgid ""
+"Enter the phone number of your account. We will send you a code by SMS."
+msgstr "Andika namba ya simu ya akaunti yako. Tutakutumia code kwa SMS."
+
+#: accounts/templates/accounts/forgot_password.html:15
+msgid "Back to log in"
+msgstr "Rudi kwenye kuingia"
+
 #: accounts/templates/accounts/login.html:4
 #: accounts/templates/accounts/login.html:5
-#: accounts/templates/accounts/login.html:15
+#: accounts/templates/accounts/login.html:16
 #: accounts/templates/accounts/sign_up.html:19
 #: sellers/templates/sellers/sign_up.html:21
 #: templates/components/top_links.html:15
@@ -190,20 +325,43 @@ msgstr "Ingia"
 msgid "Follow your orders, or manage your shop."
 msgstr "Fuatilia oda zako, au simamia duka lako."
 
-#: accounts/templates/accounts/login.html:17
+#: accounts/templates/accounts/login.html:18
 #: accounts/templates/accounts/sign_up.html:4
 #: accounts/templates/accounts/sign_up.html:16
 #: sellers/templates/sellers/sign_up.html:18
 msgid "Create account"
 msgstr "Fungua akaunti"
 
-#: accounts/templates/accounts/login.html:19
+#: accounts/templates/accounts/login.html:20
 msgid "Do you have a shop?"
 msgstr "Una duka?"
 
-#: accounts/templates/accounts/login.html:19
+#: accounts/templates/accounts/login.html:20
 msgid "Start selling"
 msgstr "Anza kuuza"
+
+#: accounts/templates/accounts/new_password.html:4
+#: accounts/templates/accounts/new_password.html:5
+msgid "Choose a new password"
+msgstr "Chagua nywila mpya"
+
+#: accounts/templates/accounts/new_password.html:6
+#, python-format
+msgid "If %(phone)s has an account, we sent it a 6-digit code."
+msgstr "Kama %(phone)s ina akaunti, tumeitumia code ya tarakimu 6."
+
+#: accounts/templates/accounts/new_password.html:15
+msgid "Save and log in"
+msgstr "Hifadhi na uingie"
+
+#: accounts/templates/accounts/new_password.html:18
+msgid "No code?"
+msgstr "Hujapata code?"
+
+#: accounts/templates/accounts/new_password.html:18
+#: payments/templates/payments/waiting.html:17
+msgid "Try again"
+msgstr "Jaribu tena"
 
 #: accounts/templates/accounts/sign_up.html:5
 msgid "Create your account"
@@ -218,14 +376,99 @@ msgstr "Agiza kutoka duka lolote na ufuatilie hadi mlangoni."
 msgid "Already have an account?"
 msgstr "Una akaunti tayari?"
 
-#: accounts/views.py:59 catalog/views.py:124 catalog/views.py:150
+#: accounts/templates/accounts/two_step.html:4
+msgid "Two-step login"
+msgstr "Login ya hatua mbili"
+
+#: accounts/templates/accounts/two_step.html:5
+msgid "Save your backup codes"
+msgstr "Hifadhi code zako za akiba"
+
+#: accounts/templates/accounts/two_step.html:5
+msgid "Enter your code"
+msgstr "Andika code yako"
+
+#: accounts/templates/accounts/two_step.html:5
+msgid "Set up two-step login"
+msgstr "Weka login ya hatua mbili"
+
+#: accounts/templates/accounts/two_step.html:7
+msgid ""
+"Each code works once, if you lose your phone. We will not show them again."
+msgstr ""
+"Kila code inatumika mara moja, ukipoteza simu yako. Hatutazionyesha tena."
+
+#: accounts/templates/accounts/two_step.html:8
+msgid "Open the authenticator app on your phone. A backup code works too."
+msgstr "Fungua app ya code kwenye simu yako. Code ya akiba pia inafanya kazi."
+
+#: accounts/templates/accounts/two_step.html:9
+msgid "IGM staff need a code from their phone as well as a password."
+msgstr "Wafanyakazi wa IGM wanahitaji code ya simu pamoja na nywila."
+
+#: accounts/templates/accounts/two_step.html:17
+msgid "I have saved them"
+msgstr "Nimezihifadhi"
+
+#: accounts/templates/accounts/two_step.html:21
+msgid "Install Google Authenticator, or a similar app."
+msgstr "Weka Google Authenticator, au app inayofanana nayo."
+
+#: accounts/templates/accounts/two_step.html:22
+msgid "In the app, scan this picture."
+msgstr "Kwenye app, piga picha alama hii."
+
+#: accounts/templates/accounts/two_step.html:23
+msgid "Enter the code that the app shows."
+msgstr "Andika code inayoonyeshwa na app."
+
+#: accounts/templates/accounts/two_step.html:26
+msgid "QR code for your app"
+msgstr "QR code ya app yako"
+
+#: accounts/templates/accounts/two_step.html:27
+msgid "Cannot scan? Type this key into the app:"
+msgstr "Haisomeki? Andika ufunguo huu kwenye app:"
+
+#: accounts/templates/accounts/two_step.html:35
+msgid "Continue"
+msgstr "Endelea"
+
+#: accounts/templates/accounts/verify_phone.html:4
+#: accounts/templates/accounts/verify_phone.html:5
+msgid "Confirm your phone"
+msgstr "Thibitisha simu yako"
+
+#: accounts/templates/accounts/verify_phone.html:7
+#, python-format
+msgid "Enter the 6-digit code we sent to %(phone)s."
+msgstr "Andika code ya tarakimu 6 tuliyotuma kwa %(phone)s."
+
+#: accounts/templates/accounts/verify_phone.html:8
+#, python-format
+msgid "We will send a code by SMS to %(phone)s. You only do this once."
+msgstr "Tutatuma code kwa SMS kwenye %(phone)s. Utafanya hivi mara moja tu."
+
+#: accounts/templates/accounts/verify_phone.html:19
+msgid "Confirm"
+msgstr "Thibitisha"
+
+#: accounts/templates/accounts/verify_phone.html:25
+msgid "Send a new code"
+msgstr "Tuma code mpya"
+
+#: accounts/templates/accounts/verify_phone.html:28
+msgid "Wrong number?"
+msgstr "Namba si sahihi?"
+
+#: accounts/two_step.py:130
+msgid "This code is wrong. Check the time on your phone."
+msgstr "Code hii si sahihi. Angalia saa ya simu yako."
+
+#: accounts/views.py:61 catalog/views.py:124 catalog/views.py:150
 #: catalog/views.py:185 catalog/views.py:198 catalog/views.py:211
 msgid "Saved."
 msgstr "Imehifadhiwa."
-
-#: accounts/views.py:66
-msgid "Your password was changed."
-msgstr "Nywila yako imebadilishwa."
 
 #: approval/admin.py:14 approval/money_admin.py:16 orders/admin.py:27
 msgid "Decision"
@@ -1041,7 +1284,7 @@ msgstr "Zote"
 msgid "Saved. You can send it to IGM when your shop is approved."
 msgstr "Imehifadhiwa. Utaweza kuituma kwa IGM duka lako likikubaliwa."
 
-#: config/urls.py:17 templates/components/top_links.html:9
+#: config/urls.py:24 templates/components/top_links.html:9
 msgid "Administration"
 msgstr "Usimamizi"
 
@@ -1658,7 +1901,7 @@ msgstr "Inahusu oda mpya tu."
 msgid "commission"
 msgstr "commission"
 
-#: orders/problems.py:30 orders/services.py:172
+#: orders/problems.py:30 orders/services.py:174
 msgid "This problem is already closed."
 msgstr "Tatizo hili limeshafungwa."
 
@@ -1666,35 +1909,35 @@ msgstr "Tatizo hili limeshafungwa."
 msgid "There are too many messages here. IGM will call you."
 msgstr "Ujumbe umekuwa mwingi hapa. IGM watakupigia."
 
-#: orders/problems.py:43 orders/services.py:241
+#: orders/problems.py:43 orders/services.py:243
 msgid "This order is not waiting for a decision."
 msgstr "Oda hii haisubiri uamuzi."
 
-#: orders/services.py:97
+#: orders/services.py:99
 msgid "This order can no longer be paid."
 msgstr "Oda hii haiwezi kulipiwa tena."
 
-#: orders/services.py:111
+#: orders/services.py:113
 msgid "This order was cancelled before it was paid."
 msgstr "Oda hii ilifutwa kabla ya kulipiwa."
 
-#: orders/services.py:134 orders/services.py:188
+#: orders/services.py:136 orders/services.py:190
 msgid "This order cannot move to that step."
 msgstr "Oda hii haiwezi kwenda kwenye hatua hiyo."
 
-#: orders/services.py:153
+#: orders/services.py:155
 msgid "IGM is already deciding on your refund."
 msgstr "IGM inaamua kuhusu kukurudishia pesa."
 
-#: orders/services.py:247
+#: orders/services.py:249
 msgid "Some products in your cart have changed."
 msgstr "Baadhi ya bidhaa kwenye kikapu chako zimebadilika."
 
-#: orders/services.py:249
+#: orders/services.py:251
 msgid "You cannot buy from your own shop."
 msgstr "Huwezi kununua kwenye duka lako mwenyewe."
 
-#: orders/services.py:251
+#: orders/services.py:253
 msgid "The total has changed. Check it, then order again."
 msgstr "Jumla imebadilika. Iangalie, kisha agiza tena."
 
@@ -2189,10 +2432,6 @@ msgstr "Tunasubiri jibu…"
 msgid "If you already entered your PIN, wait a little. Do not pay twice."
 msgstr "Kama umeshaweka PIN, subiri kidogo. Usilipe mara mbili."
 
-#: payments/templates/payments/waiting.html:17
-msgid "Try again"
-msgstr "Jaribu tena"
-
 #: payouts/accounts.py:48 payouts/admin.py:27
 msgid "Finish the payout of this shop first."
 msgstr "Malizia kwanza malipo ya duka hili."
@@ -2255,30 +2494,22 @@ msgstr[1] "Malipo %d yameidhinishwa."
 msgid "Payouts"
 msgstr "Malipo ya maduka"
 
-#: payouts/forms.py:13
-msgid "Your password"
-msgstr "Nywila yako"
-
-#: payouts/forms.py:21 payouts/templates/payouts/_account.html:8
+#: payouts/forms.py:23 payouts/templates/payouts/_account.html:8
 #: sellers/templates/sellers/home.html:107
 msgid "Where should we send your money?"
 msgstr "Tutume wapi pesa yako?"
 
-#: payouts/forms.py:22
+#: payouts/forms.py:24
 msgid "Bank name"
 msgstr "Jina la benki"
 
-#: payouts/forms.py:23
+#: payouts/forms.py:25
 msgid "Phone or account number"
 msgstr "Namba ya simu au ya akaunti"
 
-#: payouts/forms.py:24
+#: payouts/forms.py:26
 msgid "Name on the account"
 msgstr "Jina la akaunti"
-
-#: payouts/forms.py:41
-msgid "That is not your password."
-msgstr "Hiyo si nywila yako."
 
 #: payouts/models.py:14
 msgid "smallest payout (TSh)"
@@ -2585,7 +2816,7 @@ msgstr "uthibitisho wa muuzaji"
 msgid "seller verifications"
 msgstr "uthibitisho wa wauzaji"
 
-#: sellers/services.py:16
+#: sellers/services.py:17
 msgid "Enter your email address."
 msgstr "Weka email yako."
 

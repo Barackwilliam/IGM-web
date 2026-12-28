@@ -1,0 +1,18 @@
+{% extends "base_auth.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Change your number" %}{% endblock %}
+{% block heading %}{% translate "Change your number" %}{% endblock %}
+{% block intro %}{% blocktranslate trimmed with phone=user.phone %}We will send a code to the new number. Until you confirm it, you log in with {{ phone }}.{% endblocktranslate %}{% endblock %}
+
+{% block content %}
+  <form method="post" class="flex flex-col gap-4">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "components/form_errors.html" %}
+    {% include "components/field.html" with field=form.phone %}
+    {% include "components/field.html" with field=form.password %}
+    <button class="button mt-1">{% translate "Send the code" %}</button>
+  </form>
+  <a href="{% url 'account' %}" class="text-center">{% translate "Cancel" %}</a>
+{% endblock %}

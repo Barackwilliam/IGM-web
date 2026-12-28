@@ -5,8 +5,9 @@ from django.utils.translation import gettext_lazy as _
 
 from audit.services import record
 
+from . import two_step
 from .forms import UserCreateForm, UserEditForm
-from .models import Role, User
+from .models import Role, TwoStep, User
 
 SENSITIVE_FIELDS = {"role", "is_active", "phone", "email", "groups", "user_permissions"}
 
@@ -18,10 +19,11 @@ class UserAdmin(DjangoUserAdmin):
     ordering = ("-date_joined",)
     list_display = ("full_name", "phone", "email", "role", "is_active", "date_joined")
     list_filter = ("role", "is_active")
+    actions = ["remove_two_step"]
     search_fields = ("full_name", "phone", "email")
-    readonly_fields = ("last_login", "date_joined", "phone_verified_at")
+    readonly_fields = ("last_login", "date_joined", "phone_verified_at", "has_two_step")
     fieldsets = (
-        (None, {"fields": ("phone", "password")}),
+        (None, {"fields": ("phone", "password", "has_two_step")}),
         (_("Personal info"), {"fields": ("full_name", "email", "phone_verified_at")}),
         (_("Permissions"), {"fields": ("role", "is_active", "groups", "user_permissions")}),
         (_("Dates"), {"fields": ("last_login", "date_joined")}),
@@ -54,6 +56,21 @@ class UserAdmin(DjangoUserAdmin):
     # Akaunti hazifutwi: zinazimwa, ili historia ya orders na malipo ibaki.
     def has_delete_permission(self, request, obj=None):
         return False
+
+    @admin.display(description=_("two-step login"), boolean=True)
+    def has_two_step(self, user):
+        return TwoStep.objects.filter(user=user, confirmed_at__isnull=False).exists()
+
+    @admin.action(description=_("Remove two-step login (lost phone)"), permissions=["change"])
+    def remove_two_step(self, request, users):
+        for user in users.filter(two_step__isnull=False):
+            two_step.turn_off(user, actor=request.user, request=request)
+        self.message_user(request, _("They will set it up again when they log in."))
+
+    def save_model(self, request, user, form, change):
+        if change and "phone" in form.changed_data:
+            user.phone_verified_at = None  # namba mpya bado haijathibitishwa
+        super().save_model(request, user, form, change)
 
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)

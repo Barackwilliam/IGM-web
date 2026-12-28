@@ -1,3 +1,5 @@
+from config.ip import client_ip
+
 from .models import AuditLog
 
 
@@ -12,5 +14,5 @@ def record(actor, action, target, data=None, request=None):
         target_type=target._meta.label_lower,
         target_id=str(target.pk),
         data=data or {},
-        ip_address=request.META.get("REMOTE_ADDR") or None if request else None,
+        ip_address=client_ip(request) if request else None,
     )

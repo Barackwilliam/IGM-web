@@ -33,6 +33,9 @@ STORAGES["staticfiles"] = {
 
 # Render inamalizia TLS kwenye proxy yake na kuweka header hii.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+# Render iko nyuma ya Cloudflare, ambayo inaandika header hii upya. X-Forwarded-For haiaminiki:
+# mteja anaweza kuijaza mwenyewe.
+CLIENT_IP_HEADER = "HTTP_CF_CONNECTING_IP"
 SECURE_SSL_REDIRECT = True
 SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
 SECURE_HSTS_SECONDS = 60 * 60 * 24 * 30

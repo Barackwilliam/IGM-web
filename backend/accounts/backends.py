@@ -14,7 +14,7 @@ class PhoneOrEmailBackend(ModelBackend):
         if not identifier or password is None:
             return None
 
-        user = self._find(user_model, identifier.strip())
+        user = find_user(identifier)
         if user is None:
             # Muda uwe ule ule, ili mtu asijue kama akaunti ipo au haipo.
             user_model().set_password(password)
@@ -23,11 +23,12 @@ class PhoneOrEmailBackend(ModelBackend):
             return user
         return None
 
-    @staticmethod
-    def _find(user_model, identifier):
-        if "@" in identifier:
-            return user_model.objects.filter(email=identifier.lower()).first()
-        try:
-            return user_model.objects.filter(phone=normalize_phone(identifier)).first()
-        except ValidationError:
-            return None
+
+def find_user(identifier):
+    users, identifier = get_user_model().objects, identifier.strip()
+    if "@" in identifier:
+        return users.filter(email=identifier.lower()).first()
+    try:
+        return users.filter(phone=normalize_phone(identifier)).first()
+    except ValidationError:
+        return None

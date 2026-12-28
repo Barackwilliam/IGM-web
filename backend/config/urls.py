@@ -7,6 +7,13 @@ from django.utils.translation import gettext_lazy as _
 from django.views.i18n import set_language
 
 from accounts.forms import StaffLoginForm
+from accounts.security_views import (
+    change_phone_page,
+    forgot_password_page,
+    new_password_page,
+    two_step_page,
+    verify_phone_page,
+)
 from accounts.views import LoginPage, account_page, sign_up_page
 from assistant.views import suggest
 
@@ -24,6 +31,11 @@ urlpatterns = [
     path("login/", LoginPage.as_view(), name="login"),
     path("join/", sign_up_page, name="sign_up"),
     path("account/", account_page, name="account"),
+    path("account/phone/", verify_phone_page, name="verify_phone"),
+    path("account/phone/change/", change_phone_page, name="change_phone"),
+    path("forgot-password/", forgot_password_page, name="forgot_password"),
+    path("forgot-password/new/", new_password_page, name="new_password"),
+    path("two-step/", two_step_page, name="two_step"),
     path("logout/", LogoutView.as_view(), name="logout"),
     path("shop/products/suggest/", suggest, name="suggest"),
     path("shop/products/", include("catalog.urls")),

@@ -10,6 +10,7 @@ from django.db.models import F
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from accounts.codes import require_verified_phone
 from audit.services import record
 from catalog.models import Product, ProductVariant
 from ledger import services as ledger
@@ -43,6 +44,7 @@ MONEY_MOVES = {
 @transaction.atomic
 def place_order(customer, address, *, checkout_key, seen_total):
     """Cart inakuwa order, na stock inashikiliwa hadi muda wa kulipa uishe."""
+    require_verified_phone(customer)
     cart = Cart.objects.select_for_update().get(customer=customer)
     placed = Order.objects.filter(customer=customer, checkout_key=checkout_key).first()
     if placed:

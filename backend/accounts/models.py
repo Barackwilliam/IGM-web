@@ -3,9 +3,14 @@ from django.contrib.auth.models import PermissionsMixin
 from django.db import models
 from django.db.models.functions import Lower
 from django.utils import timezone
+from django.utils.crypto import get_random_string
 from django.utils.translation import gettext_lazy as _
 
 from .phone import PhoneField, normalize_phone
+
+
+def new_seed():
+    return get_random_string(40)
 
 
 class Role(models.TextChoices):
@@ -102,3 +107,58 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     def get_short_name(self):
         return self.full_name.split(" ")[0]
+
+
+class Attempt(models.Model):
+    """Jaribio moja la kitu chenye kikomo (limits.py). Key haionyeshi simu wala IP."""
+
+    key = models.CharField(max_length=64)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        indexes = [models.Index(fields=["key", "created_at"], name="attempt_key_idx")]
+
+    def __str__(self):
+        return self.key
+
+
+class PhoneCode(models.Model):
+    """Code iliyotumwa kwa SMS. Code yenyewe haihifadhiwi, hash yake tu."""
+
+    class Purpose(models.TextChoices):
+        VERIFY = "verify", _("Confirm phone")
+        RESET = "reset", _("Reset password")
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="phone_codes")
+    phone = PhoneField(max_length=16)
+    purpose = models.CharField(max_length=8, choices=Purpose)
+    code_hash = models.CharField(max_length=64)
+    tries = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(default=timezone.now)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.purpose} {self.phone}"
+
+
+class TwoStep(models.Model):
+    """App ya staff inayotoa code za login. Bila `confirmed_at` bado haijaunganishwa."""
+
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="two_step")
+    seed = models.CharField(max_length=64, default=new_seed)
+    last_step = models.BigIntegerField(default=0)
+    confirmed_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return str(self.user)
+
+
+class BackupCode(models.Model):
+    """Inatumika mara moja, staff akiwa hana simu yake."""
+
+    device = models.ForeignKey(TwoStep, on_delete=models.CASCADE, related_name="backup_codes")
+    code_hash = models.CharField(max_length=64)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return str(self.device)

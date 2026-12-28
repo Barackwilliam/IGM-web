@@ -12,6 +12,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from accounts.models import User
+from accounts.tests.people import verified_user
 from approval.services import approve
 from catalog.models import Category, Product, ProductVariant
 from catalog.services import set_price_and_stock
@@ -38,7 +39,7 @@ class OrderTestCase(CatalogTestCase):
         self.product = self.approved_product()
         self.medium, self.large = self.product.variants.all()  # 15,000 (5) na 18,000 (3)
         DeliveryRate.objects.create(region="mwanza", same_region=3000, other_region=12000)
-        self.customer = User.objects.create_user("0755000111", full_name="Juma")
+        self.customer = verified_user("0755000111", full_name="Juma")
         self.client.force_login(self.customer)
         self.cart = Cart.objects.create(customer=self.customer, region="mwanza")
 
@@ -221,7 +222,7 @@ class SameMomentTests(TransactionTestCase):
     """Wateja wawili kwa wakati mmoja. Postgres tu: SQLite haina lock za mistari."""
 
     def setUp(self):
-        owner = User.objects.create_user("0712345678", full_name="Asha")
+        owner = verified_user("0712345678", full_name="Asha")
         shop = Shop.objects.create(owner=owner, name="Asha", region="mwanza", status="approved")
         clothes = Category.objects.create(name_en="Clothes", name_sw="Nguo")
         product = Product.objects.create(
@@ -233,7 +234,7 @@ class SameMomentTests(TransactionTestCase):
         DeliveryRate.objects.create(region="mwanza", same_region=3000, other_region=12000)
 
     def customer(self, phone, variants):
-        customer = User.objects.create_user(phone, full_name="Juma")
+        customer = verified_user(phone, full_name="Juma")
         cart = Cart.objects.create(customer=customer, region="mwanza")
         for variant in variants:
             add_to_cart(cart, variant)

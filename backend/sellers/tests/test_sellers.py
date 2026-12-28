@@ -3,6 +3,7 @@ from django.test import TestCase
 from django.urls import reverse
 
 from accounts.models import Role, User
+from accounts.tests.people import verify
 from approval.services import approve, reject
 from audit.models import AuditLog
 from sellers.models import Shop
@@ -17,6 +18,7 @@ class SellerTestCase(TestCase):
         self.seller = register_seller(
             full_name="Asha Juma", phone="0712345678", email="asha@example.com", password=PASSWORD
         )
+        verify(self.seller)
         self.staff = User.objects.create_user("0700000002", full_name="Staff", role=Role.STAFF)
 
     def open_shop(self, owner=None, name="Asha Fashion"):
