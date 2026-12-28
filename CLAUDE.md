@@ -148,7 +148,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Ramani ni Leaflet + OpenStreetMap wakati wa kujenga, kwa sababu ni bure bila key; server yao ni ya matumizi madogo.
 - Pin ya duka si lazima, na inahifadhiwa tu ukikuza ramani hadi mtaa. Aliyechagua "area only": mteja (ukurasa au API) anapata `Shop.public_location` tu, iliyokadiriwa kwa karibu kilomita moja.
 - Vikomo vya AI: maombi 10 kwa siku kwa kila duka, na kikomo cha mwezi kwa mfumo mzima; yaliyoshindwa yanahesabiwa.
-- Muonekano: soko la kisasa, safi na jeupe; picha halisi tu (Pexels, leseni ya bure), kamwe michoro, kwa sababu William aliukataa muonekano wa khanga kuwa kama cartoon. Logo ni ngao ya IGM (`components/logo.html`), kamwe neno "IGM" peke yake; tai wa logo (`.on-brand`) ndiye pambo pekee kwenye maeneo ya bluu. Vitufe ni vya mviringo, vichwa vikubwa. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie, na ufanye kazi kwenye simu na kompyuta.
+- Muonekano: soko la kisasa, safi na jeupe; picha halisi tu (Pexels, leseni ya bure), kamwe michoro, kwa sababu William aliukataa muonekano wa khanga kuwa kama cartoon. Logo ni ngao ya IGM (`components/logo.html`), kamwe neno "IGM" peke yake; tai wa logo (`.on-brand`) ndiye pambo pekee kwenye maeneo ya bluu. Vitufe ni vya mviringo, vichwa vikubwa. Class za pamoja ziko `assets/app.css`; ukurasa mpya uzitumie, na ufanye kazi kwenye simu na kompyuta. Kila ukurasa mkuu uwe na eneo la bluu (`.on-brand`) au picha juu, picha za bidhaa kwenye orodha, na kadi nyeupe juu ya `bg-surface`; masanduku matupu yenye mistari yamekataliwa na William.
 - Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo kwanza, kubwa inafuata; browser inapakua ukurasa kabla hujabonyeza (speculation rules, kurasa za soko tu); Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
 - Mteja anatazama na kutafuta bila kuingia. Umbali hadi kwenye maduka unahesabiwa kwenye browser yake; mahali alipo hapatumwi kwetu.
 - Bei ya delivery ni mbili kwa kila mkoa (kutoka duka la mkoa huohuo, na la mkoa mwingine), inatozwa mara moja kwa kila duka. Staff wanaiweka kwenye admin; mkoa usio na bei haupelekewi.
@@ -196,7 +196,7 @@ Imekamilika:
 - Mteja: mwanzo, utafutaji wenye vichujio, ukurasa wa bidhaa (zenye kufanana), maduka ya karibu kwenye ramani, na akaunti (taarifa, nywila, anwani).
 - Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
 - Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff. Daftari la pesa: muuzaji anaona zilizoshikiliwa na zilizo tayari, staff wanaona pesa yote iko wapi.
-- Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu. Dashibodi: mauzo ya siku 30, zinazouzika zaidi, zilizoisha.
+- Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu. Dashibodi: mauzo ya siku 30, grafu ya siku 14, zinazouzika zaidi, zilizoisha.
 - Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo kwa picha na kuandikiana na duka, au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
 - Refund: maombi, idhini ya Admin, kutuma, na mteja kuona namba ya muamala. Kutuma pesa kwenyewe kunafanywa na staff nje ya mfumo hadi gateway ije.
 - Payout: namba ya muuzaji na idhini yake, kuandaa, kuidhinisha (nyingi kwa pamoja), kutuma; muuzaji anaona malipo na orders zake.
@@ -204,7 +204,7 @@ Imekamilika:
 
 Inaendelea:
 - Maonyesho yanahamia akaunti mpya ya Render na Supabase ya William (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
-- Muonekano mpya (logo, picha halisi) uko kwenye kurasa zote; William na IGM bado hawajauidhinisha. Logo ni SVG iliyochorwa upya kutoka picha ya William; IGM wakiwa na file asili (AI/SVG), ibadilishwe. Kurasa za staff ni Django admin yenye rangi na logo ya IGM.
+- Muonekano mpya uko kwenye kurasa zote, pamoja na za kuingia, akaunti, orders, muuzaji na staff; William na IGM bado hawajauidhinisha. Logo ni SVG iliyochorwa upya kutoka picha ya William; IGM wakiwa na file asili (AI/SVG), ibadilishwe. Kurasa za staff ni Django admin iliyovalishwa `static/css/admin.css` na `templates/admin/`.
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha (za bidhaa na za ushahidi) kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.

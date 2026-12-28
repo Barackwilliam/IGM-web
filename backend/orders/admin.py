@@ -71,7 +71,7 @@ class AttentionFilter(admin.SimpleListFilter):
 @admin.register(ShopOrder)
 class ShopOrderAdmin(StaffAdmin):
     form = DecisionForm
-    list_display = ["order", "shop", "customer", "status", "status_since"]
+    list_display = ["order", "shop", "customer", "status_badge", "status_since"]
     list_filter = [AttentionFilter, "status", "order__region"]
     list_select_related = ["order__customer", "shop"]
     search_fields = ["order__number", "order__phone", "order__customer__phone", "shop__name"]

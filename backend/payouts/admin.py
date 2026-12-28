@@ -32,7 +32,7 @@ class AccountDecisionForm(DecisionForm):
 class PayoutAccountAdmin(MoneyAdmin):
     """Admin analinganisha jina la akaunti na la mwenye duka, kisha anaidhinisha."""
 
-    list_display = ["shop", "provider", "number", "holder_name", "status", "created_at"]
+    list_display = ["shop", "provider", "number", "holder_name", "status_badge", "created_at"]
     list_filter = ["status", "provider"]
     list_select_related = ["shop"]
     search_fields = ["shop__name", "number", "holder_name"]
@@ -91,13 +91,13 @@ class PayoutSentForm(SentForm):
 
 @admin.register(Payout)
 class PayoutAdmin(MoneyAdmin):
-    list_display = ["shop", "amount", "account", "status", "created_at", "sent_at"]
+    list_display = ["shop", "money", "account", "status_badge", "created_at", "sent_at"]
     list_filter = ["status", "created_at"]
     list_select_related = ["shop", "account"]
     search_fields = ["shop__name", "account__number", "transaction_number"]
     actions = ["approve_selected"]
     details = [
-        "shop", "amount", "account", "holder", "order_list", "status", "prepared_by",
+        "shop", "money", "account", "holder", "order_list", "status", "prepared_by",
         "created_at", "decided_by", "decided_at",
     ]  # fmt: skip
     sent_form = PayoutSentForm

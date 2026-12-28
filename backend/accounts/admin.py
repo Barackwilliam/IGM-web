@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
+from django.contrib.auth.models import Group
 from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
@@ -10,6 +11,9 @@ from .forms import UserCreateForm, UserEditForm
 from .models import Role, TwoStep, User
 
 SENSITIVE_FIELDS = {"role", "is_active", "phone", "email", "groups", "user_permissions"}
+
+
+admin.site.unregister(Group)  # ruhusa zinatokana na role
 
 
 @admin.register(User)
@@ -25,7 +29,7 @@ class UserAdmin(DjangoUserAdmin):
     fieldsets = (
         (None, {"fields": ("phone", "password", "has_two_step")}),
         (_("Personal info"), {"fields": ("full_name", "email", "phone_verified_at")}),
-        (_("Permissions"), {"fields": ("role", "is_active", "groups", "user_permissions")}),
+        (_("Permissions"), {"fields": ("role", "is_active")}),
         (_("Dates"), {"fields": ("last_login", "date_joined")}),
     )
     add_fieldsets = (

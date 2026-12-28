@@ -65,6 +65,9 @@ class CartTests(CatalogTestCase):
         self.assertEqual(self.quantities(), {self.medium.pk: 2, self.large.pk: 1})
         self.assertEqual(self.summary().products, 48000)
 
+    def test_empty_cart_suggests_products(self):
+        self.assertContains(self.client.get(reverse("orders:cart")), self.product.name)
+
     def test_adding_without_javascript_opens_the_cart(self):
         response = self.client.post(reverse("orders:add"), {"option": self.medium.pk})
         self.assertRedirects(response, reverse("orders:cart"))

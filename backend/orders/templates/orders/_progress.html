@@ -2,10 +2,15 @@
 {% load i18n %}
 {% if part.status != "awaiting_payment" %}
   <details>
-    <summary class="flex min-h-11 flex-col justify-center gap-2 text-sm">
+    <summary class="flex min-h-11 flex-col justify-center gap-3 text-sm">
       {% if part.progress %}
-        <span aria-hidden="true" class="flex gap-1.5">
-          {% for done in part.progress %}<span class="h-1.5 flex-1 rounded-full {% if done %}bg-brand{% else %}bg-line{% endif %}"></span>{% endfor %}
+        <span aria-hidden="true" class="flex items-center">
+          {% for done in part.progress %}
+            {% if not forloop.first %}<span class="h-1 grow {% if done %}bg-brand{% else %}bg-line{% endif %}"></span>{% endif %}
+            <span class="flex size-9 flex-none items-center justify-center rounded-full {% if done %}bg-brand text-white{% else %}bg-surface text-muted ring-1 ring-line ring-inset{% endif %}">
+              {% cycle "money" "shop" "box" "truck" "home" "check" as step_icon silent %}{% include "components/icon.html" with icon=step_icon class="size-4.5" %}
+            </span>
+          {% endfor %}
         </span>
       {% endif %}
       <span class="flex justify-between"><span class="text-muted">{{ part.status_since|date:"j M, H:i" }}</span><span class="font-semibold text-brand hover:underline">{% translate "All steps" %}</span></span>

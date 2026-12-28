@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n money static %}
 
+{% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Check your phone" %}{% endblock %}
 {% block head %}<noscript><meta http-equiv="refresh" content="5"></noscript>{% endblock %}
 {% block width %}max-w-lg{% endblock %}
@@ -8,7 +9,7 @@
 <div id="waiting" class="card my-auto flex flex-col items-center gap-4 p-7 text-center"
      hx-get="{% url 'payments:waiting' payment.order.number payment.reference %}"
      hx-trigger="every 4s" hx-select="#waiting" hx-swap="outerHTML">
-  <span class="flex size-16 items-center justify-center rounded-full bg-brand-soft text-brand">{% include "components/icon.html" with icon="phone" class="size-8" %}</span>
+  <span class="relative m-8 flex size-24 items-center justify-center rounded-full bg-brand text-white"><span aria-hidden="true" class="absolute inset-0 rounded-full bg-brand/40 motion-safe:animate-ping"></span>{% include "components/icon.html" with icon="phone" class="relative size-11" %}</span>
   <h1>{% translate "Check your phone" %}</h1>
   <p class="text-[17px]">{% blocktranslate with amount=payment.amount|tsh phone=payment.phone %}We sent a request for <strong>{{ amount }}</strong> to {{ phone }}. Enter your PIN on that phone.{% endblocktranslate %}</p>
   <p role="status" class="status status-wait self-center">{% if is_slow %}{% translate "We still have no answer." %}{% else %}{% translate "Waiting for the answer…" %}{% endif %}</p>

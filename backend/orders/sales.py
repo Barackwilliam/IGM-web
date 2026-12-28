@@ -1,6 +1,12 @@
 """Takwimu za mauzo ya duka moja: zilizolipiwa, bila zilizofutwa."""
 
-from django.db.models import F, Sum
+from datetime import timedelta
+
+from django.db.models import F, Max, Sum
+from django.db.models.functions import TruncDate
+from django.utils import timezone
+
+from catalog.models import Product
 
 from .models import OrderItem, ShopOrder
 
@@ -17,8 +23,31 @@ def sales_since(shop, since):
 
 def best_sellers(shop, since):
     products = _sold(shop, since).values("product_name")
-    products = products.annotate(sold=Sum("quantity"), amount=Sum(_AMOUNT))
-    return products.order_by("-amount", "product_name")[:BEST_SELLERS]
+    products = products.annotate(
+        sold=Sum("quantity"), amount=Sum(_AMOUNT), product_id=Max("variant__product")
+    )
+    products = list(products.order_by("-amount", "product_name")[:BEST_SELLERS])
+    known = Product.objects.prefetch_related("images").in_bulk(
+        [product["product_id"] for product in products if product["product_id"]]
+    )
+    for product in products:
+        product["product"] = known.get(product["product_id"])
+    return products
+
+
+def daily_sales(shop, days):
+    """Mauzo ya kila siku kwa ajili ya grafu; `height` ni asilimia ya siku iliyouza zaidi."""
+    today = timezone.localdate()
+    dates = [today - timedelta(days=days - 1 - number) for number in range(days)]
+    sold = _sold(shop, timezone.now() - timedelta(days=days))
+    sold = sold.annotate(day=TruncDate("shop_order__order__paid_at")).values("day")
+    amounts = {row["day"]: row["amount"] for row in sold.annotate(amount=Sum(_AMOUNT))}
+    best = max(amounts.values(), default=0) or 1
+    chart = []
+    for day in dates:
+        amount = amounts.get(day, 0)
+        chart.append({"day": day, "amount": amount, "height": round(100 * amount / best)})
+    return chart
 
 
 _AMOUNT = F("quantity") * F("unit_price")

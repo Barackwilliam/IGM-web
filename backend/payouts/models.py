@@ -159,4 +159,4 @@ class Payout(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.shop}: {self.amount}"
+        return f"{self.shop}: TSh {self.amount:,.0f}"

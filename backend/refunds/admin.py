@@ -11,13 +11,13 @@ from .models import Refund
 
 @admin.register(Refund)
 class RefundAdmin(MoneyAdmin):
-    list_display = ["source", "kind", "amount", "phone", "status", "created_at"]
+    list_display = ["source", "kind", "money", "phone", "status_badge", "created_at"]
     list_filter = ["status", "kind", "created_at"]
     list_select_related = ["shop_order__order", "shop_order__shop", "payment"]
     search_fields = ["shop_order__order__number", "payment__reference", "phone"]
     search_fields += ["transaction_number"]
     details = [
-        "source_link", "kind", "amount", "phone", "note", "status", "prepared_by", "created_at",
+        "source_link", "kind", "money", "phone", "note", "status", "prepared_by", "created_at",
         "decided_by", "decided_at",
     ]  # fmt: skip
 

@@ -92,7 +92,7 @@ class Refund(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.source}: {self.amount}"
+        return f"{self.source}: TSh {self.amount:,.0f}"
 
     @property
     def source(self):

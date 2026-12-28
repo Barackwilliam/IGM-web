@@ -2,7 +2,7 @@
 <ul class="flex flex-col gap-4">
   {% for item in part.items.all %}
     <li class="flex items-center gap-4">
-      <span class="thumb">{% with cover=item.variant.product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="">{% endif %}{% endwith %}</span>
+      {% include "orders/_thumb.html" %}
       <span class="min-w-0 grow">
         <span class="block font-medium wrap-anywhere">{{ item.product_name }}{% if item.option %}, {{ item.option }}{% endif %}</span>
         <span class="text-sm text-muted">{{ item.quantity }} &times; {{ item.unit_price|tsh }}</span>

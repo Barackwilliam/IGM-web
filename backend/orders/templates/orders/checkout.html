@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static money %}
 
+{% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Order" %}{% endblock %}
 {% block width %}max-w-6xl{% endblock %}
 {% block back %}{% url "orders:cart" as cart_url %}{% translate "Back to cart" as back %}{% include "components/back.html" with url=cart_url label=back %}{% endblock %}

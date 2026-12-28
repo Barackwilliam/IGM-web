@@ -48,7 +48,7 @@ class ImageInline(ReadOnlyInline):
 
 @admin.register(Product)
 class ProductAdmin(ReviewAdmin):
-    list_display = ["name", "shop", "category", "status", "submitted_at"]
+    list_display = ["name", "shop", "category", "status_badge", "submitted_at"]
     list_filter = ["status", "shop__type"]
     search_fields = ["name", "shop__name"]
     list_select_related = ["shop", "category__parent"]

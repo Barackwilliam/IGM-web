@@ -12,7 +12,7 @@ from accounts import limits
 from accounts.decorators import phone_required
 from config.forms import add_service_errors
 from orders.models import ShopOrder
-from orders.sales import best_sellers, sales_since
+from orders.sales import best_sellers, daily_sales, sales_since
 
 from .decorators import form_page, shop_required
 from .forms import LocationForm, SellerSignUpForm, ShopForm, VerificationForm
@@ -20,6 +20,7 @@ from .models import Shop
 from .services import open_shop, register_seller, set_location, submit_for_review
 
 SALES_DAYS = 30
+CHART_DAYS = 14
 
 
 @form_page
@@ -111,14 +112,16 @@ def _sales(shop):
     live = shop.products.filter(status=Shop.Status.APPROVED).for_cards()
     paid = shop.orders.filter(order__paid_at__isnull=False).select_related("order")
     to_do = [ShopOrder.Status.PAID, ShopOrder.Status.ACCEPTED, ShopOrder.Status.PACKED]
+    latest = paid.prefetch_related("items__variant__product__images")
     return {
         "days": SALES_DAYS,
         "sales": sales_since(shop, since),
         "best_sellers": best_sellers(shop, since),
+        "chart": daily_sales(shop, CHART_DAYS),
         "to_do": paid.filter(status__in=to_do).count(),
         "live": live.count(),
         "sold_out": live.filter(in_stock=False).count(),
-        "latest": paid.prefetch_related("items").order_by("-order__paid_at", "-pk")[:4],
+        "latest": latest.order_by("-order__paid_at", "-pk")[:4],
     }
 
 

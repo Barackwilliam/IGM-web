@@ -1,18 +1,21 @@
 {% extends "admin/index.html" %}
 {% load i18n staff %}
 
+{% block content_title %}<h1>{% blocktranslate with name=user.get_short_name %}Hello, {{ name }}{% endblocktranslate %}</h1>{% endblock %}
 {% block content %}
   {% waiting_for_staff as waiting %}
-  <div class="module">
-    <table style="width: 100%">
-      <caption>{% translate "Waiting for you" %}</caption>
-      {% for label, count, url in waiting %}
-        <tr>
-          <th scope="row"><a href="{{ url }}">{{ label }}</a></th>
-          <td style="text-align: right">{% if count %}<strong>{{ count }}</strong>{% else %}0{% endif %}</td>
-        </tr>
+  <section class="waiting">
+    <h2>{% translate "Waiting for you" %}</h2>
+    <ul class="tiles">
+      {% for icon, label, count, url in waiting %}
+        <li><a href="{{ url }}" class="tile {% if count %}has-work{% endif %}">
+          <span class="tile-icon">{% include "components/icon.html" with icon=icon class="icon" %}</span>
+          <span class="tile-count">{{ count }}</span>
+          <span class="tile-label">{{ label }}</span>
+        </a></li>
       {% endfor %}
-    </table>
-  </div>
+    </ul>
+  </section>
+  <h2 class="all-pages">{% translate "All pages" %}</h2>
   {{ block.super }}
 {% endblock %}

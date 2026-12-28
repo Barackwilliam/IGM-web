@@ -9,7 +9,7 @@ from .models import Shop
 
 @admin.register(Shop)
 class ShopAdmin(ReviewAdmin):
-    list_display = ["name", "owner", "type", "region", "status", "submitted_at"]
+    list_display = ["name", "owner", "type", "region", "status_badge", "submitted_at"]
     list_filter = ["status", "type", "region"]
     search_fields = ["name", "owner__full_name", "owner__phone"]
     list_select_related = ["owner"]

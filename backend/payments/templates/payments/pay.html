@@ -1,16 +1,18 @@
 {% extends "base.html" %}
 {% load i18n money %}
 
+{% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Pay" %} {{ order.number }}{% endblock %}
 {% block width %}max-w-lg{% endblock %}
 {% block back %}{% url "orders:order" order.number as order_url %}{% translate "Back to the order" as back %}{% include "components/back.html" with url=order_url label=back %}{% endblock %}
 
 {% block content %}
-  <section class="card -mt-3 flex flex-col gap-5 p-5 sm:p-7">
-    <div>
-      <h1 class="text-3xl font-extrabold sm:text-4xl">{{ order.total|tsh }}</h1>
-      <p class="text-muted">{% translate "Order" %} {{ order.number }}</p>
+  <section class="card -mt-3 overflow-hidden">
+    <div class="on-brand p-6 sm:p-8">
+      <p class="relative text-white/85">{% translate "Order" %} {{ order.number }}</p>
+      <h1 class="relative mt-1 text-[40px] leading-none font-extrabold tracking-[-0.03em] text-sun sm:text-5xl">{{ order.total|tsh }}</h1>
     </div>
+    <div class="flex flex-col gap-5 p-5 sm:p-7">
     {% if last.failure and not form.errors %}
       <p role="alert" class="rounded-lg bg-danger-soft p-3.5 text-[15px] text-danger"><strong>{{ last.get_failure_display }}</strong> {% translate "You can try again." %}</p>
     {% endif %}
@@ -23,6 +25,7 @@
     <ul class="flex flex-col gap-3 border-t border-line pt-5 text-[15px] text-muted">
       <li class="flex gap-3">{% include "components/icon.html" with icon="phone" class="size-5.5 text-brand" %}<span>{% blocktranslate with time=order.pay_before|time:"H:i" %}We will send a request to this phone. Enter your PIN there, never here. Your products are held until {{ time }}.{% endblocktranslate %}</span></li>
     </ul>
+    </div>
   </section>
   {% if is_practice %}
     <p class="note">{% translate "Practice only, no money is taken. A number ending in 1 has no balance, one ending in 2 never answers." %}</p>

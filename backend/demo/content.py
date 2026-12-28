@@ -108,4 +108,16 @@ ADDRESS = {
     "street": "Sinza, mtaa wa mfano",
     "landmark": "Karibu na kituo cha basi",
 }
+# (siku zilizopita, bidhaa): mauzo ya nyuma, ili grafu ya muuzaji iwe na kitu
+HISTORY = [
+    (13, "T-shirt ya pamba"),
+    (11, "Pochi ndogo ya ngozi"),
+    (10, "Khanga doti moja"),
+    (8, "Raba za kutembea"),
+    (7, "Losheni ya mwili 200 ml"),
+    (5, "Pochi ndogo ya ngozi"),
+    (4, "Mafuta ya uso ya asili 30 ml"),
+    (3, "Raba za kutembea"),
+    (1, "Khanga doti moja"),
+]
 COMMISSION_PERCENT = 5

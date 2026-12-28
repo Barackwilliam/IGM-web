@@ -73,7 +73,9 @@ def forget_address_page(request, address_id):
 @require_safe
 @login_required
 def list_page(request):
-    orders = request.user.orders.prefetch_related("shop_orders__shop")
+    orders = request.user.orders.prefetch_related(
+        "shop_orders__shop", "shop_orders__items__variant__product__images"
+    )
     page = Paginator(orders, PER_PAGE).get_page(request.GET.get("page"))
     return render(request, "orders/list.html", {"page": page})
 

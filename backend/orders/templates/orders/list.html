@@ -1,24 +1,31 @@
 {% extends "base.html" %}
 {% load i18n money %}
 
+{% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Your orders" %}{% endblock %}
 {% block width %}max-w-4xl{% endblock %}
 
 {% block content %}
-  <h1>{% translate "Your orders" %}</h1>
+  <h1 class="section-title">{% translate "Your orders" %}</h1>
   {% if page.object_list %}
     <ul class="flex flex-col gap-4">
       {% for order in page %}
         <li>
-          <a href="{% url 'orders:order' order.number %}" class="card block font-normal text-ink transition hover:border-brand hover:no-underline">
-            <span class="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line px-4 py-3 sm:px-5">
-              <span><span class="font-semibold">{{ order.number }}</span> <span class="ml-2 text-sm text-muted">{{ order.created_at|date:"j M Y, H:i" }}</span></span>
-              <span class="font-bold">{{ order.total|tsh }}</span>
-            </span>
-            <span class="flex flex-col gap-2.5 px-4 py-3.5 sm:px-5">
-              {% for part in order.shop_orders.all %}
-                <span class="flex items-center justify-between gap-3 text-[15px]"><span class="min-w-0 truncate">{{ part.shop.name }}</span>{% if part.status == "delivered" %}<span class="status status-wait">{% translate "Did you receive it?" %}</span>{% else %}{% include "orders/_status.html" %}{% endif %}</span>
-              {% endfor %}
+          <a href="{% url 'orders:order' order.number %}" class="card block overflow-hidden font-normal text-ink transition hover:-translate-y-0.5 hover:border-brand hover:no-underline">
+            {% for part in order.shop_orders.all %}
+              <span class="flex items-center gap-4 p-4 sm:px-5 {% if not forloop.first %}border-t border-line{% endif %}">
+                {% include "orders/_thumb.html" with item=part.items.all.0 class="size-20 sm:size-24" %}
+                <span class="flex min-w-0 grow flex-col items-start gap-1">
+                  {% if part.status == "delivered" %}<span class="status status-wait">{% translate "Did you receive it?" %}</span>{% else %}{% include "orders/_status.html" %}{% endif %}
+                  <span class="line-clamp-2 text-[17px] leading-snug font-semibold">{% for item in part.items.all %}{{ item.product_name }}{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+                  <span class="max-w-full truncate text-sm text-muted">{{ part.shop.name }}</span>
+                </span>
+                {% include "components/icon.html" with icon="next" class="size-5 text-muted" %}
+              </span>
+            {% endfor %}
+            <span class="flex items-center justify-between gap-4 bg-surface/70 px-4 py-3 text-sm sm:px-5">
+              <span class="text-muted">{{ order.number }}, {{ order.created_at|date:"j M Y" }}</span>
+              <span class="text-base font-extrabold">{{ order.total|tsh }}</span>
             </span>
           </a>
         </li>
@@ -27,7 +34,7 @@
     {% include "components/pages.html" with older=_("Older") newer=_("Newer") %}
   {% else %}
     <div class="empty">
-      {% include "components/icon.html" with icon="orders" class="size-10 text-muted" %}
+      <span class="icon-circle size-20">{% include "components/icon.html" with icon="orders" class="size-9" %}</span>
       <p class="text-lg">{% translate "You have not ordered anything yet." %}</p>
       <a href="{% url 'store:search' %}" class="button w-auto">{% translate "See products" %}</a>
     </div>

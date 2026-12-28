@@ -146,9 +146,25 @@ class ChangePhoneForm(PhoneForm):
 class CodeForm(forms.Form):
     code = forms.CharField(
         label=_("Code"),
-        max_length=12,
+        max_length=6,
         widget=forms.TextInput(
             {"class": "input code", "inputmode": "numeric", "autocomplete": "one-time-code"}
+        ),
+    )
+
+
+class StaffCodeForm(forms.Form):
+    """Ina nafasi ya code ya app (6) na ya akiba (10)."""
+
+    code = forms.CharField(
+        label=_("Code"),
+        max_length=12,
+        widget=forms.TextInput(
+            {
+                "class": "input text-xl font-semibold tracking-widest",
+                "inputmode": "numeric",
+                "autocomplete": "one-time-code",
+            }
         ),
     )
 

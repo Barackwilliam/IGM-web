@@ -14,6 +14,8 @@ from .forms import QuantityForm
 from .models import CartItem
 from .summary import summarize
 
+SUGGESTIONS = 4
+
 
 @never_cache  # kitufe cha nyuma kisionyeshe cart ya zamani
 @require_safe
@@ -93,4 +95,8 @@ def _show_cart(request, cart, error="", changed=None):
 
 
 def _cart_context(cart):
-    return {"cart": cart, "summary": summarize(cart), "rates": DeliveryRate.objects.all()}
+    summary = summarize(cart)
+    context = {"cart": cart, "summary": summary, "rates": DeliveryRate.objects.all()}
+    if not summary.groups:
+        context["suggestions"] = Product.objects.visible().for_cards()[:SUGGESTIONS]
+    return context

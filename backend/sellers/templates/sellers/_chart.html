@@ -1,0 +1,14 @@
+{# Mauzo ya kila siku. Ukigusa siku unaona kiasi chake; msomaji wa skrini anasoma orodha ileile. #}
+{% load i18n money %}
+<div class="relative">
+  <h3 class="mb-7 text-[13px] text-white/75">{% translate "Sales by day" %}</h3>
+  <ol class="flex h-24 items-end gap-0.5 border-b border-white/25 lg:h-28">
+    {% for bar in chart %}
+      <li tabindex="0" class="group relative flex h-full grow basis-0 items-end justify-center">
+        <span class="w-full max-w-6 rounded-t bg-sun group-hover:bg-white group-focus:bg-white" style="height: {{ bar.height }}%"></span>
+        <span class="pointer-events-none absolute -top-7 z-10 rounded-md bg-ink px-2 py-1 text-xs font-semibold whitespace-nowrap opacity-0 group-hover:opacity-100 group-focus:opacity-100 {% if forloop.counter < 4 %}left-0{% elif forloop.revcounter < 4 %}right-0{% endif %}">{{ bar.day|date:"j M" }}: {{ bar.amount|tsh }}</span>
+      </li>
+    {% endfor %}
+  </ol>
+  <p aria-hidden="true" class="mt-1.5 flex justify-between text-xs text-white/75"><span>{{ chart.0.day|date:"j M" }}</span><span>{% translate "Today" %}</span></p>
+</div>

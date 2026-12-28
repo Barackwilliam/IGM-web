@@ -34,7 +34,8 @@ def list_page(request, shop):
     tab = request.GET.get("tab", "to_do")
     if tab not in TABS:
         raise Http404
-    parts = _paid_parts(shop).filter(status__in=TABS[tab][1]).prefetch_related("items")
+    parts = _paid_parts(shop).filter(status__in=TABS[tab][1])
+    parts = parts.prefetch_related("items__variant__product__images")
     # Za kushughulikia: iliyosubiri zaidi iwe juu. Nyingine: mpya iwe juu.
     parts = parts.order_by("order__paid_at" if tab == "to_do" else "-order__paid_at", "pk")
     context = {

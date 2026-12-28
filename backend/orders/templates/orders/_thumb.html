@@ -1,0 +1,2 @@
+{# Picha ya bidhaa iliyoagizwa; tupu ikiwa bidhaa haipo tena. #}
+<span class="thumb {{ class }}">{% with cover=item.variant.product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" width="400" height="400" loading="lazy">{% endif %}{% endwith %}</span>

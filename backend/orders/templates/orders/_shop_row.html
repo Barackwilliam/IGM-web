@@ -1,6 +1,7 @@
 {% load i18n money %}
 {% translate "New" as new %}
 <a href="{% url 'orders:shop_order' part.order.number %}" class="row items-start">
+  {% include "orders/_thumb.html" with item=part.items.all.0 %}
   <span class="min-w-0 grow">
     <span class="flex flex-wrap items-center gap-x-3 gap-y-1"><span class="font-semibold">{{ part.order.number }}</span>{% include "orders/_status.html" %}</span>
     {% for item in part.items.all %}

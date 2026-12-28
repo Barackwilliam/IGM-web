@@ -17,7 +17,7 @@ from catalog.services import add_product
 from delivery.models import Address, DeliveryRate
 from demo import content
 from orders.cart import add_to_cart
-from orders.models import Cart, Commission, ShopOrder
+from orders.models import Cart, Commission, Order, ShopOrder
 from orders.problems import answer, report_problem
 from orders.services import advance, confirm_received, place_order
 from orders.summary import summarize
@@ -68,6 +68,8 @@ class Command(BaseCommand):
         new_product(*content.WAITING_PRODUCT)
 
         Address.objects.create(customer=customer, **content.ADDRESS)
+        for days, name in content.HISTORY:
+            past_sale(customer, name, days)
         buy(customer, "Khanga doti moja", "Simu janja 128GB")
         done = buy(customer, "Earphone za Bluetooth").shop_orders.get()
         send(done)
@@ -145,6 +147,16 @@ def buy(customer, *names):
     payment.refresh_from_db()
     check_payment(payment)
     return order
+
+
+def past_sale(customer, name, days):
+    order = buy(customer, name)
+    part = order.shop_orders.get()
+    send(part)
+    confirm_received(part, customer)
+    when = timezone.now() - timedelta(days=days)
+    Order.objects.filter(pk=order.pk).update(created_at=when, paid_at=when)
+    ShopOrder.objects.filter(pk=part.pk).update(status_since=when)
 
 
 def pay(shop, staff, admin):

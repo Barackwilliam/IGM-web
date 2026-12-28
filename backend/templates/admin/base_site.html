@@ -1,7 +1,18 @@
 {% extends "admin/base.html" %}
-{% load static %}
+{% load i18n static %}
 
 {% block title %}{{ title }} | IGM{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
 {% block extrahead %}{{ block.super }}<link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
-{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'img/logo.svg' %}" alt="IGM" width="36" height="46">Global Commerce</a></div>{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}{% endblock %}
+{# Baada ya responsive.css, ili rangi na nafasi zetu zishinde za Django. #}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin.css' %}">{% endblock %}
+{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}"><img src="{% static 'img/logo.svg' %}" alt="IGM" width="36" height="46"><span>Global<br>Commerce</span></a></div>{% endblock %}
+{% block welcome-msg %}<strong>{{ user.get_short_name }}</strong>{% endblock %}
+{% block userlinks %}
+  <a href="{% url 'store:home' %}">{% translate "See the market" %}</a>
+  <a href="{% url 'admin:password_change' %}">{% translate "Change password" %}</a>
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">{% translate "Log out" %}</button></form>
+{% endblock %}
+{# "Shops" badala ya "Select shop to change". #}
+{% block content_title %}{% if cl %}<h1>{{ cl.opts.verbose_name_plural|capfirst }}</h1>{% elif original %}<h1>{{ original }}</h1>{% elif title %}<h1>{{ title }}</h1>{% endif %}{% endblock %}
+{% block content_subtitle %}{% if subtitle and not original %}<h2>{{ subtitle }}</h2>{% endif %}{% endblock %}

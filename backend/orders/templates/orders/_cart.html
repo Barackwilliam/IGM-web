@@ -1,12 +1,12 @@
 {% load i18n money %}
-<h1 class="mb-5">{% translate "Your cart" %}</h1>
+<h1 class="section-title mb-5">{% translate "Your cart" %}</h1>
 {% if summary.groups %}
   <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
     <div class="flex flex-col gap-4">
       {% for group in summary.groups %}
         <section class="card">
           <div class="flex items-baseline justify-between gap-3 border-b border-line px-4 py-3 sm:px-5">
-            <h2 class="min-w-0 text-base wrap-anywhere">{{ group.shop.name }}</h2>
+            <h2 class="flex min-w-0 items-center gap-2.5 text-base wrap-anywhere">{% include "components/icon.html" with icon="shop" class="size-5 text-brand" %}{{ group.shop.name }}</h2>
             {% if group.delivery is not None %}
               <p class="flex-none text-sm text-muted">{% translate "Delivery" %} {{ group.delivery|tsh }}</p>
             {% endif %}
@@ -52,8 +52,12 @@
   </div>
 {% else %}
   <div class="empty">
-    {% include "components/icon.html" with icon="cart" class="size-10 text-muted" %}
+    <span class="icon-circle size-20">{% include "components/icon.html" with icon="cart" class="size-9" %}</span>
     <p class="max-w-sm text-lg">{% translate "Nothing here yet. What you choose will wait for you here." %}</p>
     <a href="{% url 'store:search' %}" class="button w-auto">{% translate "See products" %}</a>
   </div>
+  {% if suggestions %}
+    <h2 class="section-title mt-10 mb-4">{% translate "Just added" %}</h2>
+    {% include "store/_cards.html" with products=suggestions %}
+  {% endif %}
 {% endif %}

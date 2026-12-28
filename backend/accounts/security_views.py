@@ -16,7 +16,7 @@ from config.forms import add_service_errors
 from notifications.sms import get_sender
 
 from . import codes, two_step
-from .forms import ChangePhoneForm, CodeForm, NewPasswordForm, PhoneForm
+from .forms import ChangePhoneForm, CodeForm, NewPasswordForm, PhoneForm, StaffCodeForm
 from .models import TwoStep
 from .views import home_of, safe_next
 
@@ -123,7 +123,7 @@ def two_step_page(request):
         return redirect(next_url)
 
     device, _created = TwoStep.objects.get_or_create(user=request.user)
-    form = CodeForm(request.POST or None)
+    form = StaffCodeForm(request.POST or None)
     context = {"form": form, "next": next_url, "device": device}
     if form.is_valid():
         code = form.cleaned_data["code"]

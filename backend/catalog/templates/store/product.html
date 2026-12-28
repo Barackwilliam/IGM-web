@@ -14,10 +14,10 @@
           <div class="relative w-full flex-none snap-center">
             {% if forloop.first %}
               {# Picha ndogo inaonekana mara moja wakati kubwa inapakuliwa juu yake. #}
-              <img src="{{ photo.thumbnail.url }}" alt="" fetchpriority="high" class="absolute size-full object-cover">
-              <img src="{{ photo.medium.url }}" alt="{{ product.name }}" class="absolute size-full object-cover">
+              <img src="{{ photo.thumbnail.url }}" alt="" fetchpriority="high" class="absolute size-full object-cover object-[50%_15%]">
+              <img src="{{ photo.medium.url }}" alt="{{ product.name }}" class="absolute size-full object-cover object-[50%_15%]">
             {% else %}
-              <img src="{{ photo.medium.url }}" alt="{{ product.name }}, {{ forloop.counter }}" loading="lazy" class="size-full object-cover">
+              <img src="{{ photo.medium.url }}" alt="{{ product.name }}, {{ forloop.counter }}" loading="lazy" class="size-full object-cover object-[50%_15%]">
             {% endif %}
           </div>
         {% endfor %}

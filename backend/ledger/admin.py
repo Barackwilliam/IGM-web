@@ -10,7 +10,7 @@ from .services import balances
 class EntryAdmin(StaffAdmin):
     """Kusoma tu: mistari inaandikwa na mfumo pale pesa inapohama."""
 
-    list_display = ["created_at", "source", "reason", "from_account", "to_account", "amount"]
+    list_display = ["created_at", "source", "reason", "from_account", "to_account", "money"]
     list_filter = ["reason", "to_account", "created_at"]
     list_select_related = ["shop_order__order", "shop_order__shop", "payment"]
     search_fields = ["shop_order__order__number", "shop_order__shop__name", "payment__reference"]

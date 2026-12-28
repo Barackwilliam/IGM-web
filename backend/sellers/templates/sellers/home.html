@@ -15,16 +15,22 @@
   {% url "sellers:verify" as verify_url %}
   {% with new=new_shop_orders %}
     {% if new %}
-      <a href="{% url 'orders:shop_list' %}" class="flex min-h-14 items-center gap-3 rounded-xl bg-brand px-5 text-white hover:bg-brand-dark hover:no-underline">{% include "components/icon.html" with icon="orders" %}<span class="grow">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</span>{% include "components/icon.html" with icon="next" class="size-5" %}</a>
+      <a href="{% url 'orders:shop_list' %}" class="flex min-h-14 items-center gap-3 rounded-2xl bg-sun px-5 text-ink shadow-card transition hover:brightness-95 hover:no-underline">{% include "components/icon.html" with icon="orders" %}<span class="grow">{% blocktranslate count n=new %}{{ n }} new order{% plural %}{{ n }} new orders{% endblocktranslate %}</span>{% include "components/icon.html" with icon="next" class="size-5" %}</a>
     {% endif %}
   {% endwith %}
 
   {% if days %}
-    <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% blocktranslate %}Sales, last {{ days }} days{% endblocktranslate %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ sales|tsh }}</dd></div>
-      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Orders to send" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ to_do }}</dd></div>
-      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Products on sale" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl">{{ live }}</dd></div>
-      <div class="card p-4 lg:p-5"><dt class="text-sm text-muted">{% translate "Out of stock" %}</dt><dd class="mt-1 text-xl font-bold lg:text-2xl {% if sold_out %}text-danger{% endif %}">{{ sold_out }}</dd></div>
+    <section class="on-brand grid gap-6 rounded-3xl p-6 lg:grid-cols-[2fr_3fr] lg:items-end lg:p-8">
+      <div class="relative">
+        <h2 class="text-[15px] font-medium text-white/85">{% blocktranslate %}Sales, last {{ days }} days{% endblocktranslate %}</h2>
+        <p class="mt-1 text-[40px] leading-none font-extrabold tracking-[-0.03em] lg:text-[52px]">{{ sales|tsh }}</p>
+      </div>
+      {% include "sellers/_chart.html" %}
+    </section>
+    <dl class="grid grid-cols-3 gap-3 lg:gap-4">
+      <div class="card flex flex-col gap-2 p-4 lg:p-5"><span class="icon-circle">{% include "components/icon.html" with icon="truck" %}</span><dt class="text-sm leading-tight text-muted">{% translate "Orders to send" %}</dt><dd class="mt-auto text-3xl font-extrabold tracking-tight">{{ to_do }}</dd></div>
+      <div class="card flex flex-col gap-2 p-4 lg:p-5"><span class="icon-circle">{% include "components/icon.html" with icon="box" %}</span><dt class="text-sm leading-tight text-muted">{% translate "Products on sale" %}</dt><dd class="mt-auto text-3xl font-extrabold tracking-tight">{{ live }}</dd></div>
+      <div class="card flex flex-col gap-2 p-4 lg:p-5"><span class="icon-circle {% if sold_out %}bg-danger-soft text-danger{% endif %}">{% include "components/icon.html" with icon="cart" %}</span><dt class="text-sm leading-tight text-muted">{% translate "Out of stock" %}</dt><dd class="mt-auto text-3xl font-extrabold tracking-tight {% if sold_out %}text-danger{% endif %}">{{ sold_out }}</dd></div>
     </dl>
     <div class="grid items-start gap-5 lg:grid-cols-[3fr_2fr]">
       <section class="flex min-w-0 flex-col gap-3">
@@ -37,7 +43,7 @@
           <h2 class="flex min-h-11 items-center">{% translate "Selling best" %}</h2>
           <ol class="rows">
             {% for product in best_sellers %}
-              <li class="flex items-center justify-between gap-4 p-4 text-[15px]"><span class="min-w-0"><span class="block font-medium wrap-anywhere">{{ product.product_name }}</span><span class="text-sm text-muted">{% blocktranslate with quantity=product.sold %}{{ quantity }} sold{% endblocktranslate %}</span></span><span class="flex-none font-semibold">{{ product.amount|tsh }}</span></li>
+              <li class="flex items-center gap-4 p-4 text-[15px]"><span class="thumb size-14">{% with cover=product.product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" loading="lazy">{% endif %}{% endwith %}</span><span class="min-w-0 grow"><span class="block font-medium wrap-anywhere">{{ product.product_name }}</span><span class="text-sm text-muted">{% blocktranslate with quantity=product.sold %}{{ quantity }} sold{% endblocktranslate %}</span></span><span class="flex-none font-semibold">{{ product.amount|tsh }}</span></li>
             {% endfor %}
           </ol>
         </section>

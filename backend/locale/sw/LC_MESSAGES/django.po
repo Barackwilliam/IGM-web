@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 05:09+0300\n"
+"POT-Creation-Date: 2026-12-28 05:20+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -17,27 +17,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: accounts/admin.py:27
+#: accounts/admin.py:31
 msgid "Personal info"
 msgstr "Taarifa binafsi"
 
-#: accounts/admin.py:28
+#: accounts/admin.py:32
 msgid "Permissions"
 msgstr "Ruhusa"
 
-#: accounts/admin.py:29
+#: accounts/admin.py:33
 msgid "Dates"
 msgstr "Tarehe"
 
-#: accounts/admin.py:60
+#: accounts/admin.py:64
 msgid "two-step login"
 msgstr "login ya hatua mbili"
 
-#: accounts/admin.py:64
+#: accounts/admin.py:68
 msgid "Remove two-step login (lost phone)"
 msgstr "Ondoa login ya hatua mbili (simu imepotea)"
 
-#: accounts/admin.py:68
+#: accounts/admin.py:72
 msgid "They will set it up again when they log in."
 msgstr "Wataiweka upya wakiingia."
 
@@ -79,7 +79,7 @@ msgid "Your name"
 msgstr "Jina lako"
 
 #: accounts/forms.py:70 accounts/forms.py:120
-#: accounts/templates/accounts/account.html:24 orders/forms.py:30
+#: accounts/templates/accounts/account.html:41 orders/forms.py:30
 msgid "Phone number"
 msgstr "Namba ya simu"
 
@@ -103,11 +103,11 @@ msgstr "Nywila yako"
 msgid "That is not your password."
 msgstr "Hiyo si nywila yako."
 
-#: accounts/forms.py:148
+#: accounts/forms.py:148 accounts/forms.py:160
 msgid "Code"
 msgstr "Code"
 
-#: accounts/forms.py:158
+#: accounts/forms.py:174
 msgid "New password"
 msgstr "Nywila mpya"
 
@@ -200,6 +200,16 @@ msgstr "Namba yako ya simu imethibitishwa."
 msgid "Your password was changed."
 msgstr "Nywila yako imebadilishwa."
 
+#: accounts/staff_admin.py:9 approval/models.py:15 orders/models.py:134
+#: payments/models.py:38 payouts/models.py:54 payouts/models.py:121
+#: refunds/models.py:24
+msgid "status"
+msgstr "hali"
+
+#: accounts/staff_admin.py:14
+msgid "amount"
+msgstr "kiasi"
+
 #: accounts/templates/accounts/_practice_code.html:2
 #, python-format
 msgid ""
@@ -209,63 +219,98 @@ msgstr ""
 "Ni majaribio tu, hakuna SMS iliyotumwa. Code yako ni "
 "<strong>%(practice_code)s</strong>."
 
-#: accounts/templates/accounts/account.html:4
-#: accounts/templates/accounts/account.html:9 templates/base_seller.html:27
+#: accounts/templates/accounts/account.html:5
+#: accounts/templates/accounts/account.html:21 templates/base_seller.html:27
 #: templates/components/site_footer.html:15
 #: templates/components/top_links.html:2
 msgid "Your account"
 msgstr "Akaunti yako"
 
-#: accounts/templates/accounts/account.html:12
+#: accounts/templates/accounts/account.html:13
+msgid "Confirmed"
+msgstr "Imethibitishwa"
+
+#: accounts/templates/accounts/account.html:17
 #: accounts/templates/accounts/two_step.html:39
+#: templates/admin/base_site.html:14
 msgid "Log out"
 msgstr "Toka"
 
-#: accounts/templates/accounts/account.html:19
+#: accounts/templates/accounts/account.html:22
+#: orders/templates/orders/list.html:5 orders/templates/orders/list.html:9
+#: orders/templates/orders/order.html:7
+#: templates/components/site_footer.html:16
+msgid "Your orders"
+msgstr "Oda zako"
+
+#: accounts/templates/accounts/account.html:23
+#: orders/templates/orders/_cart.html:2 orders/templates/orders/cart.html:5
+#: templates/components/site_footer.html:17
+msgid "Your cart"
+msgstr "Kikapu chako"
+
+#: accounts/templates/accounts/account.html:25 templates/base_seller.html:10
+#: templates/base_seller.html:41 templates/components/top_links.html:7
+msgid "My shop"
+msgstr "Duka langu"
+
+#: accounts/templates/accounts/account.html:27 config/urls.py:24
+#: templates/components/top_links.html:9
+msgid "Administration"
+msgstr "Usimamizi"
+
+#: accounts/templates/accounts/account.html:29
+#: catalog/templates/store/home.html:77
+#: templates/components/site_footer.html:22
+msgid "Open a shop"
+msgstr "Fungua duka"
+
+#: accounts/templates/accounts/account.html:36
 msgid "Your details"
 msgstr "Taarifa zako"
 
-#: accounts/templates/accounts/account.html:22
+#: accounts/templates/accounts/account.html:39
 #: catalog/templates/catalog/_option_row.html:3
 #: catalog/templates/catalog/add.html:22
-#: orders/templates/orders/checkout.html:40
+#: orders/templates/orders/checkout.html:41
 msgid "(optional)"
 msgstr "(si lazima)"
 
-#: accounts/templates/accounts/account.html:25
+#: accounts/templates/accounts/account.html:42
 msgid "Confirm this number"
 msgstr "Thibitisha namba hii"
 
-#: accounts/templates/accounts/account.html:25
+#: accounts/templates/accounts/account.html:42
 #: accounts/templates/accounts/verify_phone.html:28
 msgid "Change it"
 msgstr "Ibadilishe"
 
-#: accounts/templates/accounts/account.html:27
+#: accounts/templates/accounts/account.html:44
 #: catalog/templates/catalog/edit.html:15
 #: orders/templates/orders/_cart.html:36 orders/templates/orders/_line.html:28
 msgid "Save"
 msgstr "Hifadhi"
 
-#: accounts/templates/accounts/account.html:32
+#: accounts/templates/accounts/account.html:49
 msgid "Change your password"
 msgstr "Badilisha nywila yako"
 
-#: accounts/templates/accounts/account.html:36
+#: accounts/templates/accounts/account.html:53
+#: templates/admin/base_site.html:13
 msgid "Change password"
 msgstr "Badilisha nywila"
 
-#: accounts/templates/accounts/account.html:42
-#: orders/templates/orders/checkout.html:12
+#: accounts/templates/accounts/account.html:59
+#: orders/templates/orders/checkout.html:13
 msgid "Your addresses"
 msgstr "Anwani zako"
 
-#: accounts/templates/accounts/account.html:50
-#: orders/templates/orders/checkout.html:21
+#: accounts/templates/accounts/account.html:68
+#: orders/templates/orders/checkout.html:22
 msgid "Remove this address"
 msgstr "Ondoa anwani hii"
 
-#: accounts/templates/accounts/account.html:50
+#: accounts/templates/accounts/account.html:68
 #: catalog/templates/catalog/_option_row.html:13
 #: catalog/templates/catalog/product.html:39
 #: catalog/templates/catalog/product.html:40
@@ -316,7 +361,7 @@ msgstr "Rudi kwenye kuingia"
 #: accounts/templates/accounts/login.html:5
 #: accounts/templates/accounts/login.html:16
 #: accounts/templates/accounts/sign_up.html:19
-#: sellers/templates/sellers/sign_up.html:21
+#: sellers/templates/sellers/sign_up.html:22
 #: templates/components/top_links.html:15
 msgid "Log in"
 msgstr "Ingia"
@@ -328,7 +373,7 @@ msgstr "Fuatilia oda zako, au simamia duka lako."
 #: accounts/templates/accounts/login.html:18
 #: accounts/templates/accounts/sign_up.html:4
 #: accounts/templates/accounts/sign_up.html:16
-#: sellers/templates/sellers/sign_up.html:18
+#: sellers/templates/sellers/sign_up.html:19
 msgid "Create account"
 msgstr "Fungua akaunti"
 
@@ -359,7 +404,7 @@ msgid "No code?"
 msgstr "Hujapata code?"
 
 #: accounts/templates/accounts/new_password.html:18
-#: payments/templates/payments/waiting.html:17
+#: payments/templates/payments/waiting.html:18
 msgid "Try again"
 msgstr "Jaribu tena"
 
@@ -372,7 +417,7 @@ msgid "Order from any shop and follow it to your door."
 msgstr "Agiza kutoka duka lolote na ufuatilie hadi mlangoni."
 
 #: accounts/templates/accounts/sign_up.html:19
-#: sellers/templates/sellers/sign_up.html:21
+#: sellers/templates/sellers/sign_up.html:22
 msgid "Already have an account?"
 msgstr "Una akaunti tayari?"
 
@@ -506,11 +551,6 @@ msgstr "Imekubaliwa"
 #: refunds/models.py:20
 msgid "Rejected"
 msgstr "Imekataliwa"
-
-#: approval/models.py:15 orders/models.py:134 payments/models.py:38
-#: payouts/models.py:54 payouts/models.py:121 refunds/models.py:24
-msgid "status"
-msgstr "hali"
 
 #: approval/models.py:17
 msgid "rejection reason"
@@ -928,7 +968,7 @@ msgstr "Picha"
 
 #: catalog/templates/catalog/add.html:16
 #: orders/templates/orders/_problem_photos.html:2
-#: orders/templates/orders/shop_order.html:60
+#: orders/templates/orders/shop_order.html:70
 msgid "Remove photo"
 msgstr "Ondoa picha"
 
@@ -989,7 +1029,7 @@ msgstr "zimebaki %(stock)s"
 
 #: catalog/templates/catalog/list.html:33 catalog/templates/store/_card.html:7
 #: catalog/templates/store/product.html:40 orders/cart.py:77
-#: sellers/templates/sellers/home.html:27
+#: sellers/templates/sellers/home.html:33
 msgid "Out of stock"
 msgstr "Zimeisha"
 
@@ -1007,11 +1047,11 @@ msgstr "Hakuna bidhaa inayolingana."
 msgid "You have no products yet."
 msgstr "Bado huna bidhaa."
 
-#: catalog/templates/catalog/list.html:59 orders/templates/orders/list.html:27
+#: catalog/templates/catalog/list.html:59 orders/templates/orders/list.html:34
 msgid "Older"
 msgstr "Za zamani"
 
-#: catalog/templates/catalog/list.html:59 orders/templates/orders/list.html:27
+#: catalog/templates/catalog/list.html:59 orders/templates/orders/list.html:34
 msgid "Newer"
 msgstr "Mpya zaidi"
 
@@ -1068,7 +1108,7 @@ msgstr "Mwanzo"
 
 #: catalog/templates/store/_nav.html:5 catalog/templates/store/search.html:4
 #: orders/templates/orders/_cart.html:40 templates/base_seller.html:13
-#: templates/base_seller.html:42
+#: templates/base_seller.html:44
 msgid "Products"
 msgstr "Bidhaa"
 
@@ -1081,7 +1121,7 @@ msgstr "Kikapu"
 #: orders/templates/orders/shop_list.html:5
 #: orders/templates/orders/shop_list.html:8
 #: orders/templates/orders/shop_order.html:5 templates/base_seller.html:12
-#: templates/base_seller.html:41 templates/components/top_links.html:12
+#: templates/base_seller.html:43 templates/components/top_links.html:12
 msgid "Orders"
 msgstr "Oda"
 
@@ -1123,12 +1163,12 @@ msgstr "Maduka ya karibu nawe"
 msgid "Categories"
 msgstr "Aina za bidhaa"
 
-#: catalog/templates/store/home.html:41
+#: catalog/templates/store/home.html:41 orders/templates/orders/_cart.html:60
 msgid "Just added"
 msgstr "Mpya sokoni"
 
 #: catalog/templates/store/home.html:42 ledger/templates/ledger/shop.html:27
-#: sellers/templates/sellers/home.html:31
+#: sellers/templates/sellers/home.html:37
 msgid "See all"
 msgstr "Ona zote"
 
@@ -1163,11 +1203,6 @@ msgstr "Una cha kuuza?"
 #: catalog/templates/store/home.html:76
 msgid "Open your shop and reach customers in every region."
 msgstr "Fungua duka lako uwafikie wateja wa kila mkoa."
-
-#: catalog/templates/store/home.html:77
-#: templates/components/site_footer.html:22
-msgid "Open a shop"
-msgstr "Fungua duka"
 
 #: catalog/templates/store/product.html:6
 msgid "Back to products"
@@ -1284,15 +1319,11 @@ msgstr "Zote"
 msgid "Saved. You can send it to IGM when your shop is approved."
 msgstr "Imehifadhiwa. Utaweza kuituma kwa IGM duka lako likikubaliwa."
 
-#: config/urls.py:24 templates/components/top_links.html:9
-msgid "Administration"
-msgstr "Usimamizi"
-
 #: delivery/apps.py:7 orders/templates/orders/_cart.html:11
 #: orders/templates/orders/_cart.html:42
 #: orders/templates/orders/_totals.html:17
-#: orders/templates/orders/order.html:33
-#: orders/templates/orders/shop_order.html:18
+#: orders/templates/orders/order.html:37
+#: orders/templates/orders/shop_order.html:28
 msgid "Delivery"
 msgstr "Usafirishaji"
 
@@ -1341,7 +1372,7 @@ msgid "addresses"
 msgstr "anwani"
 
 #: ledger/apps.py:7 templates/base_seller.html:14
-#: templates/base_seller.html:43
+#: templates/base_seller.html:45
 msgid "Money"
 msgstr "Pesa"
 
@@ -1353,7 +1384,7 @@ msgstr "Zimeshikiliwa hadi mteja athibitishe"
 msgid "Owed to shops"
 msgstr "Zinazodaiwa na maduka"
 
-#: ledger/models.py:13 orders/templates/orders/shop_order.html:20
+#: ledger/models.py:13 orders/templates/orders/shop_order.html:30
 msgid "IGM's commission"
 msgstr "Commission ya IGM"
 
@@ -1397,7 +1428,7 @@ msgstr "Tatizo, ni ya mteja"
 msgid "Money the order did not need"
 msgstr "Pesa ambayo oda haikuihitaji"
 
-#: ledger/models.py:30 orders/templates/orders/shop_order.html:19
+#: ledger/models.py:30 orders/templates/orders/shop_order.html:29
 msgid "Returned to the customer"
 msgstr "Imerudishwa kwa mteja"
 
@@ -1490,7 +1521,7 @@ msgstr "Imefutwa"
 msgid "Held"
 msgstr "Imeshikiliwa"
 
-#: ledger/templates/ledger/shop.html:45 sellers/templates/sellers/home.html:33
+#: ledger/templates/ledger/shop.html:45 sellers/templates/sellers/home.html:39
 msgid "Your sales will appear here."
 msgstr "Mauzo yako yataonekana hapa."
 
@@ -1946,15 +1977,15 @@ msgid "To do"
 msgstr "Za kutuma"
 
 #: orders/shop_views.py:24 payouts/models.py:107 refunds/models.py:19
-#: sellers/templates/sellers/home.html:90
+#: sellers/templates/sellers/home.html:96
 msgid "Sent"
 msgstr "Imetumwa"
 
-#: orders/shop_views.py:115
+#: orders/shop_views.py:116
 msgid "Order cancelled. Check the stock of these products."
 msgstr "Oda imefutwa. Kagua stock ya bidhaa hizi."
 
-#: orders/shop_views.py:117
+#: orders/shop_views.py:118
 msgid "Order cancelled. The products are back in your stock."
 msgstr "Oda imefutwa. Bidhaa zimerudi kwenye stock yako."
 
@@ -1978,22 +2009,17 @@ msgstr "Ona kikapu"
 msgid "Add to cart"
 msgstr "Weka kikapuni"
 
-#: orders/templates/orders/_cart.html:2 orders/templates/orders/cart.html:4
-#: templates/components/site_footer.html:17
-msgid "Your cart"
-msgstr "Kikapu chako"
-
 #: orders/templates/orders/_cart.html:22
 msgid "Summary"
 msgstr "Muhtasari"
 
-#: orders/templates/orders/_cart.html:28 orders/templates/orders/order.html:48
+#: orders/templates/orders/_cart.html:28 orders/templates/orders/order.html:52
 msgid "Deliver to"
 msgstr "Mahali pa kupeleka"
 
 #: orders/templates/orders/_cart.html:43
 #: orders/templates/orders/_totals.html:24
-#: orders/templates/orders/order.html:42
+#: orders/templates/orders/order.html:15
 msgid "Total"
 msgstr "Jumla"
 
@@ -2014,7 +2040,7 @@ msgstr "Endelea kuagiza"
 msgid "Nothing here yet. What you choose will wait for you here."
 msgstr "Bado hakuna kitu. Utakachochagua kitakusubiri hapa."
 
-#: orders/templates/orders/_cart.html:57 orders/templates/orders/list.html:32
+#: orders/templates/orders/_cart.html:57 orders/templates/orders/list.html:39
 msgid "See products"
 msgstr "Ona bidhaa"
 
@@ -2107,7 +2133,7 @@ msgstr "Ongeza moja: %(name)s"
 msgid "Remove %(name)s"
 msgstr "Ondoa %(name)s"
 
-#: orders/templates/orders/_progress.html:11
+#: orders/templates/orders/_progress.html:16
 msgid "All steps"
 msgstr "Hatua zote"
 
@@ -2126,7 +2152,7 @@ msgid "IGM will return %(amount)s to %(phone)s."
 msgstr "IGM itarudisha %(amount)s kwenye %(phone)s."
 
 #: orders/templates/orders/_shop_row.html:2
-#: orders/templates/orders/shop_order.html:7
+#: orders/templates/orders/shop_order.html:9
 msgid "New"
 msgstr "Mpya"
 
@@ -2138,89 +2164,83 @@ msgstr "Pesa imerudishwa"
 msgid "Your order"
 msgstr "Oda yako"
 
-#: orders/templates/orders/checkout.html:4
-#: orders/templates/orders/order.html:4 orders/templates/orders/order.html:11
+#: orders/templates/orders/checkout.html:5
+#: orders/templates/orders/order.html:5 orders/templates/orders/order.html:13
 #: orders/templates/orders/shop_order.html:4
-#: orders/templates/orders/shop_order.html:6
+#: orders/templates/orders/shop_order.html:10
 #: payments/templates/payments/pay.html:12
 msgid "Order"
 msgstr "Oda"
 
-#: orders/templates/orders/checkout.html:6
+#: orders/templates/orders/checkout.html:7
 msgid "Back to cart"
 msgstr "Rudi kwenye kikapu"
 
-#: orders/templates/orders/checkout.html:9
+#: orders/templates/orders/checkout.html:10
 msgid "Where do we deliver?"
 msgstr "Tupeleke wapi?"
 
-#: orders/templates/orders/checkout.html:16
+#: orders/templates/orders/checkout.html:17
 msgid "New address"
 msgstr "Anwani mpya"
 
-#: orders/templates/orders/checkout.html:45
+#: orders/templates/orders/checkout.html:46
 msgid "Place order"
 msgstr "Agiza"
 
-#: orders/templates/orders/checkout.html:46
+#: orders/templates/orders/checkout.html:47
 msgid "Your products will be held for 15 minutes while you pay."
 msgstr "Tutakushikia bidhaa zako kwa dakika 15 ili ulipe."
 
-#: orders/templates/orders/list.html:4 orders/templates/orders/list.html:8
-#: orders/templates/orders/order.html:6
-#: templates/components/site_footer.html:16
-msgid "Your orders"
-msgstr "Oda zako"
-
-#: orders/templates/orders/list.html:20
+#: orders/templates/orders/list.html:19
 msgid "Did you receive it?"
 msgstr "Umeipokea?"
 
-#: orders/templates/orders/list.html:31
+#: orders/templates/orders/list.html:38
 msgid "You have not ordered anything yet."
 msgstr "Bado hujaagiza chochote."
 
-#: orders/templates/orders/order.html:10
+#: orders/templates/orders/order.html:12
 msgid "Waiting for payment"
 msgstr "Inasubiri malipo"
 
-#: orders/templates/orders/order.html:10
+#: orders/templates/orders/order.html:12
 msgid "Your order is confirmed"
 msgstr "Oda yako imethibitishwa"
 
-#: orders/templates/orders/order.html:10
+#: orders/templates/orders/order.html:12
 msgid "This order was cancelled"
 msgstr "Oda hii imefutwa"
 
-#: orders/templates/orders/order.html:15
+#: orders/templates/orders/order.html:19
 msgid "We received money that this order did not need."
 msgstr "Tulipokea pesa ambayo oda hii haikuihitaji."
 
-#: orders/templates/orders/order.html:34
+#: orders/templates/orders/order.html:38
 msgid "Write here, the shop and IGM will see it."
 msgstr "Andika hapa, duka na IGM wataona."
 
-#: orders/templates/orders/order.html:44
+#: orders/templates/orders/order.html:47
 #, python-format
 msgid "Your products are held until %(time)s."
 msgstr "Tumekushikia bidhaa zako hadi saa %(time)s."
 
-#: orders/templates/orders/order.html:44
+#: orders/templates/orders/order.html:47
 msgid "Paying online is not ready yet."
 msgstr "Kulipa mtandaoni bado hakujawa tayari."
 
-#: orders/templates/orders/order.html:45
-#: payments/templates/payments/pay.html:4
-#: payments/templates/payments/pay.html:21
+#: orders/templates/orders/order.html:48
+#: payments/templates/payments/pay.html:5
+#: payments/templates/payments/pay.html:23
 msgid "Pay"
 msgstr "Lipa"
 
-#: orders/templates/orders/order.html:54
-#: orders/templates/orders/shop_order.html:78
+#: orders/templates/orders/order.html:58
+#: orders/templates/orders/shop_order.html:88
 msgid "Cancel this order"
 msgstr "Futa oda hii"
 
-#: orders/templates/orders/order.html:59
+#: orders/templates/orders/order.html:63
 msgid "Put the products back in my cart"
 msgstr "Rudisha bidhaa kwenye kikapu"
 
@@ -2232,79 +2252,80 @@ msgstr "Hakuna cha kutuma sasa. Oda mpya zitaonekana hapa zikilipiwa."
 msgid "Nothing here yet."
 msgstr "Bado hakuna kitu."
 
-#: orders/templates/orders/shop_order.html:21
+#: orders/templates/orders/shop_order.html:14
+#: orders/templates/orders/shop_order.html:31
 msgid "You get"
 msgstr "Unapata"
 
-#: orders/templates/orders/shop_order.html:30
+#: orders/templates/orders/shop_order.html:40
 msgid "Send it to"
 msgstr "Peleka kwa"
 
-#: orders/templates/orders/shop_order.html:39
+#: orders/templates/orders/shop_order.html:49
 msgid "Accept this order"
 msgstr "Kubali oda hii"
 
-#: orders/templates/orders/shop_order.html:44
+#: orders/templates/orders/shop_order.html:54
 msgid "I have packed it"
 msgstr "Nimeifunga"
 
-#: orders/templates/orders/shop_order.html:51
+#: orders/templates/orders/shop_order.html:61
 msgid "I have sent it"
 msgstr "Nimeituma"
 
-#: orders/templates/orders/shop_order.html:52
+#: orders/templates/orders/shop_order.html:62
 msgid "The customer will see who carries it."
 msgstr "Mteja ataona nani anabeba."
 
-#: orders/templates/orders/shop_order.html:56
+#: orders/templates/orders/shop_order.html:66
 msgid "Has it arrived?"
 msgstr "Umefika?"
 
-#: orders/templates/orders/shop_order.html:64
+#: orders/templates/orders/shop_order.html:74
 msgid "It was delivered"
 msgstr "Umefika kwa mteja"
 
-#: orders/templates/orders/shop_order.html:67
+#: orders/templates/orders/shop_order.html:77
 msgid "The customer reported a problem. Answer it here, then IGM will decide."
 msgstr "Mteja ameripoti tatizo. Mjibu hapa, kisha IGM itaamua."
 
-#: orders/templates/orders/shop_order.html:69
+#: orders/templates/orders/shop_order.html:79
 msgid "We are waiting for the customer to confirm."
 msgstr "Tunasubiri mteja athibitishe."
 
-#: orders/templates/orders/shop_order.html:74
+#: orders/templates/orders/shop_order.html:84
 msgid "I cannot send this order"
 msgstr "Siwezi kutuma oda hii"
 
-#: orders/templatetags/staff.py:25
+#: orders/templatetags/staff.py:26
 msgid "Shops to review"
 msgstr "Maduka ya kukagua"
 
-#: orders/templatetags/staff.py:30
+#: orders/templatetags/staff.py:32
 msgid "Products to review"
 msgstr "Bidhaa za kukagua"
 
-#: orders/templatetags/staff.py:35
+#: orders/templatetags/staff.py:38
 msgid "Refunds to approve"
 msgstr "Refund za kuidhinisha"
 
-#: orders/templatetags/staff.py:40
+#: orders/templatetags/staff.py:44
 msgid "Refunds to send"
 msgstr "Refund za kutuma"
 
-#: orders/templatetags/staff.py:45
+#: orders/templatetags/staff.py:50
 msgid "Payout numbers to approve"
 msgstr "Namba za malipo za kuidhinisha"
 
-#: orders/templatetags/staff.py:49
+#: orders/templatetags/staff.py:54
 msgid "Shops to pay"
 msgstr "Maduka ya kulipa"
 
-#: orders/templatetags/staff.py:51
+#: orders/templatetags/staff.py:57
 msgid "Payouts to approve"
 msgstr "Malipo ya maduka ya kuidhinisha"
 
-#: orders/templatetags/staff.py:56
+#: orders/templatetags/staff.py:63
 msgid "Payouts to send"
 msgstr "Malipo ya maduka ya kutuma"
 
@@ -2380,16 +2401,16 @@ msgstr "Oda hii imeshalipiwa."
 msgid "You have tried too many times. Place the order again."
 msgstr "Umejaribu mara nyingi sana. Weka oda upya."
 
-#: payments/templates/payments/pay.html:6
-#: payments/templates/payments/waiting.html:19
+#: payments/templates/payments/pay.html:7
+#: payments/templates/payments/waiting.html:20
 msgid "Back to the order"
 msgstr "Rudi kwenye oda"
 
-#: payments/templates/payments/pay.html:15
+#: payments/templates/payments/pay.html:17
 msgid "You can try again."
 msgstr "Unaweza kujaribu tena."
 
-#: payments/templates/payments/pay.html:24
+#: payments/templates/payments/pay.html:26
 #, python-format
 msgid ""
 "We will send a request to this phone. Enter your PIN there, never here. Your"
@@ -2398,7 +2419,7 @@ msgstr ""
 "Tutatuma ombi kwenye simu hii. Weka PIN yako kwenye simu, kamwe sio hapa. "
 "Tumekushikia bidhaa zako hadi saa %(time)s."
 
-#: payments/templates/payments/pay.html:28
+#: payments/templates/payments/pay.html:31
 msgid ""
 "Practice only, no money is taken. A number ending in 1 has no balance, one "
 "ending in 2 never answers."
@@ -2406,12 +2427,12 @@ msgstr ""
 "Ni majaribio tu, hakuna pesa inayokatwa. Namba inayoishia na 1 haina salio, "
 "inayoishia na 2 haijibu."
 
-#: payments/templates/payments/waiting.html:4
-#: payments/templates/payments/waiting.html:12
+#: payments/templates/payments/waiting.html:5
+#: payments/templates/payments/waiting.html:13
 msgid "Check your phone"
 msgstr "Angalia simu yako"
 
-#: payments/templates/payments/waiting.html:13
+#: payments/templates/payments/waiting.html:14
 #, python-format
 msgid ""
 "We sent a request for <strong>%(amount)s</strong> to %(phone)s. Enter your "
@@ -2420,15 +2441,15 @@ msgstr ""
 "Tumetuma ombi la <strong>%(amount)s</strong> kwenda %(phone)s. Weka PIN yako"
 " kwenye simu hiyo."
 
-#: payments/templates/payments/waiting.html:14
+#: payments/templates/payments/waiting.html:15
 msgid "We still have no answer."
 msgstr "Bado hatujapata jibu."
 
-#: payments/templates/payments/waiting.html:14
+#: payments/templates/payments/waiting.html:15
 msgid "Waiting for the answer…"
 msgstr "Tunasubiri jibu…"
 
-#: payments/templates/payments/waiting.html:16
+#: payments/templates/payments/waiting.html:17
 msgid "If you already entered your PIN, wait a little. Do not pay twice."
 msgstr "Kama umeshaweka PIN, subiri kidogo. Usilipe mara mbili."
 
@@ -2495,7 +2516,7 @@ msgid "Payouts"
 msgstr "Malipo ya maduka"
 
 #: payouts/forms.py:23 payouts/templates/payouts/_account.html:8
-#: sellers/templates/sellers/home.html:107
+#: sellers/templates/sellers/home.html:113
 msgid "Where should we send your money?"
 msgstr "Tutume wapi pesa yako?"
 
@@ -2648,7 +2669,7 @@ msgid "We send your money to"
 msgstr "Tunatuma pesa yako kwenye"
 
 #: payouts/templates/payouts/_account.html:9
-#: sellers/templates/sellers/home.html:107
+#: sellers/templates/sellers/home.html:113
 msgid "Add your phone or bank account number. IGM checks it once."
 msgstr "Weka namba ya simu au ya akaunti ya benki. IGM inaikagua mara moja."
 
@@ -2820,6 +2841,14 @@ msgstr "uthibitisho wa wauzaji"
 msgid "Enter your email address."
 msgstr "Weka email yako."
 
+#: sellers/templates/sellers/_chart.html:4
+msgid "Sales by day"
+msgstr "Mauzo ya kila siku"
+
+#: sellers/templates/sellers/_chart.html:13
+msgid "Today"
+msgstr "Leo"
+
 #: sellers/templates/sellers/_map_page.html:15
 msgid "The pin is placed."
 msgstr "Pin imewekwa."
@@ -2855,103 +2884,103 @@ msgid_plural "%(n)s new orders"
 msgstr[0] "Oda mpya %(n)s"
 msgstr[1] "Oda mpya %(n)s"
 
-#: sellers/templates/sellers/home.html:24
+#: sellers/templates/sellers/home.html:25
 #, python-format
 msgid "Sales, last %(days)s days"
 msgstr "Mauzo, siku %(days)s zilizopita"
 
-#: sellers/templates/sellers/home.html:25
+#: sellers/templates/sellers/home.html:31
 msgid "Orders to send"
 msgstr "Oda za kutuma"
 
-#: sellers/templates/sellers/home.html:26
+#: sellers/templates/sellers/home.html:32
 msgid "Products on sale"
 msgstr "Bidhaa sokoni"
 
-#: sellers/templates/sellers/home.html:31
+#: sellers/templates/sellers/home.html:37
 msgid "Latest orders"
 msgstr "Oda za karibuni"
 
-#: sellers/templates/sellers/home.html:37
+#: sellers/templates/sellers/home.html:43
 msgid "Selling best"
 msgstr "Zinazouzika zaidi"
 
-#: sellers/templates/sellers/home.html:40
+#: sellers/templates/sellers/home.html:46
 #, python-format
 msgid "%(quantity)s sold"
 msgstr "%(quantity)s zimeuzwa"
 
-#: sellers/templates/sellers/home.html:51
+#: sellers/templates/sellers/home.html:57
 msgid "Your shop is approved."
 msgstr "Duka lako limekubaliwa."
 
-#: sellers/templates/sellers/home.html:52
+#: sellers/templates/sellers/home.html:58
 msgid "IGM is checking your shop."
 msgstr "IGM inakagua duka lako."
 
-#: sellers/templates/sellers/home.html:53
+#: sellers/templates/sellers/home.html:59
 msgid "IGM did not approve your shop."
 msgstr "IGM haijakubali duka lako."
 
-#: sellers/templates/sellers/home.html:54
+#: sellers/templates/sellers/home.html:60
 msgid "Get your shop ready"
 msgstr "Andaa duka lako"
 
-#: sellers/templates/sellers/home.html:59
+#: sellers/templates/sellers/home.html:65
 msgid "Customers cannot see it yet."
 msgstr "Wateja bado hawalioni."
 
-#: sellers/templates/sellers/home.html:61
+#: sellers/templates/sellers/home.html:67
 msgid "Customers cannot see your shop yet."
 msgstr "Wateja bado hawaoni duka lako."
 
-#: sellers/templates/sellers/home.html:61
+#: sellers/templates/sellers/home.html:67
 msgid "Finish the steps below and IGM will check it."
 msgstr "Maliza hatua zilizo hapa chini, kisha IGM italikagua."
 
-#: sellers/templates/sellers/home.html:67
+#: sellers/templates/sellers/home.html:73
 #: sellers/templates/sellers/open_shop.html:4
 #: sellers/templates/sellers/open_shop.html:7
 msgid "Open your shop"
 msgstr "Fungua duka lako"
 
-#: sellers/templates/sellers/home.html:72
+#: sellers/templates/sellers/home.html:78
 msgid "Put your shop on the map"
 msgstr "Weka duka kwenye ramani"
 
-#: sellers/templates/sellers/home.html:74
+#: sellers/templates/sellers/home.html:80
 msgid "Customers can find shops near them"
 msgstr "Ili wateja walio karibu walione"
 
-#: sellers/templates/sellers/home.html:76
+#: sellers/templates/sellers/home.html:82
 msgid "Customers will see the exact place"
 msgstr "Wateja wataona sehemu kamili"
 
-#: sellers/templates/sellers/home.html:78
+#: sellers/templates/sellers/home.html:84
 msgid "Customers will see the area only"
 msgstr "Wateja wataona eneo tu"
 
-#: sellers/templates/sellers/home.html:82
+#: sellers/templates/sellers/home.html:88
 msgid "Send your NIDA number"
 msgstr "Tuma namba yako ya NIDA"
 
-#: sellers/templates/sellers/home.html:84
+#: sellers/templates/sellers/home.html:90
 msgid "IGM needs it to approve you"
 msgstr "IGM inaihitaji ili ikukubali"
 
-#: sellers/templates/sellers/home.html:87
+#: sellers/templates/sellers/home.html:93
 msgid "Correct what IGM told you, then send again"
 msgstr "Rekebisha ulichoambiwa na IGM, kisha tuma tena"
 
-#: sellers/templates/sellers/home.html:95
+#: sellers/templates/sellers/home.html:101
 msgid "Add your first product"
 msgstr "Weka bidhaa yako ya kwanza"
 
-#: sellers/templates/sellers/home.html:96
+#: sellers/templates/sellers/home.html:102
 msgid "A photo, a price and stock"
 msgstr "Picha, bei na idadi"
 
-#: sellers/templates/sellers/home.html:115
+#: sellers/templates/sellers/home.html:121
 msgid "Take a photo. We write the rest."
 msgstr "Piga picha. Mengine tunaandika sisi."
 
@@ -2992,7 +3021,7 @@ msgstr ""
 "Fungua akaunti, kisha weka duka na bidhaa zako. IGM inazikagua kabla wateja "
 "hawajaziona."
 
-#: sellers/templates/sellers/sign_up.html:8
+#: sellers/templates/sellers/sign_up.html:9
 msgid "Sell to customers in every region, from your phone."
 msgstr "Uza kwa wateja wa kila mkoa, kwa simu yako tu."
 
@@ -3021,9 +3050,22 @@ msgstr ""
 "Wafanyakazi wa IGM tu. Wateja na wauzaji wengine hawaoni kamwe namba yako ya"
 " NIDA wala TIN."
 
+#: templates/admin/base_site.html:12 templates/base_seller.html:18
+msgid "See the market"
+msgstr "Tazama soko"
+
+#: templates/admin/index.html:4
+#, python-format
+msgid "Hello, %(name)s"
+msgstr "Habari, %(name)s"
+
 #: templates/admin/index.html:8
 msgid "Waiting for you"
 msgstr "Zinakusubiri"
+
+#: templates/admin/index.html:19
+msgid "All pages"
+msgstr "Kurasa zote"
 
 #: templates/admin/ledger/entry/change_list.html:7
 msgid "Where the money is now"
@@ -3052,24 +3094,15 @@ msgid_plural "Prepare %(n)s payouts, %(total)s"
 msgstr[0] "Andaa malipo %(n)s, %(total)s"
 msgstr[1] "Andaa malipo %(n)s, %(total)s"
 
-#: templates/base_auth.html:24
+#: templates/base_auth.html:32
 msgid "Everything you need, from shops all over Tanzania."
 msgstr "Kila unachohitaji, kutoka maduka ya Tanzania nzima."
 
-#: templates/base_seller.html:10 templates/base_seller.html:39
-#: templates/components/top_links.html:7
-msgid "My shop"
-msgstr "Duka langu"
-
-#: templates/base_seller.html:11 templates/base_seller.html:40
+#: templates/base_seller.html:11 templates/base_seller.html:42
 msgid "Overview"
 msgstr "Muhtasari"
 
-#: templates/base_seller.html:18
-msgid "See the market"
-msgstr "Tazama soko"
-
-#: templates/base_seller.html:44
+#: templates/base_seller.html:46
 msgid "Market"
 msgstr "Soko"
 

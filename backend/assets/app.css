@@ -26,6 +26,7 @@
   --color-wait-soft: #fff5cc;
   --color-danger: #b41e0e;
   --color-danger-soft: #fdecea;
+  --shadow-card: 0 1px 2px rgb(17 20 42 / 0.05), 0 10px 28px -10px rgb(17 20 42 / 0.1);
 }
 
 /* Kurasa zinabadilika kwa ulaini, bila kuongeza JS. */
@@ -76,7 +77,7 @@
   }
 
   .input {
-    @apply min-h-12 w-full resize-y rounded-xl border border-[#8b90a7] bg-white px-3.5 py-2 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger;
+    @apply min-h-12 w-full resize-y rounded-xl border border-[#8b90a7]/70 bg-white px-3.5 py-2 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger;
   }
 
   select.input {
@@ -100,8 +101,20 @@
     @apply bg-sun text-ink hover:bg-white hover:text-ink;
   }
 
+  /* Code ya SMS: field moja inayoonekana kama visanduku sita. */
   .code {
-    @apply text-center text-xl font-semibold tracking-[0.3em];
+    --box: 3.2rem;
+    width: calc(var(--box) * 6 + 0.5rem);
+    clip-path: inset(0 0.6rem 0 0); /* nafasi ya ziada ya mshale, isionyeshe kisanduku cha saba */
+    padding: 0 0 0 calc((var(--box) - 1ch) / 2 - 0.2rem);
+    font: 700 1.5rem ui-monospace, "Roboto Mono", monospace;
+    letter-spacing: calc(var(--box) - 1ch);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1' y='1' width='54' height='70' rx='14' fill='%23f6f7fa' stroke='%238b90a7' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left / var(--box) 3.6rem;
+    @apply h-15 self-start rounded-none border-0 focus:ring-0 focus-visible:outline-none;
+  }
+
+  .code:focus {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1.5' y='1.500' width='53' height='69' rx='14' fill='%23fff' stroke='%23000eb4' stroke-width='3'/%3E%3C/svg%3E");
   }
 
   .search-input {
@@ -123,17 +136,26 @@
     }
   }
 
+  .icon-circle {
+    @apply flex size-11 flex-none items-center justify-center rounded-full bg-brand-soft text-brand;
+  }
+
+  /* Kiungo kikubwa chenye icon juu. */
+  .tile {
+    @apply flex flex-col gap-3 rounded-2xl border border-line/70 bg-white p-4 leading-tight font-semibold text-ink shadow-card transition hover:-translate-y-0.5 hover:border-brand hover:no-underline;
+  }
+
   .link-button {
     @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline;
   }
 
   .card {
-    @apply rounded-2xl border border-line bg-white;
+    @apply rounded-2xl border border-line/70 bg-white shadow-card;
   }
 
   /* Orodha ndani ya kadi moja, yenye mistari katikati. */
   .rows {
-    @apply divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white;
+    @apply divide-y divide-line overflow-hidden rounded-2xl border border-line/70 bg-white shadow-card;
   }
 
   .row {
@@ -198,7 +220,7 @@
   }
 
   .empty {
-    @apply flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line px-6 py-14 text-center;
+    @apply flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line bg-white px-6 py-14 text-center;
   }
 
   .top-link {
@@ -206,7 +228,7 @@
   }
 
   .side-link {
-    @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink hover:no-underline aria-[current]:bg-brand-soft aria-[current]:font-semibold aria-[current]:text-brand;
+    @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-white/75 hover:bg-white/10 hover:text-white hover:no-underline aria-[current]:bg-white aria-[current]:font-semibold aria-[current]:text-brand;
   }
 
   /* Menyu ya chini ya simu. */
