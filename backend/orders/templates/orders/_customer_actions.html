@@ -1,11 +1,8 @@
 {# Mteja anaweza kufanya nini kwenye sehemu ya duka hili, kulingana na hatua. #}
 {% load i18n %}
-{% if part.status == "problem" %}
-  <p>{% translate "IGM is looking at this problem and will contact you." %}</p>
-{% endif %}
 {% if part.status == "on_the_way" or part.status == "delivered" or part.status == "problem" %}
   <details>
-    <summary class="button">{% if part.status == "problem" %}{% translate "The problem is solved" %}{% else %}{% translate "I have received it" %}{% endif %}</summary>
+    <summary class="button {% if part.status == 'problem' %}button-soft{% endif %}">{% if part.status == "problem" %}{% translate "The problem is solved" %}{% else %}{% translate "I have received it" %}{% endif %}</summary>
     <form method="post" action="{% url 'orders:received' order.number part.pk %}" class="flex flex-col gap-3 pt-3">
       {% csrf_token %}
       <p>{% translate "Check the product first. After you confirm, your money goes to the shop. If something is wrong, tell us before you confirm." %}</p>
@@ -14,12 +11,13 @@
   </details>
 {% endif %}
 {% if part.status == "on_the_way" or part.status == "delivered" %}
-  <details {% if part.problem_form.errors %}open{% endif %}>
+  <details {% if part.form.errors %}open{% endif %}>
     <summary class="link-button">{% translate "Something is wrong" %}</summary>
-    <form method="post" action="{% url 'orders:problem' order.number part.pk %}" class="flex flex-col gap-2.5 pt-2">
+    <form method="post" action="{% url 'orders:problem' order.number part.pk %}" enctype="multipart/form-data" class="flex flex-col gap-3 pt-2">
       {% csrf_token %}
-      {% include "components/field.html" with field=part.problem_form.problem %}
-      {% include "components/field.html" with field=part.problem_form.problem_details %}
+      {% include "components/field.html" with field=part.form.problem %}
+      {% include "components/field.html" with field=part.form.text %}
+      {% include "orders/_problem_photos.html" %}
       <button class="button button-soft">{% translate "Tell IGM" %}</button>
     </form>
   </details>

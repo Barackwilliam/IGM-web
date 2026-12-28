@@ -1,0 +1,5 @@
+{% load i18n %}
+<div data-photos data-max="3" data-remove="{% translate 'Remove photo' %}" class="photos">
+  {% include "catalog/_photo_picker.html" %}
+</div>
+{% if part.form.photos.errors %}<p class="error">{{ part.form.photos.errors.0 }}</p>{% endif %}

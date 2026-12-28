@@ -10,11 +10,13 @@
 <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
   <div class="flex flex-col gap-5">
     <section class="card p-4 sm:p-5">{% include "orders/_progress.html" %}</section>
-    {% if part.carrier or part.problem %}<section class="card flex flex-col gap-2 p-4 sm:p-5">{% include "orders/_delivery.html" %}</section>{% endif %}
+    {% if part.carrier %}<section class="card flex flex-col gap-2 p-4 sm:p-5">{% include "orders/_delivery.html" %}</section>{% endif %}
+    {% if part.problem %}<div class="card p-4 sm:p-5">{% url "orders:shop_answer" order.number as answer_url %}{% include "orders/_conversation.html" %}</div>{% endif %}
     <section class="card flex flex-col gap-4 p-4 sm:p-5">
       {% include "orders/_items.html" %}
       <dl class="grid grid-cols-[1fr_auto] gap-y-1.5 border-t border-line pt-4 text-[15px]">
         <dt class="text-muted">{% translate "Delivery" %}</dt><dd class="text-right">{{ part.delivery_price|tsh }}</dd>
+        {% if part.refunded %}<dt class="text-muted">{% translate "Returned to the customer" %}</dt><dd class="text-right">&minus;{{ part.refunded|tsh }}</dd>{% endif %}
         {% if part.commission %}<dt class="text-muted">{% translate "IGM's commission" %}</dt><dd class="text-right">&minus;{{ part.commission|tsh }}</dd>{% endif %}
         {% if part.status != "cancelled" %}<dt class="pt-1 text-base font-bold">{% translate "You get" %}</dt><dd class="pt-1 text-right text-lg font-bold">{{ part.shop_share|tsh }}</dd>{% endif %}
       </dl>
@@ -61,6 +63,8 @@
       {% if deliver_form.delivery_photo.errors %}<p class="error">{{ deliver_form.delivery_photo.errors.0 }}</p>{% endif %}
       <button class="button">{% translate "It was delivered" %}</button>
     </form>
+  {% elif part.status == "problem" %}
+    <p class="note">{% translate "The customer reported a problem. Answer it here, then IGM will decide. The money is held until then." %}</p>
   {% elif part.status == "delivered" %}
     <p class="note">{% translate "We are waiting for the customer to confirm." %}</p>
   {% endif %}
@@ -78,4 +82,4 @@
   </aside>
 </div>
 {% endblock %}
-{% block scripts %}{% if part.status == "on_the_way" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if part.status == "on_the_way" or part.status == "problem" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}{% endblock %}

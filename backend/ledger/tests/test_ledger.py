@@ -69,7 +69,7 @@ class MovesTests(LedgerTestCase):
         cancel_part(self.part, self.customer, "customer")
         self.assertEqual(self.money(), {"customer": -40000, "held": 22000, "to_refund": 18000})
         page = self.client.get(reverse("orders:order", args=[self.order.number]))
-        self.assertContains(page, "IGM will return TSh 18,000 to you.")
+        self.assertContains(page, "IGM will return TSh 18,000 to +255755000111.")
 
     def test_money_the_order_does_not_need(self):
         Order.objects.update(pay_before=self.order.pay_before - timedelta(hours=1))

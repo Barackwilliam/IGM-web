@@ -137,6 +137,12 @@ class StorefrontTests(CatalogTestCase):
         other = self.publish()
         self.assertEqual(list(self.product_page().context["similar"]), [other])
 
+    def test_english_until_the_visitor_chooses(self):
+        page = self.client.get("/", headers={"accept-language": "sw"})
+        self.assertContains(page, '<html lang="en"')
+        self.client.post(reverse("set_language"), {"language": "sw", "next": "/"})
+        self.assertContains(self.client.get("/"), '<html lang="sw"')
+
     def test_back_returns_to_same_results(self):
         search = reverse("store:search")
         for came_from, expected in (

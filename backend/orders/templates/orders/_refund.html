@@ -1,0 +1,7 @@
+{# Refund kama mteja anavyoiona. Ya tatizo haitajwi hadi iidhinishwe. #}
+{% load i18n money %}
+{% if refund.status == "sent" %}
+  <p class="rounded-lg bg-good-soft p-3.5 text-[15px] text-good">{% blocktranslate with amount=refund.amount|tsh phone=refund.phone date=refund.sent_at|date:"j M Y" number=refund.transaction_number %}We returned {{ amount }} to {{ phone }} on {{ date }}. Transaction number: {{ number }}.{% endblocktranslate %}</p>
+{% elif refund.status == "approved" or refund.status == "waiting" and refund.kind != "problem" %}
+  <p class="rounded-lg bg-wait-soft p-3.5 text-[15px] text-wait">{% blocktranslate with amount=refund.amount|tsh phone=refund.phone %}IGM will return {{ amount }} to {{ phone }}.{% endblocktranslate %}</p>
+{% endif %}

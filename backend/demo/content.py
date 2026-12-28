@@ -84,6 +84,8 @@ PRODUCTS = [
      "Gauni la kitenge lenye mabega wazi na mkanda. Limeshonwa hapa hapa Dar es Salaam.", 1,
      [("S", "", 75000, 4), ("M", "", 75000, 6), ("L", "", 78000, 3)]),
 ]  # fmt: skip
+COMPLAINT = "Niliagiza namba 42 lakini nimeletewa 39."
+SHOP_ANSWER = "Samahani. Tunaweza kukutumia namba 42 kesho."
 # Zilikuwemo kwenye maonyesho ya kwanza; hazina picha halisi, kwa hiyo zinafichwa.
 RETIRED_PRODUCTS = ["Taa ya sola ya mezani"]
 WAITING_PRODUCT = (

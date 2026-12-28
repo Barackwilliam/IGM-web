@@ -11,13 +11,14 @@ from django.utils import timezone
 
 from accounts.models import User
 from approval.services import approve
-from catalog.images import prepare_image
+from catalog.images import prepare_image, prepare_proof
 from catalog.models import Category, Product, ProductImage
 from catalog.services import add_product
 from delivery.models import Address, DeliveryRate
 from demo import content
 from orders.cart import add_to_cart
 from orders.models import Cart, Commission, ShopOrder
+from orders.problems import answer, report_problem
 from orders.services import advance, confirm_received, place_order
 from orders.summary import summarize
 from payments.models import Payment
@@ -69,6 +70,13 @@ class Command(BaseCommand):
         send(done)
         confirm_received(done, customer)
         send(buy(customer, "T-shirt ya pamba").shop_orders.get())
+        wrong = buy(customer, "Raba za kutembea").shop_orders.get()
+        send(wrong)
+        photo = prepare_proof(read_photo("sneakers"))
+        report_problem(
+            wrong, customer, problem="wrong_product", text=content.COMPLAINT, photos=[photo]
+        )
+        answer(wrong, wrong.shop.owner, text=content.SHOP_ANSWER)
 
     @transaction.atomic
     def update_products(self, staff):

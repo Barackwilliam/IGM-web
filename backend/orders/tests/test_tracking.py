@@ -123,7 +123,7 @@ class CustomerTests(TrackingTestCase):
         self.send()
         response = self.as_customer("problem", problem="damaged")
         self.assertContains(response, "This field is required.")
-        self.as_customer("problem", problem="damaged", problem_details="Kioo kimevunjika")
+        self.as_customer("problem", problem="damaged", text="Kioo kimevunjika")
         self.assertEqual((self.part.status, self.part.problem), ("problem", "damaged"))
         self.client.force_login(self.shop.owner)
         self.assertContains(self.client.get(self.url()), "Kioo kimevunjika")
@@ -136,7 +136,7 @@ class CustomerTests(TrackingTestCase):
         for name in ("received", "problem", "cancel_part"):
             with self.subTest(name):
                 url = reverse(f"orders:{name}", args=[self.order.number, self.part.pk])
-                data = {"problem": "damaged", "problem_details": "x"}
+                data = {"problem": "damaged", "text": "x"}
                 self.assertEqual(self.client.post(url, data).status_code, 404)
         self.part.refresh_from_db()
         self.assertEqual(self.part.status, "on_the_way")
@@ -177,8 +177,10 @@ class StaffTests(TrackingTestCase):
 
         self.client.force_login(self.staff)
         url = reverse("admin:orders_shoporder_change", args=[self.part.pk])
-        self.assertContains(self.client.post(url, {"note": ""}), "This field is required.")
-        self.client.post(url, {"note": "Tumempigia mteja, amepokea"})
+        self.assertContains(
+            self.client.post(url, {"decision": "complete", "note": ""}), "This field is required."
+        )
+        self.client.post(url, {"decision": "complete", "note": "Tumempigia mteja, amepokea"})
         self.part.refresh_from_db()
         self.assertEqual(self.part.status, "completed")
         self.assertTrue(AuditLog.objects.filter(action="order.completed_by_staff").exists())

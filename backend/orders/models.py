@@ -107,6 +107,7 @@ class ShopOrder(models.Model):
         SOLD_OUT = "sold_out", _("The product is out of stock")
         CANNOT_DELIVER = "cannot_deliver", _("The shop cannot deliver there")
         CUSTOMER = "customer", _("The customer cancelled it")
+        NOT_SENT = "not_sent", _("The shop did not send it in time")
         OTHER = "other", _("Another reason")
 
     class Problem(models.TextChoices):
@@ -146,7 +147,10 @@ class ShopOrder(models.Model):
         _("photo of the delivery"), storage=private_storage, upload_to="deliveries/", blank=True
     )
     problem = models.CharField(_("problem"), max_length=20, choices=Problem, blank=True)
-    problem_details = models.TextField(_("problem details"), max_length=1000, blank=True)
+    # Kiasi alichorudishiwa mteja kwa sababu ya tatizo.
+    refunded = models.DecimalField(
+        _("returned to the customer (TSh)"), max_digits=12, decimal_places=2, default=0
+    )
     # Tupu = haijafutwa baada ya kulipiwa.
     cancel_reason = models.CharField(
         _("why was it cancelled?"), max_length=20, choices=CancelReason, blank=True
@@ -173,7 +177,7 @@ class ShopOrder(models.Model):
 
     @property
     def shop_share(self):
-        return self.total - self.commission
+        return self.total - self.refunded - self.commission
 
     @property
     def progress(self):
@@ -228,6 +232,43 @@ class StatusChange(AppendOnlyModel):
 
     def __str__(self):
         return f"{self.shop_order}: {self.to_status}"
+
+
+class ProblemMessage(AppendOnlyModel):
+    """Mazungumzo ya tatizo: mteja, duka na IGM. Ni ushahidi, kwa hiyo hayabadilishwi."""
+
+    MAX_PHOTOS = 3
+    MAX_PER_PART = 30
+
+    shop_order = models.ForeignKey(ShopOrder, on_delete=models.PROTECT, related_name="messages")
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="+")
+    text = models.TextField(max_length=1000)
+    created_at = models.DateTimeField(default=timezone.now)
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return f"{self.sender}: {self.text}"
+
+    @property
+    def sender(self):
+        if self.author_id == self.shop_order.order.customer_id:
+            return _("Customer")
+        if self.author_id == self.shop_order.shop.owner_id:
+            return self.shop_order.shop.name
+        return "IGM"
+
+
+class ProblemPhoto(AppendOnlyModel):
+    message = models.ForeignKey(ProblemMessage, on_delete=models.PROTECT, related_name="photos")
+    photo = models.ImageField(storage=private_storage, upload_to="problems/")
+
+    class Meta:
+        ordering = ["id"]
+
+    def __str__(self):
+        return self.photo.name
 
 
 class OnlyRow(models.Model):

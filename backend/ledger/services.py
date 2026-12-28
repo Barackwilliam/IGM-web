@@ -16,11 +16,12 @@ def hold(part):
 
 
 def release(part):
-    """Mteja amethibitisha: IGM inachukua commission, inayobaki ni ya duka."""
-    held = balances(part.entries)[Account.HELD]
-    commission = min(part.commission, held)
+    """Order imekamilika: ya refund ni ya mteja, IGM inachukua commission, inayobaki ni ya duka."""
+    left = balances(part.entries)[Account.HELD] - part.refunded
+    commission = min(part.commission, left)
+    _move(Reason.PROBLEM, Account.HELD, Account.TO_REFUND, part.refunded, shop_order=part)
     _move(Reason.COMMISSION, Account.HELD, Account.COMMISSION, commission, shop_order=part)
-    _move(Reason.EARNINGS, Account.HELD, Account.READY, held - commission, shop_order=part)
+    _move(Reason.EARNINGS, Account.HELD, Account.READY, left - commission, shop_order=part)
 
 
 def owe_customer(part):
@@ -33,6 +34,15 @@ def receive_unexpected(payment):
     _move(
         Reason.UNEXPECTED, Account.CUSTOMER, Account.REVIEW, payment.received or 0, payment=payment
     )
+
+
+def return_to_customer(refund):
+    """Refund imetumwa: pesa imetoka IGM."""
+    if refund.payment:
+        source, owed = {"payment": refund.payment}, Account.REVIEW
+    else:
+        source, owed = {"shop_order": refund.shop_order}, Account.TO_REFUND
+    _move(Reason.REFUNDED, owed, Account.CUSTOMER, refund.amount, **source)
 
 
 def balances(entries):

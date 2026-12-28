@@ -1,0 +1,29 @@
+{# Mazungumzo ya tatizo. `part.form` ni ya kujibu, `answer_url` ni ya mteja au ya duka. #}
+{% load i18n %}
+<section class="flex flex-col gap-3">
+  <h3 class="font-semibold">{{ part.get_problem_display }}</h3>
+  <ol class="flex flex-col gap-3">
+    {% for message in part.messages.all %}
+      <li class="max-w-[90%] rounded-xl p-3.5 {% if message.author_id == request.user.pk %}self-end bg-brand-soft{% else %}self-start bg-surface{% endif %}">
+        <p class="flex flex-wrap items-baseline justify-between gap-x-4 text-sm"><span class="font-semibold">{% if message.author_id == request.user.pk %}{% translate "You" %}{% else %}{{ message.sender }}{% endif %}</span><span class="text-muted">{{ message.created_at|date:"j M, H:i" }}</span></p>
+        <p class="mt-1 text-[15px] wrap-anywhere whitespace-pre-line">{{ message.text }}</p>
+        {% if message.photos.all %}
+          <p class="mt-2.5 flex flex-wrap gap-2">
+            {% for photo in message.photos.all %}
+              {% url "orders:problem_photo" part.order.number photo.pk as photo_url %}
+              <a href="{{ photo_url }}" class="thumb size-20"><img src="{{ photo_url }}" alt="{% translate 'Photo of the problem' %}" loading="lazy"></a>
+            {% endfor %}
+          </p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+  {% if part.status == "problem" %}
+    <form method="post" action="{{ answer_url }}" enctype="multipart/form-data" class="flex flex-col gap-3 border-t border-line pt-4">
+      {% csrf_token %}
+      {% include "components/field.html" with field=part.form.text %}
+      {% include "orders/_problem_photos.html" %}
+      <button class="button">{% translate "Send message" %}</button>
+    </form>
+  {% endif %}
+</section>

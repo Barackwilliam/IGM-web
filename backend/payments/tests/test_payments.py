@@ -129,7 +129,7 @@ class MoneyTests(PaymentTestCase):
         self.assertContains(page, "We received money that this order did not need")
 
         self.client.force_login(self.staff)
-        self.assertContains(self.client.get(reverse("admin:index")), "Payments to review")
+        self.assertContains(self.client.get(reverse("admin:index")), "Refunds to approve")
         url = reverse("admin:payments_payment_change", args=[payment.pk])
         self.assertContains(self.client.get(url), payment.reference)
         self.assertEqual(self.client.post(url, {"status": "paid"}).status_code, 403)

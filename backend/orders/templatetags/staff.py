@@ -4,7 +4,7 @@ from django.utils.translation import gettext as _
 
 from catalog.models import Product
 from orders.attention import LABELS, needing
-from payments.models import Payment
+from refunds.models import Refund
 from sellers.models import Shop
 
 register = template.Library()
@@ -15,7 +15,7 @@ def waiting_for_staff():
     """Kila kinachosubiri staff: (jina, idadi, ukurasa wenye orodha yake)."""
     shops = reverse("admin:sellers_shop_changelist")
     products = reverse("admin:catalog_product_changelist")
-    payments = reverse("admin:payments_payment_changelist")
+    refunds = reverse("admin:refunds_refund_changelist")
     orders = reverse("admin:orders_shoporder_changelist")
     return [
         (
@@ -29,9 +29,14 @@ def waiting_for_staff():
             f"{products}?status__exact=pending",
         ),
         (
-            _("Payments to review"),
-            Payment.objects.filter(status=Payment.Status.REVIEW).count(),
-            f"{payments}?status__exact=review",
+            _("Refunds to approve"),
+            Refund.objects.filter(status=Refund.Status.WAITING).count(),
+            f"{refunds}?status__exact=waiting",
+        ),
+        (
+            _("Refunds to send"),
+            Refund.objects.filter(status=Refund.Status.APPROVED).count(),
+            f"{refunds}?status__exact=approved",
         ),
         *(
             (label, needing(kind).count(), f"{orders}?attention={kind}")

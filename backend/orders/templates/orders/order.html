@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load i18n money %}
+{% load i18n money static %}
 
 {% block title %}{% translate "Order" %} {{ order.number }}{% endblock %}
 {% block width %}max-w-6xl{% endblock %}
@@ -10,9 +10,12 @@
     <h1>{% if awaiting %}{% translate "Waiting for payment" %}{% elif not cancelled %}{% translate "Your order is confirmed" %}{% else %}{% translate "This order was cancelled" %}{% endif %}</h1>
     <p class="text-muted">{% translate "Order" %} {{ order.number }}, {{ order.created_at|date:"j M Y, H:i" }}</p>
   </div>
-  {% if money_in_review %}
-    <p role="alert" class="rounded-lg bg-wait-soft p-4 text-wait">{% translate "We received money that this order did not need. IGM is checking it and will contact you." %}</p>
-  {% endif %}
+  {% for refund in unexpected %}
+    <div>
+      <p class="mb-1.5">{% translate "We received money that this order did not need." %}</p>
+      {% include "orders/_refund.html" %}
+    </div>
+  {% endfor %}
 
   <div class="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8">
     <div class="flex flex-col gap-4 max-lg:order-last">
@@ -24,10 +27,12 @@
           </div>
           {% include "orders/_progress.html" %}
           {% if part.cancel_reason %}<p>{{ part.get_cancel_reason_display }}</p>{% endif %}
-          {% if part.status == "cancelled" and order.paid_at %}<p class="font-semibold">{% blocktranslate with amount=part.total|tsh %}IGM will return {{ amount }} to you.{% endblocktranslate %}</p>{% endif %}
+          {% for refund in part.refunds.all %}{% include "orders/_refund.html" %}{% endfor %}
           {% include "orders/_delivery.html" %}
           {% include "orders/_items.html" %}
           <p class="flex justify-between border-t border-line pt-3 text-muted"><span>{% translate "Delivery" %}</span><span>{{ part.delivery_price|tsh }}</span></p>
+          {% if part.status == "problem" %}<p class="note">{% translate "IGM is holding your money while this problem is open. Write here, the shop and IGM will see it." %}</p>{% endif %}
+          {% if part.problem %}{% url "orders:answer" order.number part.pk as answer_url %}{% include "orders/_conversation.html" %}{% endif %}
           {% include "orders/_customer_actions.html" %}
         </section>
       {% endfor %}
@@ -58,3 +63,4 @@
     </aside>
   </div>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/photos.js' %}" defer></script>{% endblock %}

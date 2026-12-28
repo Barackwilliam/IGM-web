@@ -12,8 +12,9 @@ from django.views.decorators.http import require_POST, require_safe
 
 from sellers.decorators import shop_required
 
-from .forms import CancelForm, DeliverForm, SendForm
+from .forms import AnswerForm, CancelForm, DeliverForm, SendForm
 from .models import ShopOrder
+from .problems import answer
 from .services import advance, cancel_part
 
 PER_PAGE = 20
@@ -85,6 +86,20 @@ def deliver_page(request, shop, number):
 
 @require_POST
 @shop_required
+def answer_page(request, shop, number):
+    part = _find(shop, number)
+    form = AnswerForm(request.POST, request.FILES)
+    if not form.is_valid():
+        return _show(request, part, form=form)
+    try:
+        answer(part, request.user, **form.cleaned_data)
+    except ValidationError as error:
+        messages.error(request, error.message)
+    return redirect("orders:shop_order", number)
+
+
+@require_POST
+@shop_required
 def cancel_page(request, shop, number):
     part = _find(shop, number)
     form = CancelForm(request.POST)
@@ -116,11 +131,14 @@ def _paid_parts(shop):
 
 
 def _find(shop, number):
-    parts = _paid_parts(shop).prefetch_related("items__variant__product__images", "history")
+    parts = _paid_parts(shop).prefetch_related(
+        "items__variant__product__images", "history", "messages__photos"
+    )
     return get_object_or_404(parts, order__number=number)
 
 
-def _show(request, part, send_form=None, deliver_form=None, cancel_form=None):
+def _show(request, part, form=None, send_form=None, deliver_form=None, cancel_form=None):
+    part.form = form or AnswerForm()
     context = {
         "part": part,
         "order": part.order,

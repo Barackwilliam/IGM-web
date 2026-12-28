@@ -13,12 +13,13 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from delivery.models import Address, DeliveryRate
+from refunds.models import Refund
 
 from .cart import open_cart
-from .forms import CheckoutForm, ProblemForm
-from .models import ShopOrder
+from .forms import AnswerForm, CheckoutForm, ProblemForm
+from .models import ProblemPhoto, ShopOrder
+from .problems import answer, report_problem
 from .services import (
-    advance,
     cancel_expired_orders,
     cancel_part,
     cancel_unpaid,
@@ -114,13 +115,19 @@ def cancel_part_page(request, number, part_id):
 @require_POST
 @login_required
 def problem_page(request, number, part_id):
-    form = _problem_form(part_id, request.POST)
+    form = _part_form(ProblemForm, part_id, request.POST, request.FILES)
     if not form.is_valid():
         return _show_order(request, number, failed=(part_id, form))
-    status = ShopOrder.Status.PROBLEM
-    return _change_part(
-        request, number, part_id, advance, status, request.user, **form.cleaned_data
-    )
+    return _change_part(request, number, part_id, report_problem, request.user, **form.cleaned_data)
+
+
+@require_POST
+@login_required
+def answer_page(request, number, part_id):
+    form = _part_form(AnswerForm, part_id, request.POST, request.FILES)
+    if not form.is_valid():
+        return _show_order(request, number, failed=(part_id, form))
+    return _change_part(request, number, part_id, answer, request.user, **form.cleaned_data)
 
 
 @never_cache
@@ -129,11 +136,24 @@ def problem_page(request, number, part_id):
 def photo_page(request, number, part_id):
     """Picha ya ushahidi: mteja huyo, duka hilo, na staff tu."""
     part = get_object_or_404(ShopOrder, pk=part_id, order__number=number)
+    return _private_photo(request, part, part.delivery_photo)
+
+
+@never_cache
+@require_safe
+@login_required
+def problem_photo_page(request, number, photo_id):
+    order_photos = ProblemPhoto.objects.filter(message__shop_order__order__number=number)
+    photo = get_object_or_404(order_photos, pk=photo_id)
+    return _private_photo(request, photo.message.shop_order, photo.photo)
+
+
+def _private_photo(request, part, photo):
     user = request.user
     allowed = user.is_staff or user.pk in (part.order.customer_id, part.shop.owner_id)
-    if not (allowed and part.delivery_photo):
+    if not (allowed and photo):
         raise Http404
-    return FileResponse(part.delivery_photo.open(), content_type="image/webp")
+    return FileResponse(photo.open(), content_type="image/webp")
 
 
 def _change_part(request, number, part_id, change, *args, **details):
@@ -146,26 +166,31 @@ def _change_part(request, number, part_id, change, *args, **details):
     return redirect("orders:order", number)
 
 
-def _problem_form(part_id, data=None):
+def _part_form(form, part_id, *data):
     """Kila duka lina fomu yake kwenye ukurasa mmoja, kwa hiyo `id` zake zitofautiane."""
-    return ProblemForm(data, auto_id=f"part-{part_id}-%s")
+    return form(*data, auto_id=f"part-{part_id}-%s")
 
 
 def _show_order(request, number, failed=(None, None)):
-    """`failed` ni sehemu ambayo fomu yake ya tatizo ina makosa, na fomu yenyewe."""
+    """`failed` ni sehemu ambayo fomu yake ina makosa, na fomu yenyewe."""
     orders = request.user.orders.prefetch_related(
-        "shop_orders__shop", "shop_orders__history", "shop_orders__items__variant__product__images"
+        "shop_orders__shop",
+        "shop_orders__history",
+        "shop_orders__items__variant__product__images",
+        "shop_orders__messages__photos",
+        "shop_orders__refunds",
     )
     order = get_object_or_404(orders, number=number)
     parts = order.shop_orders.all()
     failed_part, failed_form = failed
     for part in parts:
-        part.problem_form = failed_form if part.pk == failed_part else _problem_form(part.pk)
+        form = AnswerForm if part.status == ShopOrder.Status.PROBLEM else ProblemForm
+        part.form = failed_form if part.pk == failed_part else _part_form(form, part.pk)
     context = {
         "order": order,
         "money_held": any(part.status in ShopOrder.HELD_STATUSES for part in parts),
         "can_pay": bool(settings.PAYMENT_PROVIDER),
-        "money_in_review": order.payments.filter(status="review").exists(),
+        "unexpected": Refund.objects.filter(payment__order=order).order_by("pk"),
         "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
         "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
     }

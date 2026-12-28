@@ -8,8 +8,11 @@ BEST_SELLERS = 5
 
 
 def sales_since(shop, since):
-    """Thamani ya bidhaa zilizouzwa, bila delivery."""
-    return _sold(shop, since).aggregate(total=Sum(_AMOUNT))["total"] or 0
+    """Thamani ya bidhaa zilizouzwa, bila delivery wala pesa waliyorudishiwa wateja."""
+    sold = _sold(shop, since).aggregate(total=Sum(_AMOUNT))["total"] or 0
+    refunded = shop.orders.filter(order__paid_at__gte=since, refunded__gt=0)
+    refunded = refunded.prefetch_related("items")
+    return sold - sum(min(part.refunded, part.products_total) for part in refunded)
 
 
 def best_sellers(shop, since):

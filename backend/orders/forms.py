@@ -4,13 +4,13 @@ from django.utils.translation import gettext_lazy as _
 from catalog.images import prepare_proof
 from delivery.models import Address
 
-from .models import ShopOrder
+from .models import ProblemMessage, ShopOrder
 
 INPUT = {"class": "input"}
 SHOP_REASONS = [
     choice
     for choice in ShopOrder.CancelReason.choices
-    if choice[0] != ShopOrder.CancelReason.CUSTOMER
+    if choice[0] not in (ShopOrder.CancelReason.CUSTOMER, ShopOrder.CancelReason.NOT_SENT)
 ]
 
 
@@ -92,14 +92,38 @@ class DeliverForm(forms.Form):
         return data
 
 
-class ProblemForm(forms.Form):
+class ProblemPhotosInput(forms.FileInput):
+    allow_multiple_selected = True
+
+
+class ProblemPhotosField(forms.FileField):
+    """Picha za tatizo, zimesafishwa: hazina GPS ya aliyepiga."""
+
+    widget = ProblemPhotosInput
+
+    def clean(self, uploads, initial=None):
+        uploads = [super(ProblemPhotosField, self).clean(upload) for upload in uploads or []]
+        if len(uploads) > ProblemMessage.MAX_PHOTOS:
+            raise forms.ValidationError(_("You can add up to 3 photos."))
+        return [prepare_proof(upload) for upload in uploads]
+
+
+class AnswerForm(forms.Form):
+    text = forms.CharField(
+        label=_("Write a message"),
+        max_length=1000,
+        widget=forms.Textarea({**INPUT, "rows": 3}),
+    )
+    photos = ProblemPhotosField(required=False)
+
+
+class ProblemForm(AnswerForm):
     problem = forms.ChoiceField(
         label=_("What is wrong?"),
         choices=[("", _("Choose a problem")), *ShopOrder.Problem.choices],
         widget=forms.Select(INPUT),
     )
-    problem_details = forms.CharField(
-        label=_("Tell us what happened"),
-        max_length=1000,
-        widget=forms.Textarea({**INPUT, "rows": 3}),
-    )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["text"].label = _("Tell us what happened")

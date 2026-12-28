@@ -70,8 +70,9 @@ backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muu
 backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/) na za mteja (storefront.py: /, /search/, /products/, /shops/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
-backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), sales.py (takwimu za mauzo), attention.py (zilizochelewa) + admin.py (staff)
+backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), problems.py (mazungumzo ya tatizo), sales.py (takwimu za mauzo), attention.py (zilizochelewa) + admin.py (staff)
 backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
+backend/refunds/    # kumrudishia mteja pesa: requests.py (maombi), services.py (idhini na kutuma), admin.py
 backend/ledger/     # daftari la pesa: Entry (kutoka akaunti -> kwenda akaunti, append-only), services.balances(), "Your money" ya muuzaji (/shop/money/)
 backend/demo/       # maonyesho kwa mteja: data ya kubuni (`seed_demo`), settings ni config/settings/demo.py, Render inasoma render.yaml
 backend/templates/  # base.html (mteja), base_seller.html (dashibodi), base_auth.html (kuingia), components (icon, field, choices...); templates za app ziko ndani ya app yake
@@ -149,19 +150,21 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Muuzaji anaona order baada ya kulipiwa tu, na sehemu yake pekee. Anaweza kufuta hadi kabla ya kufunga mzigo; stock inarudi, isipokuwa akisema bidhaa imeisha.
 - Mteja anafuta sehemu ya duka hadi kabla ya kufungwa. Akithibitisha kabla duka halijasema "Delivered", hatua zote mbili zinaandikwa kwa jina lake.
 - "Delivered" inahitaji picha au jina la aliyepokea. Picha iko storage ya "private" na inaonekana na mteja huyo, duka hilo na staff tu.
-- Staff wanakamilisha order kwa sababu iliyoandikwa, pale tu ina tatizo au mteja amepitisha muda wa kuthibitisha. Muda wa kuchelewa uko admin ("Order deadlines"), Admin pekee anaubadilisha.
+- Staff wanakamilisha order kwa sababu iliyoandikwa, pale tu ina tatizo au mteja amepitisha muda wa kuthibitisha; na wanaifuta duka likipitisha muda wa kukubali au kutuma. Muda wa kuchelewa uko admin ("Order deadlines"), Admin pekee anaubadilisha.
 - Order inakuwa "Paid" kwa `mark_paid` tu, baada ya sisi kumuuliza provider; ujumbe wake unatufanya tuulize tu, hatuuamini.
-- Pesa isiyohitajika (order imefutwa, imelipwa mara mbili, kiasi si sahihi) inakuwa "review" na staff wanaamua. Majaribio 5 kwa order; kuanza kulipa kunashikilia bidhaa angalau dakika 5.
+- Pesa isiyohitajika (order imefutwa, imelipwa mara mbili, kiasi si sahihi) inakuwa "review" na inarudishwa kwa refund. Majaribio 5 kwa order; kuanza kulipa kunashikilia bidhaa angalau dakika 5.
 - Provider anawekwa kwa `PAYMENT_PROVIDER` kwenye settings; production ni tupu (malipo yamefungwa) hadi gateway halisi iunganishwe.
-- Pesa inahama kwenye daftari ndani ya `change_status` tu: Paid = held, Completed = commission + ready, Cancelled = to_refund. Kosa linarekebishwa kwa mstari mpya.
+- Pesa inahama kwenye daftari ndani ya `change_status` tu: Paid = held, Completed = commission + ready (na refund ya tatizo), Cancelled = to_refund. Nje ya hapo ni refund ikitumwa. Kosa linarekebishwa kwa mstari mpya.
 - Commission inakatwa kwenye bidhaa tu, sio delivery; Admin anaweka asilimia moja kwenye admin (default 0), na order inahifadhi nakala ya siku ya kuagiza. Staff wanaandaa refund na payout, Admin mwingine anaidhinisha. Mwanzoni IGM wanatuma payout wenyewe na kuandika namba ya muamala.
+- Refund: order iliyolipiwa ikifutwa, ombi la pesa yote linajitengeneza; la tatizo, staff wanaandika kiasi. Admin asiye mwandaaji anaidhinisha, staff wanatuma na kuandika namba ya muamala. Pesa inarudi kwenye namba iliyolipa. Za kufutwa hazikataliwi, kwa sababu ni pesa ya mteja.
+- Mazungumzo ya tatizo (mteja, duka, IGM; picha 3 kwa ujumbe) hayafutwi wala kubadilishwa, kwa sababu ni ushahidi.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
 - Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database yake (ya Render, au project ya Supabase ya demo pekee), ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions
-- Lugha ya UI: Kiingereza ni default, na Kiswahili. Maandishi yote ya UI yapite kwenye gettext.
+- Lugha ya UI: Kiingereza ni default hata kwa simu ya Kiswahili (`config/middleware.py`); mtu anachagua Kiswahili mwenyewe. Maandishi yote ya UI yapite kwenye gettext.
 - Ushirikiano: eleza mpango na umwachie William maamuzi kabla ya code; andika sehemu ndogo; onyesha na ueleze code baada ya hapo.
 - Code: safi na rahisi kusoma, functions fupi, comments pale tu sababu haionekani, hakuna kitu cha "baadaye".
 - Sheria za biashara zinakaa kwenye `services.py` ya app.
@@ -181,17 +184,16 @@ Imekamilika:
 - Cart (bila account, inaunganishwa mteja akiingia) na kuagiza: mteja kujisajili, anwani, checkout, orders zake, kufuta na kurudisha kwenye cart.
 - Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff. Daftari la pesa: muuzaji anaona zilizoshikiliwa na zilizo tayari, staff wanaona pesa yote iko wapi.
 - Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu. Dashibodi: mauzo ya siku 30, zinazouzika zaidi, zilizoisha.
-- Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
+- Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo kwa picha na kuandikiana na duka, au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
+- Refund: maombi, idhini ya Admin, kutuma, na mteja kuona namba ya muamala. Kutuma pesa kwenyewe kunafanywa na staff nje ya mfumo hadi gateway ije.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Malipo sehemu ya 3 (matatizo na refund): muundo umeamuliwa, code haijaanza.
 - Maonyesho yanahamia akaunti mpya ya Render na Supabase ya William (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
 - Muonekano mpya (picha halisi) uko kwenye kurasa zote; William na IGM bado hawajauidhinisha. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Kurasa za staff ni Django admin yenye rangi za IGM.
 
 ## 🐛 Bugs zinazojulikana
 - Production bado inahifadhi picha (za bidhaa na za ushahidi) kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
-- Order iliyofungwa ("Packed") lakini haikutumwa haiwezi kufutwa na mtu yeyote, hata staff; ishughulikiwe pamoja na refund.
 - Pillow 13.0.0 ina CVE-2026-137940 (haitugusi: hatutumii ImageMath wala TIFF). Ikitoka fix, sasisha na uondoe `--ignore-vuln` kwenye CI.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
@@ -204,7 +206,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
-9. Malipo, mpango umekubaliwa na William: (3) matatizo (picha, majibu ya muuzaji) na refund, pamoja na uamuzi wa malipo ya "review"; (4) payout; (5) gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
+9. Malipo, mpango umekubaliwa na William: (4) payout kwa maduka; (5) gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
 10. IGM watoe bei halisi za delivery za kila mkoa na asilimia ya commission (LAZIMA kabla ya online).
 11. Kubaliana na mteja lini repo itahamishiwa IGM.
 

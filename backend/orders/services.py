@@ -2,6 +2,7 @@
 
 import secrets
 from datetime import timedelta
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
@@ -12,8 +13,9 @@ from django.utils.translation import gettext as _
 from audit.services import record
 from catalog.models import Product, ProductVariant
 from ledger import services as ledger
+from refunds import requests as refunds
 
-from .attention import staff_can_complete
+from .attention import Decision, decisions
 from .models import Cart, CartItem, Commission, Order, OrderItem, ShopOrder, StatusChange
 from .summary import summarize
 
@@ -26,7 +28,7 @@ NEXT_STATUSES = {
     Status.AWAITING_PAYMENT: {Status.PAID, Status.CANCELLED},
     Status.PAID: {Status.ACCEPTED, Status.CANCELLED},
     Status.ACCEPTED: {Status.PACKED, Status.CANCELLED},
-    Status.PACKED: {Status.ON_THE_WAY},
+    Status.PACKED: {Status.ON_THE_WAY, Status.CANCELLED},
     Status.ON_THE_WAY: {Status.DELIVERED, Status.PROBLEM},
     Status.DELIVERED: {Status.COMPLETED, Status.PROBLEM},
     Status.PROBLEM: {Status.COMPLETED},
@@ -124,18 +126,21 @@ def advance(shop_order, new_status, actor, **details):
 
 @transaction.atomic
 def cancel_part(shop_order, actor, reason):
-    """Duka au mteja anafuta sehemu iliyolipiwa.
-
-    Stock inarudi, isipokuwa duka likisema bidhaa imeisha: isiuzwe tena kwa mwingine.
-    """
+    """Duka au mteja anafuta sehemu iliyolipiwa, hadi kabla ya kufungwa."""
     shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
     if shop_order.status == Status.CANCELLED:
         return
-    if shop_order.status == Status.AWAITING_PAYMENT:  # inafutwa order nzima: cancel_unpaid
+    if shop_order.status not in (Status.PAID, Status.ACCEPTED):
         raise ValidationError(_("This order cannot move to that step."))
-    change_status(shop_order, Status.CANCELLED, actor, cancel_reason=reason)
-    if reason != ShopOrder.CancelReason.SOLD_OUT:
-        _return_stock([shop_order])
+    _cancel_paid(shop_order, actor, reason)
+
+
+@transaction.atomic
+def cancel_by_staff(shop_order, staff, note):
+    """Duka limepitisha muda wa kukubali au kutuma: mteja asiendelee kusubiri."""
+    shop_order = _lock_for_staff(shop_order, staff, Decision.CANCEL)
+    _cancel_paid(shop_order, staff, ShopOrder.CancelReason.NOT_SENT, note)
+    record(staff, "order.cancelled_by_staff", shop_order, {"note": note})
 
 
 @transaction.atomic
@@ -144,6 +149,8 @@ def confirm_received(shop_order, customer):
     shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
     if shop_order.status == Status.COMPLETED:
         return
+    if refunds.is_waiting(shop_order):
+        raise ValidationError(_("IGM is already deciding on your refund."))
     if shop_order.status == Status.ON_THE_WAY:  # duka halijaandika kuwa imefika
         change_status(shop_order, Status.DELIVERED, customer)
     change_status(shop_order, Status.COMPLETED, customer)
@@ -152,13 +159,23 @@ def confirm_received(shop_order, customer):
 @transaction.atomic
 def complete_by_staff(shop_order, staff, note):
     """Uamuzi wa IGM pale mteja asipothibitisha, au tatizo likiisha."""
-    if not (staff.is_active and staff.is_staff):
-        raise PermissionDenied
-    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
-    if not staff_can_complete(shop_order):
-        raise ValidationError(_("This order is not waiting for a decision."))
+    shop_order = _lock_for_staff(shop_order, staff, Decision.COMPLETE)
     change_status(shop_order, Status.COMPLETED, staff, note=note)
     record(staff, "order.completed_by_staff", shop_order, {"note": note})
+
+
+@transaction.atomic
+def settle_problem(shop_order, refunded, admin, note):
+    """Refund ya tatizo imeidhinishwa. Commission inakatwa kwenye bidhaa zilizobaki kulipiwa."""
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if shop_order.status != Status.PROBLEM:
+        raise ValidationError(_("This problem is already closed."))
+    products = shop_order.products_total
+    kept = max(products - refunded, 0)
+    commission = (shop_order.commission * kept / products).quantize(Decimal(1), ROUND_HALF_UP)
+    change_status(
+        shop_order, Status.COMPLETED, admin, note=note, refunded=refunded, commission=commission
+    )
 
 
 def change_status(shop_order, new_status, actor=None, note="", **details):
@@ -206,6 +223,23 @@ def _cancel_if_expired(order):
         return False
     cancel_unpaid(order)
     return True
+
+
+def _cancel_paid(shop_order, actor, reason, note=""):
+    """Stock inarudi, isipokuwa duka likisema bidhaa imeisha: isiuzwe tena kwa mwingine."""
+    change_status(shop_order, Status.CANCELLED, actor, note=note, cancel_reason=reason)
+    if reason != ShopOrder.CancelReason.SOLD_OUT:
+        _return_stock([shop_order])
+    refunds.for_cancelled(shop_order)
+
+
+def _lock_for_staff(shop_order, staff, decision):
+    if not (staff.is_active and staff.is_staff):
+        raise PermissionDenied
+    shop_order = ShopOrder.objects.select_for_update().get(pk=shop_order.pk)
+    if decision not in decisions(shop_order):
+        raise ValidationError(_("This order is not waiting for a decision."))
+    return shop_order
 
 
 def _check(summary, customer, seen_total):

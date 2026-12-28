@@ -10,6 +10,7 @@ from django.utils.translation import gettext as _
 
 from ledger.services import receive_unexpected
 from orders.services import hold_for_payment, mark_paid
+from refunds.requests import for_unexpected
 
 from .models import Payment
 from .provider import NoAnswer, Refused, get_provider
@@ -92,6 +93,7 @@ def _receive(payment, result):
     if not is_right:
         logger.warning("Payment %s: money received but the order does not need it", payment)
         receive_unexpected(payment)
+        for_unexpected(payment)
     return _finish(payment, Status.PAID if is_right else Status.REVIEW)
 
 

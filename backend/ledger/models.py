@@ -24,7 +24,9 @@ class Entry(AppendOnlyModel):
         COMMISSION = "commission", _("Commission")
         EARNINGS = "earnings", _("Released to the shop")
         CANCELLED = "cancelled", _("Order cancelled")
+        PROBLEM = "problem", _("Problem, owed to the customer")
         UNEXPECTED = "unexpected", _("Money the order did not need")
+        REFUNDED = "refunded", _("Returned to the customer")
 
     reason = models.CharField(_("reason"), max_length=20, choices=Reason)
     from_account = models.CharField(_("from"), max_length=20, choices=Account)
