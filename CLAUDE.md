@@ -186,7 +186,7 @@ Imekamilika:
 
 Inaendelea:
 - Malipo sehemu ya 3 (matatizo na refund): muundo umeamuliwa, code haijaanza.
-- Maonyesho yako hewani: https://igm-demo-jhjr.onrender.com (inalala isipotumika; password iko Render > Environment).
+- Maonyesho yanahamia akaunti mpya ya Render na Supabase ya William (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
 - Muonekano mpya (picha halisi) uko kwenye kurasa zote; William na IGM bado hawajauidhinisha. Logo halisi (PNG/SVG) inasubiriwa; sasa kuna neno "IGM". Kurasa za staff ni Django admin yenye rangi za IGM.
 
 ## 🐛 Bugs zinazojulikana
