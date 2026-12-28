@@ -48,7 +48,6 @@
       </dl>
       {% if summary.has_problems %}<p class="error">{% translate "Fix the products marked in red before you order." %}</p>{% endif %}
       {% if summary.can_order %}<a href="{% url 'orders:checkout' %}" class="button">{% translate "Check out" %}</a>{% endif %}
-      <p class="flex gap-2 text-sm text-muted">{% include "components/icon.html" with icon="shield" class="size-5" %}{% translate "IGM holds your money until you confirm that you received your products." %}</p>
     </aside>
   </div>
 {% else %}

@@ -165,6 +165,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 
 ## 📐 Conventions
 - Lugha ya UI: Kiingereza ni default hata kwa simu ya Kiswahili (`config/middleware.py`); mtu anachagua Kiswahili mwenyewe. Maandishi yote ya UI yapite kwenye gettext.
+- Usitangaze kwenye kurasa kwamba pesa ya mteja inashikiliwa (uamuzi wa William): itaelezwa kwenye Terms and Conditions. Inabaki pale tu ina maana kwa kitendo: mteja anapothibitisha kupokea, na ukurasa wa pesa wa muuzaji.
 - Ushirikiano: eleza mpango na umwachie William maamuzi kabla ya code; andika sehemu ndogo; onyesha na ueleze code baada ya hapo.
 - Code: safi na rahisi kusoma, functions fupi, comments pale tu sababu haionekani, hakuna kitu cha "baadaye".
 - Sheria za biashara zinakaa kwenye `services.py` ya app.
@@ -202,7 +203,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 2. IGM wakague categories za kuanzia (`catalog/starting_categories.py`) na waidhinishe muonekano wa muuzaji na mteja.
 3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Supabase Storage kwa picha; za ushahidi ziwe bucket ya private (LAZIMA kabla ya online).
-5. Kuamua AI ya kulipia na kuandika sera ya faragha (LAZIMA kabla ya wauzaji halisi kuitumia).
+5. Kuamua AI ya kulipia na kuandika sera ya faragha na Terms and Conditions (ikieleza pesa kushikiliwa, refund na return; mwanasheria azikague) (LAZIMA kabla ya online).
 6. MFA kwa staff, rate limiting ya login na kujisajili, kuthibitisha simu, na "nimesahau password" (LAZIMA kabla ya kuweka mfumo online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.

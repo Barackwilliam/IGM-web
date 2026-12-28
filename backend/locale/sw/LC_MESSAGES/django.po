@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 04:40+0300\n"
+"POT-Creation-Date: 2026-12-28 04:44+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -846,11 +846,11 @@ msgstr "Maduka kutoka Tanzania nzima"
 
 #: catalog/templates/store/home.html:12
 msgid ""
-"Buy from shops that IGM has checked. They are paid only after you receive "
-"your order."
+"Clothes, phones, things for your home and more, from shops that IGM has "
+"checked."
 msgstr ""
-"Nunua kwenye maduka yaliyokaguliwa na IGM. Yanalipwa baada ya wewe kupokea "
-"mzigo."
+"Nguo, simu, vitu vya nyumbani na vingine, kwenye maduka yaliyokaguliwa na "
+"IGM."
 
 #: catalog/templates/store/home.html:13
 msgid "Start shopping"
@@ -865,12 +865,12 @@ msgid "IGM checks every shop and product"
 msgstr "IGM inakagua kila duka na bidhaa"
 
 #: catalog/templates/store/home.html:21
-msgid "Protected payment"
-msgstr "Malipo salama"
+msgid "Easy payment"
+msgstr "Malipo rahisi"
 
 #: catalog/templates/store/home.html:21
-msgid "We hold your money until you confirm"
-msgstr "Tunashikilia pesa yako hadi uthibitishe"
+msgid "Pay with mobile money"
+msgstr "Lipa kwa simu yako"
 
 #: catalog/templates/store/home.html:22
 msgid "Delivery you can follow"
@@ -947,26 +947,22 @@ msgid "Standard"
 msgstr "Ya kawaida"
 
 #: catalog/templates/store/product.html:69
-msgid "IGM holds your money until you confirm that you received it."
-msgstr "IGM inashikilia pesa yako hadi uthibitishe kuwa umeipokea."
-
-#: catalog/templates/store/product.html:70
 msgid ""
 "The price of delivery depends on your region. You see it in the cart before "
 "you pay."
 msgstr ""
 "Bei ya delivery inategemea mkoa wako. Unaiona kwenye kikapu kabla ya kulipa."
 
-#: catalog/templates/store/product.html:74
+#: catalog/templates/store/product.html:73
 msgid "About this product"
 msgstr "Kuhusu bidhaa hii"
 
-#: catalog/templates/store/product.html:82
+#: catalog/templates/store/product.html:81
 #: catalog/templates/store/search.html:16
 msgid "Shop approved by IGM"
 msgstr "Duka limekubaliwa na IGM"
 
-#: catalog/templates/store/product.html:91
+#: catalog/templates/store/product.html:90
 msgid "You may also like"
 msgstr "Huenda ukapenda pia"
 
@@ -1723,7 +1719,7 @@ msgstr "Kikapu chako"
 msgid "Summary"
 msgstr "Muhtasari"
 
-#: orders/templates/orders/_cart.html:28 orders/templates/orders/order.html:49
+#: orders/templates/orders/_cart.html:28 orders/templates/orders/order.html:48
 msgid "Deliver to"
 msgstr "Mahali pa kupeleka"
 
@@ -1746,17 +1742,11 @@ msgstr "Rekebisha bidhaa zenye maandishi mekundu kabla ya kuagiza."
 msgid "Check out"
 msgstr "Endelea kuagiza"
 
-#: orders/templates/orders/_cart.html:51 orders/templates/orders/order.html:47
-#: payments/templates/payments/pay.html:25
-msgid ""
-"IGM holds your money until you confirm that you received your products."
-msgstr "IGM inashikilia pesa yako hadi uthibitishe kuwa umepokea bidhaa zako."
-
-#: orders/templates/orders/_cart.html:57
+#: orders/templates/orders/_cart.html:56
 msgid "Nothing here yet. What you choose will wait for you here."
 msgstr "Bado hakuna kitu. Utakachochagua kitakusubiri hapa."
 
-#: orders/templates/orders/_cart.html:58 orders/templates/orders/list.html:32
+#: orders/templates/orders/_cart.html:57 orders/templates/orders/list.html:32
 msgid "See products"
 msgstr "Ona bidhaa"
 
@@ -1939,12 +1929,8 @@ msgid "We received money that this order did not need."
 msgstr "Tulipokea pesa ambayo oda hii haikuihitaji."
 
 #: orders/templates/orders/order.html:34
-msgid ""
-"IGM is holding your money while this problem is open. Write here, the shop "
-"and IGM will see it."
-msgstr ""
-"IGM inashikilia pesa yako hadi tatizo hili liishe. Andika hapa, duka na IGM "
-"wataona."
+msgid "Write here, the shop and IGM will see it."
+msgstr "Andika hapa, duka na IGM wataona."
 
 #: orders/templates/orders/order.html:44
 #, python-format
@@ -1961,12 +1947,12 @@ msgstr "Kulipa mtandaoni bado hakujawa tayari."
 msgid "Pay"
 msgstr "Lipa"
 
-#: orders/templates/orders/order.html:55
+#: orders/templates/orders/order.html:54
 #: orders/templates/orders/shop_order.html:78
 msgid "Cancel this order"
 msgstr "Futa oda hii"
 
-#: orders/templates/orders/order.html:60
+#: orders/templates/orders/order.html:59
 msgid "Put the products back in my cart"
 msgstr "Rudisha bidhaa kwenye kikapu"
 
@@ -2011,12 +1997,8 @@ msgid "It was delivered"
 msgstr "Umefika kwa mteja"
 
 #: orders/templates/orders/shop_order.html:67
-msgid ""
-"The customer reported a problem. Answer it here, then IGM will decide. The "
-"money is held until then."
-msgstr ""
-"Mteja ameripoti tatizo. Mjibu hapa, kisha IGM itaamua. Pesa inashikiliwa "
-"hadi hapo."
+msgid "The customer reported a problem. Answer it here, then IGM will decide."
+msgstr "Mteja ameripoti tatizo. Mjibu hapa, kisha IGM itaamua."
 
 #: orders/templates/orders/shop_order.html:69
 msgid "We are waiting for the customer to confirm."
@@ -2132,7 +2114,7 @@ msgstr ""
 "Tutatuma ombi kwenye simu hii. Weka PIN yako kwenye simu, kamwe sio hapa. "
 "Tumekushikia bidhaa zako hadi saa %(time)s."
 
-#: payments/templates/payments/pay.html:29
+#: payments/templates/payments/pay.html:28
 msgid ""
 "Practice only, no money is taken. A number ending in 1 has no balance, one "
 "ending in 2 never answers."
@@ -2506,7 +2488,7 @@ msgid "Open shop"
 msgstr "Fungua duka"
 
 #: sellers/templates/sellers/sign_up.html:4
-#: templates/components/site_strip.html:9
+#: templates/components/site_strip.html:6
 msgid "Sell on IGM"
 msgstr "Uza kupitia IGM"
 
@@ -2568,8 +2550,8 @@ msgid "Total. It must match the money at the provider."
 msgstr "Jumla. Lazima ilingane na pesa iliyoko kwa mtoa huduma."
 
 #: templates/base_auth.html:24
-msgid "The shop is paid only after you confirm that you received your order."
-msgstr "Duka linalipwa baada ya wewe kuthibitisha kuwa umepokea mzigo wako."
+msgid "Everything you need, from shops all over Tanzania."
+msgstr "Kila unachohitaji, kutoka maduka ya Tanzania nzima."
 
 #: templates/base_seller.html:10 templates/base_seller.html:39
 #: templates/components/top_links.html:5
@@ -2619,6 +2601,6 @@ msgstr "Uza"
 msgid "Manage your shop"
 msgstr "Simamia duka lako"
 
-#: templates/components/site_strip.html:6
-msgid "Your money is safe until delivery"
-msgstr "Pesa yako iko salama hadi upokee mzigo"
+#: templates/components/site_strip.html:4
+msgid "Checked shops from all over Tanzania"
+msgstr "Maduka yaliyokaguliwa, Tanzania nzima"

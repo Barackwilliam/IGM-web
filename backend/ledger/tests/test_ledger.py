@@ -143,11 +143,6 @@ class PagesTests(LedgerTestCase):
         self.client.force_login(self.part.shop.owner)
         self.assertContains(self.client.get(reverse("ledger:shop")), "Your sales will appear here.")
 
-    def test_customer_is_told_the_money_is_held(self):
-        mark_paid(self.order)
-        page = self.client.get(reverse("orders:order", args=[self.order.number]))
-        self.assertContains(page, "IGM holds your money")
-
     def test_staff_see_where_the_money_is(self):
         mark_paid(self.order)
         url = reverse("admin:ledger_entry_changelist")

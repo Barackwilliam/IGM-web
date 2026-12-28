@@ -9,7 +9,7 @@
   <section class="grid overflow-hidden rounded-2xl bg-brand text-white lg:grid-cols-[5fr_7fr]">
     <div class="flex flex-col items-start justify-center gap-4 p-6 sm:p-10 lg:order-first lg:py-16">
       <h1 class="text-[32px] leading-[1.08] font-extrabold sm:text-5xl">{% translate "Shops from all over Tanzania" %}</h1>
-      <p class="max-w-md text-[17px] text-white/85">{% translate "Buy from shops that IGM has checked. They are paid only after you receive your order." %}</p>
+      <p class="max-w-md text-[17px] text-white/85">{% translate "Clothes, phones, things for your home and more, from shops that IGM has checked." %}</p>
       <a href="{% url 'store:search' %}" class="button button-sun mt-1 w-auto">{% translate "Start shopping" %}</a>
     </div>
     <img src="{% static 'img/market-small.webp' %}" srcset="{% static 'img/market-small.webp' %} 780w, {% static 'img/market.webp' %} 1400w" sizes="(min-width: 1024px) 800px, 60vw"
@@ -18,7 +18,7 @@
 
   <ul class="grid gap-x-8 gap-y-4 border-b border-line pb-7 text-[15px] sm:grid-cols-3">
     <li class="flex gap-3">{% include "components/icon.html" with icon="shield" class="size-6 text-brand" %}<span><strong class="block">{% translate "Checked shops" %}</strong><span class="text-muted">{% translate "IGM checks every shop and product" %}</span></span></li>
-    <li class="flex gap-3">{% include "components/icon.html" with icon="money" class="size-6 text-brand" %}<span><strong class="block">{% translate "Protected payment" %}</strong><span class="text-muted">{% translate "We hold your money until you confirm" %}</span></span></li>
+    <li class="flex gap-3">{% include "components/icon.html" with icon="money" class="size-6 text-brand" %}<span><strong class="block">{% translate "Easy payment" %}</strong><span class="text-muted">{% translate "Pay with mobile money" %}</span></span></li>
     <li class="flex gap-3">{% include "components/icon.html" with icon="truck" class="size-6 text-brand" %}<span><strong class="block">{% translate "Delivery you can follow" %}</strong><span class="text-muted">{% translate "See every step of your order" %}</span></span></li>
   </ul>
 

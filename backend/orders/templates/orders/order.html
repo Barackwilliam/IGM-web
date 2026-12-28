@@ -31,7 +31,7 @@
           {% include "orders/_delivery.html" %}
           {% include "orders/_items.html" %}
           <p class="flex justify-between border-t border-line pt-3 text-muted"><span>{% translate "Delivery" %}</span><span>{{ part.delivery_price|tsh }}</span></p>
-          {% if part.status == "problem" %}<p class="note">{% translate "IGM is holding your money while this problem is open. Write here, the shop and IGM will see it." %}</p>{% endif %}
+          {% if part.status == "problem" %}<p class="note">{% translate "Write here, the shop and IGM will see it." %}</p>{% endif %}
           {% if part.problem %}{% url "orders:answer" order.number part.pk as answer_url %}{% include "orders/_conversation.html" %}{% endif %}
           {% include "orders/_customer_actions.html" %}
         </section>
@@ -44,7 +44,6 @@
         <p class="rounded-lg bg-wait-soft p-3.5 text-[15px] text-wait">{% blocktranslate with time=order.pay_before|time:"H:i" %}Your products are held until {{ time }}.{% endblocktranslate %}{% if not can_pay %} {% translate "Paying online is not ready yet." %}{% endif %}</p>
         {% if can_pay %}<a href="{% url 'payments:pay' order.number %}" class="button">{% translate "Pay" %} {{ order.total|tsh }}</a>{% endif %}
       {% endif %}
-      {% if money_held %}<p class="flex gap-2 text-[15px] text-muted">{% include "components/icon.html" with icon="shield" class="size-5" %}{% translate "IGM holds your money until you confirm that you received your products." %}</p>{% endif %}
       <div class="border-t border-line pt-4 text-[15px]">
         <h2 class="mb-1 text-sm">{% translate "Deliver to" %}</h2>
         <p class="wrap-anywhere">{{ order.recipient }}, {{ order.phone }}<br>{{ order.street }}{% if order.landmark %}, {{ order.landmark }}{% endif %}, {{ order.get_region_display }}</p>

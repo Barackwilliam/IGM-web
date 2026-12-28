@@ -22,7 +22,6 @@
     </form>
     <ul class="flex flex-col gap-3 border-t border-line pt-5 text-[15px] text-muted">
       <li class="flex gap-3">{% include "components/icon.html" with icon="phone" class="size-5.5 text-brand" %}<span>{% blocktranslate with time=order.pay_before|time:"H:i" %}We will send a request to this phone. Enter your PIN there, never here. Your products are held until {{ time }}.{% endblocktranslate %}</span></li>
-      <li class="flex gap-3">{% include "components/icon.html" with icon="shield" class="size-5.5 text-brand" %}<span>{% translate "IGM holds your money until you confirm that you received your products." %}</span></li>
     </ul>
   </section>
   {% if is_practice %}

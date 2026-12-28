@@ -64,7 +64,7 @@
       <button class="button">{% translate "It was delivered" %}</button>
     </form>
   {% elif part.status == "problem" %}
-    <p class="note">{% translate "The customer reported a problem. Answer it here, then IGM will decide. The money is held until then." %}</p>
+    <p class="note">{% translate "The customer reported a problem. Answer it here, then IGM will decide." %}</p>
   {% elif part.status == "delivered" %}
     <p class="note">{% translate "We are waiting for the customer to confirm." %}</p>
   {% endif %}
