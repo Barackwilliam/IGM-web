@@ -26,7 +26,10 @@ html[data-theme="light"],
 }
 
 #site-name a {
-  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
   font-weight: 800;
 }
 

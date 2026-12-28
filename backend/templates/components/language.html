@@ -2,7 +2,7 @@
 <form method="post" action="{% url 'set_language' %}">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
-  <button name="language" value="{% if language == 'sw' %}en{% else %}sw{% endif %}" class="flex min-h-11 items-center gap-1.5 px-1 text-sm font-medium hover:underline">
+  <button name="language" value="{% if language == 'sw' %}en{% else %}sw{% endif %}" class="flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium hover:underline">
     {% include "components/icon.html" with icon="globe" class="size-4.5" %}{% if language == "sw" %}English{% else %}Kiswahili{% endif %}
   </button>
 </form>

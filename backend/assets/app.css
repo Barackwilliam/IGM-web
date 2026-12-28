@@ -76,7 +76,7 @@
   }
 
   .input {
-    @apply min-h-12 w-full resize-y rounded-lg border border-[#8b90a7] bg-white px-3.5 py-2 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger;
+    @apply min-h-12 w-full resize-y rounded-xl border border-[#8b90a7] bg-white px-3.5 py-2 text-base placeholder:text-muted focus:border-brand focus:ring-3 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-danger;
   }
 
   select.input {
@@ -89,7 +89,7 @@
   }
 
   .button {
-    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 text-center font-semibold text-white transition hover:bg-brand-dark hover:text-white hover:no-underline active:scale-[0.985];
+    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-5 text-center font-semibold text-white transition hover:bg-brand-dark hover:text-white hover:no-underline active:scale-[0.985];
   }
 
   .button-soft {
@@ -100,17 +100,36 @@
     @apply bg-sun text-ink hover:bg-white hover:text-ink;
   }
 
+  .search-input {
+    @apply rounded-full border-transparent bg-surface pr-16 pl-5 focus:bg-white;
+  }
+
+  .section-title {
+    @apply text-[26px] leading-tight font-extrabold tracking-[-0.02em] lg:text-[34px];
+  }
+
+  /* Eneo la bluu lenye tai wa logo nyuma yake. */
+  .on-brand {
+    @apply relative overflow-hidden bg-brand text-white;
+
+    &::before {
+      @apply absolute -bottom-1/4 -left-16 aspect-square h-[130%] bg-contain bg-no-repeat opacity-10;
+      background-image: url("../img/eagle.svg");
+      content: "";
+    }
+  }
+
   .link-button {
     @apply inline-flex min-h-11 items-center gap-1.5 text-[15px] font-semibold text-brand hover:underline;
   }
 
   .card {
-    @apply rounded-xl border border-line bg-white;
+    @apply rounded-2xl border border-line bg-white;
   }
 
   /* Orodha ndani ya kadi moja, yenye mistari katikati. */
   .rows {
-    @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-white;
+    @apply divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white;
   }
 
   .row {
@@ -126,7 +145,7 @@
   }
 
   .chip {
-    @apply flex min-h-11 flex-none items-center rounded-lg border border-line bg-white px-3.5 text-[15px] font-medium text-ink hover:border-brand hover:no-underline aria-[current]:border-brand aria-[current]:bg-brand-soft aria-[current]:text-brand;
+    @apply flex min-h-11 flex-none items-center rounded-full border border-line bg-white px-4 text-[15px] font-medium text-ink hover:border-brand hover:no-underline aria-[current]:border-brand aria-[current]:bg-brand-soft aria-[current]:text-brand;
   }
 
   select.chip {
@@ -139,7 +158,7 @@
   }
 
   .note {
-    @apply rounded-lg bg-surface p-4 text-[15px];
+    @apply rounded-xl bg-surface p-4 text-[15px];
   }
 
   .error {
@@ -167,7 +186,7 @@
   }
 
   .thumb {
-    @apply block size-16 flex-none overflow-hidden rounded-lg bg-surface;
+    @apply block size-16 flex-none overflow-hidden rounded-xl bg-surface;
 
     img {
       @apply size-full object-cover;
@@ -175,15 +194,15 @@
   }
 
   .empty {
-    @apply flex flex-col items-center gap-4 rounded-xl border border-dashed border-line px-6 py-14 text-center;
+    @apply flex flex-col items-center gap-4 rounded-2xl border border-dashed border-line px-6 py-14 text-center;
   }
 
   .top-link {
-    @apply flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-[15px] text-ink hover:bg-surface hover:no-underline;
+    @apply flex min-h-11 items-center gap-2 rounded-full px-2.5 text-[15px] text-ink hover:bg-surface hover:no-underline;
   }
 
   .side-link {
-    @apply flex min-h-11 items-center gap-3 rounded-lg px-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink hover:no-underline aria-[current]:bg-brand-soft aria-[current]:font-semibold aria-[current]:text-brand;
+    @apply flex min-h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-muted hover:bg-surface hover:text-ink hover:no-underline aria-[current]:bg-brand-soft aria-[current]:font-semibold aria-[current]:text-brand;
   }
 
   /* Menyu ya chini ya simu. */

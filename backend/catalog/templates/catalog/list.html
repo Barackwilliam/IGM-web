@@ -12,8 +12,8 @@
         <a href="{% querystring status=filter.status page=None %}" {% if filter.status == status %}aria-current="true"{% endif %}>{{ filter.label }} {{ filter.count }}</a>
       {% endfor %}
     </nav>
-    <form role="search" class="flex max-w-xl">
-      <input type="search" name="q" value="{{ query }}" class="input min-h-11 rounded-r-none border-r-0" enterkeyhint="search"
+    <form role="search" class="relative max-w-xl">
+      <input type="search" name="q" value="{{ query }}" class="input search-input border-line bg-white" enterkeyhint="search"
              aria-label="{% translate 'Search your products' %}" placeholder="{% translate 'Search your products' %}">
       {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
       {% include "components/search_button.html" %}

@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#000eb4">
   <title>{% block title %}{% endblock %} | IGM</title>
+  <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/app-icon.png' %}">
   <link rel="preload" href="{% static 'fonts/figtree.woff2' %}" as="font" type="font/woff2" crossorigin>
   {% block head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
@@ -13,14 +15,13 @@
 </head>
 <body class="flex min-h-dvh flex-col bg-white text-ink">
 {% block shell %}
-  {% include "components/site_strip.html" %}
-  <header class="sticky top-0 z-40 border-b border-line bg-white">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 px-4 py-2 sm:px-6 lg:flex-nowrap lg:gap-x-8 lg:py-3">
+  <header class="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 px-4 py-2 sm:px-6 lg:flex-nowrap lg:gap-x-8 lg:py-2.5">
       <a href="{% url 'store:home' %}" aria-label="IGM" class="flex min-h-11 items-center hover:no-underline">{% include "components/logo.html" %}</a>
       <div class="order-last w-full pt-1 pb-1.5 lg:order-none lg:w-auto lg:grow lg:p-0">
         {% block search %}
-          <form action="{% url 'store:search' %}" role="search" class="flex">
-            <input type="search" name="q" maxlength="100" class="input min-h-11 rounded-r-none border-r-0" enterkeyhint="search"
+          <form action="{% url 'store:search' %}" role="search" class="relative">
+            <input type="search" name="q" maxlength="100" class="input search-input" enterkeyhint="search"
                    aria-label="{% translate 'What are you looking for?' %}" placeholder="{% translate 'What are you looking for?' %}">
             {% include "components/search_button.html" %}
           </form>
