@@ -115,6 +115,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS: domains za production
 - DEMO_PASSWORD: password ya akaunti zote za maonyesho (config.settings.demo tu; Render inaitengeneza)
 - MAP_TILES, MAP_ATTRIBUTION (hiari; tupu = OpenStreetMap)
+- S3_ENDPOINT, S3_REGION, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY: Supabase Storage (S3 ya Supabase). S3_ENDPOINT tupu = picha zinakaa kwenye disk
 - GEMINI_API_KEY (hiari; tupu = AI imezimwa), GEMINI_MODEL, AI_MONTHLY_LIMIT
 
 ## 🧭 Maamuzi muhimu
@@ -141,6 +142,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Kila bidhaa inakaguliwa na IGM. Bei, stock, size/rangi na kiwango cha chini ni huru; jina, maelezo, category au picha vikibadilika inarudi kwenye ukaguzi na kufichwa.
 - Categories zinaundwa na IGM pekee, zina jina la Kiingereza na Kiswahili. Za kuanzia zinapakiwa mara moja kwa `load_categories`; baada ya hapo zinabadilishwa kwenye admin tu.
 - Picha 1-6 (JPG/PNG/WebP, hadi 10 MB) zinaandikwa upya kama WebP 1600px + ya kati 800px (kurasa za mteja) + thumbnail 400px; EXIF inaondolewa kwa sababu ina GPS ya muuzaji.
+- Picha ziko Supabase Storage kupitia S3 API (`config/buckets.py`, django-storages): bucket `products` ni public na browser inazipata moja kwa moja; `private` (ushahidi) inapita kwenye view inayokagua ruhusa.
 - Kuongeza bidhaa ni ukurasa mmoja (sio miwili kama michoro), na picha zinapunguzwa kwenye browser hadi 1600px, ili muuzaji asitumie data nyingi wala kupakia mara mbili.
 - Bidhaa mpya inatumwa IGM moja kwa moja duka likiwa limekubaliwa; kabla ya hapo inabaki draft na muuzaji anaituma mwenyewe baadaye.
 - Mapendekezo ya AI hayahifadhiwi kwenye bidhaa hadi muuzaji ayathibitishe.
@@ -203,11 +205,10 @@ Imekamilika:
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- Maonyesho yanahamia akaunti mpya ya Render na Supabase ya William (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
-- Muonekano mpya uko kwenye kurasa zote, pamoja na za kuingia, akaunti, orders, muuzaji na staff; William na IGM bado hawajauidhinisha. Logo ni SVG iliyochorwa upya kutoka picha ya William; IGM wakiwa na file asili (AI/SVG), ibadilishwe. Kurasa za staff ni Django admin iliyovalishwa `static/css/admin.css` na `templates/admin/`.
+- William anaweka maonyesho mwenyewe kwenye akaunti mpya ya Render na Supabase (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
+- Muonekano mpya uko kwenye kurasa zote, pamoja na za kuingia, akaunti, orders, muuzaji na staff; William ameukubali, IGM bado. Logo ni SVG iliyochorwa upya kutoka picha ya William; IGM wakiwa na file asili (AI/SVG), ibadilishwe. Kurasa za staff ni Django admin iliyovalishwa `static/css/admin.css` na `templates/admin/`.
 
 ## 🐛 Bugs zinazojulikana
-- Production bado inahifadhi picha (za bidhaa na za ushahidi) kwenye disk ya Render, ambayo inafutwa kila deploy: unganisha Supabase Storage kabla ya kuweka online.
 - Pillow 13.0.0 ina CVE-2026-137940 (haitugusi: hatutumii ImageMath wala TIFF). Ikitoka fix, sasisha na uondoe `--ignore-vuln` kwenye CI.
 
 ## 🎯 Hatua zinazofuata (kwa kipaumbele)
@@ -215,7 +216,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
 2. IGM wakague categories za kuanzia (`catalog/starting_categories.py`) na waidhinishe muonekano wa muuzaji na mteja.
 3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
-4. Supabase Storage kwa picha; za ushahidi ziwe bucket ya private (LAZIMA kabla ya online).
+4. Kujaribu Supabase Storage kwa buckets halisi (code imepimwa na S3 ya kuigiza tu) (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha na Terms and Conditions (ikieleza pesa kushikiliwa, refund na return; mwanasheria azikague) (LAZIMA kabla ya online).
 6. Kuunganisha kampuni ya SMS (class moja kwenye `notifications/`), na siku ya kwanza Render kuthibitisha kuwa header ya CF-Connecting-IP inafika na haiwezi kughushiwa (`CLIENT_IP_HEADER`) (LAZIMA kabla ya online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
@@ -224,4 +225,4 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 10. IGM watoe bei halisi za delivery za kila mkoa na asilimia ya commission (LAZIMA kabla ya online).
 11. Kubaliana na mteja lini repo itahamishiwa IGM.
 
-Ilisasishwa mwisho: 2026-12-28 (Claude ataisasisha kila update).
+Ilisasishwa mwisho: 2026-12-29 (Claude ataisasisha kila update).

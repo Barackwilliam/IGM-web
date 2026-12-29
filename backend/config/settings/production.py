@@ -2,6 +2,8 @@
 
 from django.core.exceptions import ImproperlyConfigured
 
+from config.buckets import bucket_storages
+
 from .base import *
 
 
@@ -30,6 +32,15 @@ DATABASES["default"].setdefault("OPTIONS", {}).setdefault("sslmode", "require")
 STORAGES["staticfiles"] = {
     "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
 }
+
+# Tupu = disk ya server, ambayo Render inaifuta kila deploy.
+if env("S3_ENDPOINT", default=""):
+    STORAGES |= bucket_storages(
+        endpoint=required("S3_ENDPOINT"),
+        region=required("S3_REGION"),
+        access_key=required("S3_ACCESS_KEY_ID"),
+        secret_key=required("S3_SECRET_ACCESS_KEY"),
+    )
 
 # Render inamalizia TLS kwenye proxy yake na kuweka header hii.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
