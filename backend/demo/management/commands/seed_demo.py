@@ -3,6 +3,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
+from django.contrib.auth.hashers import make_password
 from django.core.files.base import ContentFile
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
@@ -38,17 +39,25 @@ class Command(BaseCommand):
     def handle(self, **options):
         if not settings.DEMO_PASSWORD:
             raise CommandError("DEMO_PASSWORD inahitajika.")
-        people = {phone: self.person(phone, name, role) for phone, name, role in content.PEOPLE}
+        # Hash moja kwa wote: kila moja ni sekunde kadhaa kwenye CPU ndogo ya server ya bure.
+        password = make_password(settings.DEMO_PASSWORD)
+        people = {person[0]: self.person(*person, password) for person in content.PEOPLE}
         if not Shop.objects.exists():
+            self.report("Najaza maduka, bidhaa na orders za mfano. Inachukua dakika chache.")
             self.fill(people)
         self.update_products(people["0700000002"])
+        self.report("Nakagua picha.")
         restore_photos()
-        self.stdout.write("Data ya maonyesho iko tayari.")
+        self.report("Data ya maonyesho iko tayari.")
 
-    def person(self, phone, name, role):
+    def report(self, text):
+        self.stdout.write(text)
+        self.stdout.flush()  # ionekane kwenye logs za server hapohapo
+
+    def person(self, phone, name, role, password):
         user = User.objects.filter(phone=f"+255{phone[1:]}").first()
         user = user or User.objects.create_user(phone, full_name=name, role=role)
-        user.set_password(settings.DEMO_PASSWORD)
+        user.password = password
         user.phone_verified_at = user.phone_verified_at or timezone.now()
         user.save()
         return user
@@ -65,6 +74,7 @@ class Command(BaseCommand):
             approve(new_shop(people, *shop, number), staff)
         new_shop(people, *content.WAITING_SHOP, len(content.SHOPS))
         self.update_products(staff)
+        self.report("Bidhaa zimewekwa. Naandaa orders.")
         new_product(*content.WAITING_PRODUCT)
 
         Address.objects.create(customer=customer, **content.ADDRESS)

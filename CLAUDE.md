@@ -173,7 +173,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Mazungumzo ya tatizo (mteja, duka, IGM; picha 3 kwa ujumbe) hayafutwi wala kubadilishwa, kwa sababu ni ushahidi.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
-- Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database yake (ya Render, au project ya Supabase ya demo pekee), ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha.
+- Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database yake (ya Render, au project ya Supabase ya demo pekee), ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha. `seed_demo` inaendeshwa nyuma ya gunicorn (start command iko `render.yaml`), kwa sababu ikisubiriwa Render inakata tamaa kabla port haijafunguka.
 - App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
 
 ## 📐 Conventions

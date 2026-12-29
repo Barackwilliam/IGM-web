@@ -9,7 +9,8 @@ services:
     rootDir: backend
     autoDeployTrigger: "off"
     buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
-    startCommand: python manage.py migrate --noinput && python manage.py seed_demo && gunicorn config.wsgi --bind 0.0.0.0:$PORT
+    # Data inajazwa nyuma ya server: ikisubiriwa, Render inakata tamaa kabla port haijafunguka.
+    startCommand: python manage.py migrate --noinput && (python manage.py seed_demo & exec gunicorn config.wsgi --bind 0.0.0.0:$PORT)
     healthCheckPath: /healthz
     envVars:
       - key: DJANGO_SETTINGS_MODULE
