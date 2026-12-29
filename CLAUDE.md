@@ -213,7 +213,7 @@ Imekamilika:
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
-- William anaweka maonyesho mwenyewe kwenye akaunti mpya ya Render na Supabase (link inasubiriwa); ya zamani (igm-demo-jhjr) ameyasimamisha.
+- Maonyesho yako hewani: https://igm-global-commerce.onrender.com (Render na Supabase mpya za William; Claude hana access ya Render hiyo, William ndiye ana-deploy). Kurasa za wazi zimekaguliwa; za ndani bado. Kurasa zenye database ni sekunde 1-1.6 kwa sababu Supabase haiko Frankfurt; William ameamua kuendelea hivyo kwa maonyesho, production iwe region moja.
 - Muonekano mpya uko kwenye kurasa zote, pamoja na za kuingia, akaunti, orders, muuzaji na staff; William ameukubali, IGM bado. Logo ni SVG iliyochorwa upya kutoka picha ya William; IGM wakiwa na file asili (AI/SVG), ibadilishwe. Kurasa za staff ni Django admin iliyovalishwa `static/css/admin.css` na `templates/admin/`.
 
 ## 🐛 Bugs zinazojulikana
@@ -224,7 +224,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
 2. IGM wakague categories za kuanzia (`catalog/starting_categories.py`) na waidhinishe muonekano wa muuzaji na mteja.
 3. Kuweka ORS_API_KEY na kujaribu njia halisi kwa simu barabarani; kuthibitisha masharti yao ya biashara na kikomo cha siku, na kuchagua provider wa ramani wa kulipia (LAZIMA kabla ya online).
-4. Kujaribu Supabase Storage kwa buckets halisi (code imepimwa na S3 ya kuigiza tu) (LAZIMA kabla ya online).
+4. Kujaribu bucket ya `private` kwa ushahidi halisi (`products` inafanya kazi kwenye maonyesho) na kuzima Data API ya Supabase (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha na Terms and Conditions (ikieleza pesa kushikiliwa, refund na return; mwanasheria azikague) (LAZIMA kabla ya online).
 6. Kuunganisha kampuni ya SMS (class moja kwenye `notifications/`), na siku ya kwanza Render kuthibitisha kuwa header ya CF-Connecting-IP inafika na haiwezi kughushiwa (`CLIENT_IP_HEADER`) (LAZIMA kabla ya online).
 7. William akague requirements, kisha IGM wajibu maamuzi D1-D10 yaliyomo.
