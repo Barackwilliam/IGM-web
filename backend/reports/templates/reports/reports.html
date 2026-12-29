@@ -1,0 +1,66 @@
+{% extends "admin/base_site.html" %}
+{% load i18n money static %}
+
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/reports.css' %}">{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">{% translate "Home" %}</a> &rsaquo; {% translate "Reports" %}</div>{% endblock %}
+{% block content %}
+<div class="report">
+  <div class="report-tools">
+    <nav aria-label="{% translate 'Period' %}">
+      {% for name, choice in shortcuts %}
+        <a href="?first={{ choice.first|date:'Y-m-d' }}&amp;last={{ choice.last|date:'Y-m-d' }}" {% if choice == period %}aria-current="true"{% endif %}>{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <form>
+      <label>{{ form.first.label }} {{ form.first }}</label>
+      <label>{{ form.last.label }} {{ form.last }}</label>
+      <button class="button">{% translate "Show" %}</button>
+    </form>
+    <a class="report-download" href="{% url 'reports:export' %}?first={{ period.first|date:'Y-m-d' }}&amp;last={{ period.last|date:'Y-m-d' }}">{% translate "Download for Excel" %}</a>
+  </div>
+  {% if form.errors %}<p class="errornote">{% for errors in form.errors.values %}{{ errors.0 }} {% endfor %}</p>{% endif %}
+
+  <section class="report-hero">
+    <div>
+      <h2>{% translate "Sales" %}</h2>
+      <p class="report-number">{{ totals.sales.amount|tsh }}</p>
+      <p>{{ period.first|date:"j M Y" }} – {{ period.last|date:"j M Y" }}</p>
+      {% include "reports/_change.html" with change=totals.sales.change %}
+    </div>
+    {% include "reports/_chart.html" %}
+  </section>
+
+  <dl class="report-cards">
+    <div class="module"><dt>{% translate "Orders paid" %}</dt><dd>{{ totals.orders.amount }}</dd>{% include "reports/_change.html" with change=totals.orders.change %}</div>
+    <div class="module"><dt>{% translate "IGM's commission" %}</dt><dd>{{ totals.commission.amount|tsh }}</dd>{% include "reports/_change.html" with change=totals.commission.change %}</div>
+    <div class="module"><dt>{% translate "Returned to customers" %}</dt><dd>{{ totals.returned.amount|tsh }}</dd>{% include "reports/_change.html" with change=totals.returned.change %}</div>
+  </dl>
+  <p class="report-note">{% translate "Sales are the price of the products, without delivery and without cancelled orders. Commission counts on the day an order is completed, and returned money on the day it is sent." %}</p>
+
+  <div class="report-grid">
+    <div class="report-column">
+      {% translate "Shops selling the most" as title %}{% include "reports/_ranking.html" with rows=shops %}
+      {% translate "Where customers are" as title %}{% include "reports/_ranking.html" with rows=regions %}
+    </div>
+    {% translate "Products selling the most" as title %}{% include "reports/_ranking.html" with rows=products %}
+  </div>
+
+  <section class="module report-service">
+    <h2>{% translate "How shops serve customers" %}</h2>
+    {% if service %}
+      <div class="report-scroll"><table>
+        <thead><tr><th scope="col">{% translate "Shop" %}</th><th scope="col">{% translate "Orders" %}</th><th scope="col">{% translate "Accepted late" %}</th><th scope="col">{% translate "Sent late" %}</th><th scope="col">{% translate "Cancelled by the shop or IGM" %}</th><th scope="col">{% translate "Problems" %}</th></tr></thead>
+        <tbody>
+          {% for shop in service %}
+            <tr><th scope="row">{{ shop.name }}</th><td>{{ shop.orders }}</td>
+              <td {% if shop.late_to_accept %}class="fault"{% endif %}>{{ shop.late_to_accept }}</td>
+              <td {% if shop.late_to_send %}class="fault"{% endif %}>{{ shop.late_to_send }}</td>
+              <td {% if shop.cancelled %}class="fault"{% endif %}>{{ shop.cancelled }}</td>
+              <td {% if shop.problems %}class="fault"{% endif %}>{{ shop.problems }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    {% else %}<p class="report-empty">{% translate "Nothing was sold in these days." %}</p>{% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,6 +1,7 @@
 import uuid
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import patch
 
 from django.conf import settings
 from django.contrib.auth.hashers import make_password
@@ -18,7 +19,7 @@ from catalog.services import add_product
 from delivery.models import Address, DeliveryRate
 from demo import content
 from orders.cart import add_to_cart
-from orders.models import Cart, Commission, Order, ShopOrder
+from orders.models import Cart, Commission, ShopOrder
 from orders.problems import answer, report_problem
 from orders.services import advance, confirm_received, place_order
 from orders.summary import summarize
@@ -160,13 +161,12 @@ def buy(customer, *names):
 
 
 def past_sale(customer, name, days):
-    order = buy(customer, name)
-    part = order.shop_orders.get()
-    send(part)
-    confirm_received(part, customer)
+    """Saa inarudishwa nyuma, ili historia na daftari viwe na tarehe ya siku hiyo."""
     when = timezone.now() - timedelta(days=days)
-    Order.objects.filter(pk=order.pk).update(created_at=when, paid_at=when)
-    ShopOrder.objects.filter(pk=part.pk).update(status_since=when)
+    with patch("django.utils.timezone.now", return_value=when):
+        part = buy(customer, name).shop_orders.get()
+        send(part)
+        confirm_received(part, customer)
 
 
 def pay(shop, staff, admin):

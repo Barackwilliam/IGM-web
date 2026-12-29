@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 04:45+0300\n"
+"POT-Creation-Date: 2026-12-29 11:44+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -232,7 +232,7 @@ msgstr "Imethibitishwa"
 
 #: accounts/templates/accounts/account.html:17
 #: accounts/templates/accounts/two_step.html:39
-#: templates/admin/base_site.html:14
+#: templates/admin/base_site.html:15
 msgid "Log out"
 msgstr "Toka"
 
@@ -296,7 +296,7 @@ msgid "Change your password"
 msgstr "Badilisha nywila yako"
 
 #: accounts/templates/accounts/account.html:53
-#: templates/admin/base_site.html:13
+#: templates/admin/base_site.html:14
 msgid "Change password"
 msgstr "Badilisha nywila"
 
@@ -729,7 +729,8 @@ msgid "Every region"
 msgstr "Mikoa yote"
 
 #: catalog/forms.py:123 catalog/templates/store/shops.html:26
-#: orders/forms.py:31 orders/forms.py:49 sellers/forms.py:46
+#: orders/forms.py:31 orders/forms.py:49 reports/export.py:26
+#: sellers/forms.py:46
 msgid "Region"
 msgstr "Mkoa"
 
@@ -993,7 +994,7 @@ msgstr "Picha"
 
 #: catalog/templates/catalog/add.html:16
 #: orders/templates/orders/_problem_photos.html:2
-#: orders/templates/orders/shop_order.html:82
+#: orders/templates/orders/shop_order.html:83
 msgid "Remove photo"
 msgstr "Ondoa picha"
 
@@ -1059,8 +1060,7 @@ msgid "Out of stock"
 msgstr "Zimeisha"
 
 #: catalog/templates/catalog/list.html:38
-#: catalog/templates/store/_card.html:22
-#: tracking/templates/tracking/driver.html:11
+#: catalog/templates/store/_card.html:22 reports/forms.py:11
 msgid "From"
 msgstr "Kuanzia"
 
@@ -1137,6 +1137,7 @@ msgid "Main menu"
 msgstr "Menyu kuu"
 
 #: catalog/templates/store/_nav.html:4
+#: reports/templates/reports/reports.html:5
 msgid "Home"
 msgstr "Mwanzo"
 
@@ -1154,7 +1155,8 @@ msgstr "Kikapu"
 #: orders/templates/orders/shop_list.html:4
 #: orders/templates/orders/shop_list.html:5
 #: orders/templates/orders/shop_list.html:8
-#: orders/templates/orders/shop_order.html:5 templates/base_seller.html:12
+#: orders/templates/orders/shop_order.html:6
+#: reports/templates/reports/reports.html:52 templates/base_seller.html:12
 #: templates/base_seller.html:43 templates/components/top_links.html:12
 msgid "Orders"
 msgstr "Oda"
@@ -1443,7 +1445,7 @@ msgstr "longitudo"
 #: orders/templates/orders/_cart.html:42
 #: orders/templates/orders/_totals.html:17
 #: orders/templates/orders/order.html:39
-#: orders/templates/orders/shop_order.html:40
+#: orders/templates/orders/shop_order.html:41
 #: tracking/templates/tracking/driver.html:4
 #: tracking/templates/tracking/driver.html:7
 #: tracking/templates/tracking/over.html:3
@@ -1507,7 +1509,8 @@ msgstr "Zimeshikiliwa hadi mteja athibitishe"
 msgid "Owed to shops"
 msgstr "Zinazodaiwa na maduka"
 
-#: ledger/models.py:13 orders/templates/orders/shop_order.html:42
+#: ledger/models.py:13 orders/templates/orders/shop_order.html:43
+#: reports/templates/reports/reports.html:35
 msgid "IGM's commission"
 msgstr "Commission ya IGM"
 
@@ -1551,7 +1554,7 @@ msgstr "Tatizo, ni ya mteja"
 msgid "Money the order did not need"
 msgstr "Pesa ambayo oda haikuihitaji"
 
-#: ledger/models.py:30 orders/templates/orders/shop_order.html:41
+#: ledger/models.py:30 orders/templates/orders/shop_order.html:42
 msgid "Returned to the customer"
 msgstr "Imerudishwa kwa mteja"
 
@@ -1628,6 +1631,7 @@ msgid "Paid to you"
 msgstr "Umelipwa"
 
 #: ledger/templates/ledger/shop.html:31
+#: reports/templates/reports/reports.html:25
 msgid "Sales"
 msgstr "Mauzo"
 
@@ -2275,7 +2279,7 @@ msgid "IGM will return %(amount)s to %(phone)s."
 msgstr "IGM itarudisha %(amount)s kwenye %(phone)s."
 
 #: orders/templates/orders/_shop_row.html:2
-#: orders/templates/orders/shop_order.html:9
+#: orders/templates/orders/shop_order.html:10
 msgid "New"
 msgstr "Mpya"
 
@@ -2302,8 +2306,8 @@ msgstr "Oda yako"
 #: orders/templates/orders/checkout.html:5
 #: orders/templates/orders/order.html:5 orders/templates/orders/order.html:14
 #: orders/templates/orders/shop_order.html:4
-#: orders/templates/orders/shop_order.html:10
-#: payments/templates/payments/pay.html:12
+#: orders/templates/orders/shop_order.html:11
+#: payments/templates/payments/pay.html:12 reports/export.py:26
 msgid "Order"
 msgstr "Oda"
 
@@ -2401,7 +2405,7 @@ msgid "It is where I am now"
 msgstr "Ni hapa nilipo sasa"
 
 #: orders/templates/orders/order.html:69
-#: orders/templates/orders/shop_order.html:100
+#: orders/templates/orders/shop_order.html:101
 msgid "Cancel this order"
 msgstr "Futa oda hii"
 
@@ -2417,16 +2421,16 @@ msgstr "Hakuna cha kutuma sasa. Oda mpya zitaonekana hapa zikilipiwa."
 msgid "Nothing here yet."
 msgstr "Bado hakuna kitu."
 
-#: orders/templates/orders/shop_order.html:14
-#: orders/templates/orders/shop_order.html:43
+#: orders/templates/orders/shop_order.html:15
+#: orders/templates/orders/shop_order.html:44
 msgid "You get"
 msgstr "Unapata"
 
-#: orders/templates/orders/shop_order.html:25
+#: orders/templates/orders/shop_order.html:26
 msgid "Let the customer follow the delivery"
 msgstr "Mteja afuatilie mzigo"
 
-#: orders/templates/orders/shop_order.html:26
+#: orders/templates/orders/shop_order.html:27
 msgid ""
 "Send this link to the person who carries the package, and to nobody else: it"
 " shows the customer's address."
@@ -2434,61 +2438,61 @@ msgstr ""
 "Mtumie link hii anayebeba mzigo tu, si mtu mwingine: inaonyesha anwani ya "
 "mteja."
 
-#: orders/templates/orders/shop_order.html:28
+#: orders/templates/orders/shop_order.html:29
 #, python-format
 msgid ""
 "Delivery %(number)s. Open this link and press the button when you leave:"
 msgstr "Mzigo %(number)s. Fungua link hii na ubonyeze kitufe unapoondoka:"
 
-#: orders/templates/orders/shop_order.html:30
+#: orders/templates/orders/shop_order.html:31
 msgid "Send on WhatsApp"
 msgstr "Tuma kwa WhatsApp"
 
-#: orders/templates/orders/shop_order.html:31
+#: orders/templates/orders/shop_order.html:32
 msgid "Copied"
 msgstr "Imenakiliwa"
 
-#: orders/templates/orders/shop_order.html:31
+#: orders/templates/orders/shop_order.html:32
 msgid "Copy the link"
 msgstr "Nakili link"
 
-#: orders/templates/orders/shop_order.html:52
+#: orders/templates/orders/shop_order.html:53
 msgid "Send it to"
 msgstr "Peleka kwa"
 
-#: orders/templates/orders/shop_order.html:61
+#: orders/templates/orders/shop_order.html:62
 msgid "Accept this order"
 msgstr "Kubali oda hii"
 
-#: orders/templates/orders/shop_order.html:66
+#: orders/templates/orders/shop_order.html:67
 msgid "I have packed it"
 msgstr "Nimeifunga"
 
-#: orders/templates/orders/shop_order.html:73
+#: orders/templates/orders/shop_order.html:74
 msgid "I have sent it"
 msgstr "Nimeituma"
 
-#: orders/templates/orders/shop_order.html:74
+#: orders/templates/orders/shop_order.html:75
 msgid "The customer will see who carries it."
 msgstr "Mteja ataona nani anabeba."
 
-#: orders/templates/orders/shop_order.html:78
+#: orders/templates/orders/shop_order.html:79
 msgid "Has it arrived?"
 msgstr "Umefika?"
 
-#: orders/templates/orders/shop_order.html:86
+#: orders/templates/orders/shop_order.html:87
 msgid "It was delivered"
 msgstr "Umefika kwa mteja"
 
-#: orders/templates/orders/shop_order.html:89
+#: orders/templates/orders/shop_order.html:90
 msgid "The customer reported a problem. Answer it here, then IGM will decide."
 msgstr "Mteja ameripoti tatizo. Mjibu hapa, kisha IGM itaamua."
 
-#: orders/templates/orders/shop_order.html:91
+#: orders/templates/orders/shop_order.html:92
 msgid "We are waiting for the customer to confirm."
 msgstr "Tunasubiri mteja athibitishe."
 
-#: orders/templates/orders/shop_order.html:96
+#: orders/templates/orders/shop_order.html:97
 msgid "I cannot send this order"
 msgstr "Siwezi kutuma oda hii"
 
@@ -2944,6 +2948,168 @@ msgstr "refund"
 msgid "This money belongs to the customer, it must be returned."
 msgstr "Pesa hii ni ya mteja, lazima irudishwe."
 
+#: reports/apps.py:7 reports/templates/reports/reports.html:5
+#: reports/views.py:24 templates/admin/base_site.html:12
+msgid "Reports"
+msgstr "Ripoti"
+
+#: reports/chart.py:32 sellers/templates/sellers/_chart.html:4
+msgid "Sales by day"
+msgstr "Mauzo ya kila siku"
+
+#: reports/chart.py:36
+msgid "Sales by week"
+msgstr "Mauzo kwa wiki"
+
+#: reports/chart.py:37
+msgid "Sales by month"
+msgstr "Mauzo kwa mwezi"
+
+#: reports/export.py:26
+msgid "Paid on"
+msgstr "Imelipwa tarehe"
+
+#: reports/export.py:26 reports/templates/reports/reports.html:52
+msgid "Shop"
+msgstr "Duka"
+
+#: reports/export.py:26
+msgid "Status"
+msgstr "Hali"
+
+#: reports/export.py:27
+msgid "Payout number"
+msgstr "Namba ya malipo"
+
+#: reports/forms.py:12
+msgid "To"
+msgstr "Hadi"
+
+#: reports/forms.py:21
+msgid "The first day must come before the last day."
+msgstr "Siku ya kwanza lazima iwe kabla ya siku ya mwisho."
+
+#: reports/forms.py:24
+msgid "Choose two years or less."
+msgstr "Chagua miaka miwili au pungufu."
+
+#: reports/period.py:47
+msgid "7 days"
+msgstr "Siku 7"
+
+#: reports/period.py:48
+msgid "30 days"
+msgstr "Siku 30"
+
+#: reports/period.py:49
+msgid "This month"
+msgstr "Mwezi huu"
+
+#: reports/period.py:50
+msgid "Last month"
+msgstr "Mwezi uliopita"
+
+#: reports/period.py:51
+msgid "This year"
+msgstr "Mwaka huu"
+
+#: reports/templates/reports/_change.html:2
+#, python-format
+msgid "Nothing the day before"
+msgid_plural "Nothing in the %(days)s days before"
+msgstr[0] "Hakuna kitu siku iliyotangulia"
+msgstr[1] "Hakuna kitu siku %(days)s zilizotangulia"
+
+#: reports/templates/reports/_change.html:2
+#, python-format
+msgid "compared with the day before"
+msgid_plural "compared with the %(days)s days before"
+msgstr[0] "ukilinganisha na siku iliyotangulia"
+msgstr[1] "ukilinganisha na siku %(days)s zilizotangulia"
+
+#: reports/templates/reports/_chart.html:16
+msgid "See the numbers"
+msgstr "Ona namba"
+
+#: reports/templates/reports/_ranking.html:8
+#: sellers/templates/sellers/home.html:46
+#, python-format
+msgid "%(quantity)s sold"
+msgstr "%(quantity)s zimeuzwa"
+
+#: reports/templates/reports/_ranking.html:8
+#, python-format
+msgid "%(orders)s order"
+msgid_plural "%(orders)s orders"
+msgstr[0] "oda %(orders)s"
+msgstr[1] "oda %(orders)s"
+
+#: reports/templates/reports/_ranking.html:12
+#: reports/templates/reports/reports.html:63
+msgid "Nothing was sold in these days."
+msgstr "Hakuna kilichouzwa siku hizi."
+
+#: reports/templates/reports/reports.html:9
+msgid "Period"
+msgstr "Kipindi"
+
+#: reports/templates/reports/reports.html:17
+msgid "Show"
+msgstr "Onyesha"
+
+#: reports/templates/reports/reports.html:19
+msgid "Download for Excel"
+msgstr "Pakua kwa Excel"
+
+#: reports/templates/reports/reports.html:34
+msgid "Orders paid"
+msgstr "Oda zilizolipiwa"
+
+#: reports/templates/reports/reports.html:36
+msgid "Returned to customers"
+msgstr "Iliyorudishwa kwa wateja"
+
+#: reports/templates/reports/reports.html:38
+msgid ""
+"Sales are the price of the products, without delivery and without cancelled "
+"orders. Commission counts on the day an order is completed, and returned "
+"money on the day it is sent."
+msgstr ""
+"Mauzo ni bei ya bidhaa, bila usafirishaji wala oda zilizofutwa. Commission "
+"inahesabiwa siku oda inapokamilika, na pesa iliyorudishwa siku inapotumwa."
+
+#: reports/templates/reports/reports.html:42
+msgid "Shops selling the most"
+msgstr "Maduka yanayouza zaidi"
+
+#: reports/templates/reports/reports.html:43
+msgid "Where customers are"
+msgstr "Wateja walipo"
+
+#: reports/templates/reports/reports.html:45
+msgid "Products selling the most"
+msgstr "Bidhaa zinazouza zaidi"
+
+#: reports/templates/reports/reports.html:49
+msgid "How shops serve customers"
+msgstr "Maduka yanavyohudumia wateja"
+
+#: reports/templates/reports/reports.html:52
+msgid "Accepted late"
+msgstr "Zilizochelewa kukubaliwa"
+
+#: reports/templates/reports/reports.html:52
+msgid "Sent late"
+msgstr "Zilizochelewa kutumwa"
+
+#: reports/templates/reports/reports.html:52
+msgid "Cancelled by the shop or IGM"
+msgstr "Zilizofutwa na duka au IGM"
+
+#: reports/templates/reports/reports.html:52
+msgid "Problems"
+msgstr "Matatizo"
+
 #: sellers/admin.py:29
 msgid "location"
 msgstr "mahali"
@@ -3028,10 +3194,6 @@ msgstr "uthibitisho wa wauzaji"
 msgid "Enter your email address."
 msgstr "Weka email yako."
 
-#: sellers/templates/sellers/_chart.html:4
-msgid "Sales by day"
-msgstr "Mauzo ya kila siku"
-
 #: sellers/templates/sellers/_chart.html:13
 msgid "Today"
 msgstr "Leo"
@@ -3075,11 +3237,6 @@ msgstr "Oda za karibuni"
 #: sellers/templates/sellers/home.html:43
 msgid "Selling best"
 msgstr "Zinazouzika zaidi"
-
-#: sellers/templates/sellers/home.html:46
-#, python-format
-msgid "%(quantity)s sold"
-msgstr "%(quantity)s zimeuzwa"
 
 #: sellers/templates/sellers/home.html:57
 msgid "Your shop is approved."
@@ -3221,7 +3378,7 @@ msgstr ""
 "Wafanyakazi wa IGM tu. Wateja na wauzaji wengine hawaoni kamwe namba yako ya"
 " NIDA wala TIN."
 
-#: templates/admin/base_site.html:12 templates/base_seller.html:18
+#: templates/admin/base_site.html:13 templates/base_seller.html:18
 msgid "See the market"
 msgstr "Tazama soko"
 
@@ -3324,20 +3481,24 @@ msgstr "Simamia duka lako"
 msgid "Live delivery"
 msgstr "Kufuatilia mzigo"
 
-#: tracking/services.py:72
+#: tracking/services.py:71
 #, python-format
 msgid "%(minutes)d min"
 msgstr "dakika %(minutes)d"
 
-#: tracking/services.py:73
+#: tracking/services.py:72
 #, python-format
 msgid "%(hours)d h %(minutes)d min"
 msgstr "saa %(hours)d na dakika %(minutes)d"
 
-#: tracking/services.py:77
+#: tracking/services.py:76
 #, python-format
 msgid "Last seen %(time)s ago"
 msgstr "Alionekana mwisho %(time)s zilizopita"
+
+#: tracking/templates/tracking/driver.html:11
+msgid "From the shop"
+msgstr "Kutoka dukani"
 
 #: tracking/templates/tracking/driver.html:18
 msgid "Call"

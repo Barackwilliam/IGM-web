@@ -77,6 +77,7 @@ backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), 
 backend/refunds/    # kumrudishia mteja pesa: requests.py (maombi), services.py (idhini na kutuma), admin.py
 backend/payouts/    # kulipa maduka: accounts.py (namba ya kupokelea pesa), services.py (kuandaa, idhini, kutuma), kurasa za muuzaji (/shop/money/...)
 backend/ledger/     # daftari la pesa: Entry (kutoka akaunti -> kwenda akaunti, append-only), services.balances(), "Your money" ya muuzaji (/shop/money/)
+backend/reports/    # ripoti za IGM (/admin/reports/, staff tu): services.py (hesabu), chart.py (siku, wiki au mwezi), export.py (CSV ya mhasibu); haina table
 backend/demo/       # maonyesho kwa mteja: data ya kubuni (`seed_demo`), settings ni config/settings/demo.py, Render inasoma render.yaml
 backend/templates/  # base.html (mteja), base_seller.html (dashibodi), base_auth.html (kuingia), components (icon, field, choices...); templates za app ziko ndani ya app yake
 backend/assets/     # app.css ya Tailwind; matokeo yake static/css/app.css yana-commit
@@ -174,6 +175,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Pesa inahama kwenye daftari ndani ya `change_status` tu: Paid = held, Completed = commission + ready (na refund ya tatizo), Cancelled = to_refund. Nje ya hapo ni refund au payout ikitumwa. Kosa linarekebishwa kwa mstari mpya.
 - Commission inakatwa kwenye bidhaa tu, sio delivery; Admin anaweka asilimia moja kwenye admin (default 0), na order inahifadhi nakala ya siku ya kuagiza.
 - Refund: order iliyolipiwa ikifutwa, ombi la pesa yote linajitengeneza; la tatizo, staff wanaandika kiasi. Admin asiye mwandaaji anaidhinisha, staff wanatuma na kuandika namba ya muamala. Pesa inarudi kwenye namba iliyolipa. Za kufutwa hazikataliwi, kwa sababu ni pesa ya mteja.
+- Ripoti zinasoma pesa kutoka kwenye daftari. Mauzo = bei ya bidhaa za orders zilizolipiwa kipindi hicho, bila delivery wala zilizofutwa; commission na refund zinahesabiwa siku pesa ilipohama. CSV haina jina wala simu ya mteja, na kuipakua kunaandikwa kwenye audit log.
 - Payout: mara moja kwa wiki staff wanaandaa kwa maduka yote kwa kitufe kimoja; Admin asiye mwandaaji anaidhinisha, staff wanatuma na kuandika namba ya muamala (au sababu ikishindikana, pesa inarudi kuwa tayari). Kiwango cha chini TSh 10,000, kinabadilishwa admin ("Payout rules").
 - Kila payout imefungwa na orders zake (`ShopOrder.payout`), na duka lina payout moja inayoendelea; hivyo order hailipwi mara mbili.
 - Namba ya kupokelea pesa: muuzaji anathibitisha kwa nywila, Admin anaidhinisha. Mpya ikikaguliwa malipo yanasimama, ili mwizi wa akaunti asielekeze pesa kwake.
@@ -181,7 +183,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Mteja haagizi kama jumla aliyoiona imebadilika; anaonyeshwa mpya kwanza.
 - Muuzaji akihifadhi stock, mfumo unaongeza au kupunguza tofauti aliyoiandika, ili asifute mauzo yaliyoingia ukurasa ukiwa wazi.
 - Maonyesho yako Render (free, Frankfurt) kwa data ya kubuni na malipo ya majaribio, kwenye database yake (ya Render, au project ya Supabase ya demo pekee), ili yasichanganywe na production. Haijifanyii deploy yenyewe; database ya bure ina muda wa kuisha. `seed_demo` inaendeshwa nyuma ya gunicorn (start command iko `render.yaml`), kwa sababu ikisubiriwa Render inakata tamaa kabla port haijafunguka.
-- App mpya ya Django inaundwa pale models zake zinapojengwa, sio kabla.
+- App mpya ya Django inaundwa pale kazi yake inapojengwa, sio kabla.
 
 ## 📐 Conventions
 - Lugha ya UI: Kiingereza ni default hata kwa simu ya Kiswahili (`config/middleware.py`); mtu anachagua Kiswahili mwenyewe. Maandishi yote ya UI yapite kwenye gettext.
@@ -210,6 +212,7 @@ Imekamilika:
 - Kufuatilia mzigo kwenye ramani: ukurasa wa dereva, ramani hai ya mteja na duka, pin kwenye checkout. Dev na maonyesho zina kitufe cha safari ya mfano. OpenRouteService halisi haijaitwa bado.
 - Refund: maombi, idhini ya Admin, kutuma, na mteja kuona namba ya muamala. Kutuma pesa kwenyewe kunafanywa na staff nje ya mfumo hadi gateway ije.
 - Payout: namba ya muuzaji na idhini yake, kuandaa, kuidhinisha (nyingi kwa pamoja), kutuma; muuzaji anaona malipo na orders zake.
+- Ripoti za IGM: mauzo, commission na refund dhidi ya kipindi kilichopita, grafu, maduka, bidhaa na mikoa inayoongoza, utendaji wa maduka, na CSV kwa Excel.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
 
 Inaendelea:
@@ -231,6 +234,7 @@ Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inay
 8. Kuanzisha maombi ya nje: payment gateway, Google Play (organization), SMS.
 9. Malipo, mpango umekubaliwa na William: kilichobaki ni gateway halisi na kadi. Mwanasheria au BoT waulizwe kama IGM inaweza kushikilia pesa (LAZIMA kabla ya online). Kisha ujumbe wa SMS (kumkumbusha mteja kuthibitisha). Majibu ya IGM ya D1-D4 yanaweza kubadilisha bei na muda.
 10. IGM watoe bei halisi za delivery za kila mkoa na asilimia ya commission (LAZIMA kabla ya online).
-11. Kubaliana na mteja lini repo itahamishiwa IGM.
+11. Kurudisha bidhaa (return): kipengele cha mwisho cha website kisichohitaji watu wa nje. Kisha API ya app na Android.
+12. Kubaliana na mteja lini repo itahamishiwa IGM.
 
 Ilisasishwa mwisho: 2026-12-29 (Claude ataisasisha kila update).

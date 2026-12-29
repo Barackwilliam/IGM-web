@@ -1,0 +1,361 @@
+/* Ukurasa wa ripoti, juu ya admin.css. */
+.report {
+  display: grid;
+  gap: 18px;
+  max-width: 1240px;
+}
+
+.report p,
+.report dl,
+.report dd,
+.report ol {
+  margin: 0;
+  padding: 0;
+}
+
+.report small {
+  display: block;
+  color: var(--body-quiet-color);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.report-tools,
+.report-tools nav,
+.report-tools form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.report-tools {
+  gap: 14px 20px;
+}
+
+.report-tools nav a,
+.report-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--hairline-color);
+  font-weight: 600;
+}
+
+.report-tools nav a[aria-current] {
+  background: var(--primary);
+  color: #fff;
+}
+
+.report-download:link,
+.report-download:visited {
+  margin-left: auto;
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--body-fg);
+}
+
+.report-tools label {
+  color: var(--body-quiet-color);
+  font-weight: 500;
+}
+
+.report-tools input {
+  min-height: 40px;
+  box-sizing: border-box;
+  margin-left: 4px;
+  padding: 0 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.report-tools .button {
+  min-height: 40px;
+  padding: 0 18px !important;
+}
+
+.report-hero {
+  display: grid;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2.4fr);
+  gap: 32px;
+  padding: 28px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: rgb(255 255 255 / 0.88);
+}
+
+#content .report-hero h2,
+#content .report-hero h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.report-number {
+  color: #fff;
+  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.report-change {
+  color: var(--body-quiet-color);
+  font-size: 0.875rem;
+}
+
+.report-hero .report-change {
+  margin-top: 14px;
+  color: inherit;
+}
+
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.report-cards .module {
+  margin: 0;
+  padding: 18px;
+}
+
+.report-cards dt {
+  color: var(--body-quiet-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.report-cards dd {
+  margin: 4px 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.report-note {
+  max-width: 75ch;
+  color: var(--body-quiet-color);
+  font-size: 0.875rem;
+}
+
+/* Grafu: mfululizo mmoja, kwa hiyo haina legend. */
+.chart {
+  min-width: 0;
+}
+
+.chart-plot {
+  position: relative;
+  height: 170px;
+  margin-top: 26px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.chart-plot ol {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 2px;
+}
+
+.chart-line {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.report .chart-line {
+  padding-top: 4px;
+  transform: translateY(100%);
+}
+
+.chart-plot li {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-end;
+  justify-content: center;
+  list-style: none;
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 28px;
+  border-radius: 4px 4px 0 0;
+  background: var(--accent);
+}
+
+.chart-plot li:hover .chart-bar,
+.chart-plot li:focus .chart-bar {
+  background: #fff;
+}
+
+.chart-tip {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 0;
+  z-index: 2;
+  display: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--body-fg);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chart-plot li:nth-last-child(-n + 8):not(:nth-child(-n + 4)) .chart-tip {
+  right: 0;
+  left: auto;
+}
+
+.chart-plot li:hover .chart-tip,
+.chart-plot li:focus .chart-tip {
+  display: block;
+}
+
+.chart-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px !important;
+  font-size: 0.8rem;
+}
+
+.chart details {
+  margin-top: 10px;
+  font-size: 0.875rem;
+}
+
+.chart summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.chart details table {
+  display: block;
+  max-height: 220px;
+  margin-top: 8px;
+  overflow-y: auto;
+}
+
+.chart details th,
+.chart details td {
+  padding: 5px 24px 5px 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 400;
+}
+
+/* Orodha za wanaouza zaidi */
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.report-column {
+  display: grid;
+  gap: 14px;
+}
+
+.report .module {
+  margin: 0;
+}
+
+.report .module h2 {
+  margin: 0;
+}
+
+.ranking li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  padding: 10px 18px 12px;
+  list-style: none;
+}
+
+.ranking-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ranking-amount {
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-bar {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--selected-bg);
+}
+
+.ranking-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--primary);
+}
+
+.report .report-empty {
+  padding: 4px 18px 20px;
+  color: var(--body-quiet-color);
+}
+
+.report-scroll {
+  overflow-x: auto;
+}
+
+.report-service table {
+  width: 100%;
+}
+
+.report-service thead th {
+  background: var(--body-bg);
+  color: var(--body-quiet-color);
+  font-size: 0.8rem;
+  text-transform: none;
+}
+
+.report-service th,
+.report-service td {
+  padding: 12px 18px;
+  text-align: right;
+}
+
+.report-service th:first-child {
+  text-align: left;
+}
+
+.report-service .fault {
+  color: #b41e0e;
+  font-weight: 700;
+}
+
+@media (max-width: 767px) {
+  .report-hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 20px;
+  }
+
+  .report-download:link,
+  .report-download:visited {
+    margin-left: 0;
+  }
+}

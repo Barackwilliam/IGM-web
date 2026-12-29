@@ -1,0 +1,19 @@
+{# Ukigusa mstari unaona kiasi chake; jedwali chini yake lina namba zilezile. #}
+{% load i18n money humanize %}
+<div class="chart">
+  <h3>{{ chart.title }}</h3>
+  <div class="chart-plot">
+    <p class="chart-line" style="bottom: 100%">{{ chart.top|floatformat:0|intcomma }}</p>
+    <p class="chart-line" style="bottom: 50%">{{ chart.middle|floatformat:0|intcomma }}</p>
+    <ol>
+      {% for bar in chart.bars %}
+        <li tabindex="0"><span class="chart-bar" style="height: {{ bar.height }}%"></span><span class="chart-tip">{{ bar.start|date:"j M Y" }}<br><strong>{{ bar.amount|tsh }}</strong></span></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <p class="chart-ends" aria-hidden="true"><span>{{ chart.bars.0.start|date:"j M" }}</span><span>{% with last=chart.bars|last %}{{ last.start|date:"j M" }}{% endwith %}</span></p>
+  <details>
+    <summary>{% translate "See the numbers" %}</summary>
+    <table>{% for bar in chart.bars %}<tr><th scope="row">{{ bar.start|date:"j M Y" }}</th><td>{{ bar.amount|tsh }}</td></tr>{% endfor %}</table>
+  </details>
+</div>

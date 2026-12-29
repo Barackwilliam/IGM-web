@@ -25,6 +25,7 @@ admin.site.index_title = _("Administration")
 admin.site.login_form = StaffLoginForm
 
 urlpatterns = [
+    path("admin/reports/", include("reports.urls")),
     path("admin/", admin.site.urls),
     path("healthz", healthz, name="healthz"),
     path("language/", set_language, name="set_language"),

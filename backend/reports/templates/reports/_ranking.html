@@ -1,0 +1,13 @@
+{% load i18n money %}
+<section class="module">
+  <h2>{{ title }}</h2>
+  {% if rows %}
+    <ol class="ranking">
+      {% for row in rows %}
+        <li><span class="ranking-name">{{ row.name }}{% if row.shop %}<small>{{ row.shop }}</small>{% endif %}</span>
+          <span class="ranking-amount">{{ row.amount|tsh }}<small>{% if row.quantity %}{% blocktranslate with quantity=row.quantity %}{{ quantity }} sold{% endblocktranslate %}{% else %}{% blocktranslate count orders=row.orders %}{{ orders }} order{% plural %}{{ orders }} orders{% endblocktranslate %}{% endif %}</small></span>
+          <span class="ranking-bar"><span style="width: {{ row.share }}%"></span></span></li>
+      {% endfor %}
+    </ol>
+  {% else %}<p class="report-empty">{% translate "Nothing was sold in these days." %}</p>{% endif %}
+</section>

@@ -1,0 +1,2 @@
+{% load i18n %}
+<p class="report-change">{% if change is None %}{% blocktranslate count days=period.days %}Nothing the day before{% plural %}Nothing in the {{ days }} days before{% endblocktranslate %}{% else %}<strong>{% if change > 0 %}+{% endif %}{{ change }}%</strong> {% blocktranslate count days=period.days %}compared with the day before{% plural %}compared with the {{ days }} days before{% endblocktranslate %}{% endif %}</p>

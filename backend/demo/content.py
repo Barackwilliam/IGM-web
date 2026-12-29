@@ -110,8 +110,15 @@ ADDRESS = {
     "latitude": "-6.783000",
     "longitude": "39.223000",
 }
-# (siku zilizopita, bidhaa): mauzo ya nyuma, ili grafu ya muuzaji iwe na kitu
+# (siku zilizopita, bidhaa): mauzo ya nyuma, ili grafu na ripoti ziwe na kitu
 HISTORY = [
+    (52, "Khanga doti moja"),
+    (45, "Losheni ya mwili 200 ml"),
+    (38, "Pochi ndogo ya ngozi"),
+    (33, "Raba za kutembea"),
+    (27, "Earphone za Bluetooth"),
+    (22, "Khanga doti moja"),
+    (18, "Mafuta ya uso ya asili 30 ml"),
     (13, "T-shirt ya pamba"),
     (11, "Pochi ndogo ya ngozi"),
     (10, "Khanga doti moja"),
