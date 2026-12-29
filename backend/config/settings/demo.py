@@ -16,6 +16,7 @@ ROOT_URLCONF = "demo.urls"
 PAYMENT_PROVIDER = "payments.practice.Practice"
 SMS_PROVIDER = "notifications.sms.Practice"  # code inaonekana kwenye ukurasa
 STAFF_TWO_STEP = False
+PRACTICE_DRIVING = True
 DEMO_PASSWORD = env("DEMO_PASSWORD", default="")
 
 # Database ya ndani ya Render (host haina nukta) haihitaji TLS. Ya nje, kama Supabase, ni lazima.

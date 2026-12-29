@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     "ledger",
     "refunds",
     "payouts",
+    "tracking",
 ]
 
 MIDDLEWARE = [
@@ -115,6 +116,12 @@ MAP_ATTRIBUTION = env(
     "MAP_ATTRIBUTION",
     default='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 )
+
+# Njia na muda wa kufika. Bila key ni makadirio ya umbali, bila mstari wa njia.
+ORS_API_KEY = env("ORS_API_KEY", default="")
+ROUTE_PROVIDER = f"tracking.routes.{'OpenRouteService' if ORS_API_KEY else 'Estimate'}"
+# True = ukurasa wa mtu wa delivery una kitufe cha safari ya mfano (dev na maonyesho tu).
+PRACTICE_DRIVING = False
 
 # API imefungwa kwa default; endpoint ya wazi lazima iseme hivyo yenyewe.
 REST_FRAMEWORK = {

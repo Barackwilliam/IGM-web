@@ -4,6 +4,7 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 
 from accounts.phone import PhoneField
+from config.places import latitude_field, longitude_field, whole_pin
 from sellers.regions import Region
 
 
@@ -51,10 +52,18 @@ class Destination(models.Model):
     street = models.CharField(_("area and street"), max_length=200)
     landmark = models.CharField(_("landmark"), max_length=200, blank=True)
 
+    # Si lazima. Inamwongoza mtu wa delivery, na ndiyo inayowezesha muda wa kufika.
+    latitude = latitude_field()
+    longitude = longitude_field()
+
     FIELDS = ["recipient", "phone", "region", "street", "landmark"]
 
     class Meta:
         abstract = True
+
+    @property
+    def pin(self):
+        return None if self.latitude is None else (self.latitude, self.longitude)
 
     @property
     def details(self):
@@ -73,6 +82,7 @@ class Address(Destination):
         verbose_name = _("address")
         verbose_name_plural = _("addresses")
         ordering = ["-used_at"]
+        constraints = [whole_pin("address_pin_complete")]
 
     def __str__(self):
         return f"{self.street}, {self.get_region_display()}"

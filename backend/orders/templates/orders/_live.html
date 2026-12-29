@@ -1,0 +1,13 @@
+{# Ramani ya mzigo ulio njiani; mteja na duka wanaona sawa. live-map.js inaijaza. #}
+{% load i18n static %}
+<div data-live="{% url 'tracking:live' order.number part.pk %}" class="live">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-1 p-4" hidden data-times>
+    <p><span class="block text-sm text-muted">{% translate "Arrives in about" %}</span><span data-time class="text-3xl leading-tight font-extrabold tracking-tight text-brand"></span></p>
+    <p class="text-[15px] sm:text-right"><span class="block font-semibold">{% translate "Around" %} <span data-arrives></span></span><span class="text-muted"><span data-away></span> {% translate "by road" %}</span></p>
+  </div>
+  <div data-map class="isolate z-0 h-72 bg-surface sm:h-88" hidden data-tiles="{{ map_tiles }}" data-attribution="{{ map_attribution }}"
+       data-home="{% if order.pin %}{{ order.latitude|stringformat:'s' }},{{ order.longitude|stringformat:'s' }}{% endif %}"
+       data-driver-name="{{ part.carrier }}" data-home-name="{% translate 'Deliver to' %}"></div>
+  <p data-lost role="status" class="bg-wait-soft px-4 py-2.5 text-[15px] font-medium text-wait" hidden></p>
+  <p data-waiting class="flex items-center gap-3 p-4 text-[15px]"><span class="live-dot"></span>{% translate "You will see the delivery on a map here once the driver shares where they are." %}</p>
+</div>

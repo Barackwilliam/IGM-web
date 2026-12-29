@@ -24,7 +24,7 @@ class CheckoutForm(forms.ModelForm):
 
     class Meta:
         model = Address
-        fields = Address.FIELDS
+        fields = [*Address.FIELDS, "latitude", "longitude"]
         labels = {
             "recipient": _("Who receives it?"),
             "phone": _("Phone number"),
@@ -37,6 +37,8 @@ class CheckoutForm(forms.ModelForm):
             "phone": forms.TextInput({**INPUT, "type": "tel", "autocomplete": "tel"}),
             "street": forms.TextInput({**INPUT, "autocomplete": "street-address"}),
             "landmark": forms.TextInput(INPUT),
+            "latitude": forms.HiddenInput,
+            "longitude": forms.HiddenInput,
         }
 
     def __init__(self, *args, rates, **kwargs):

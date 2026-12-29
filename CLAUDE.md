@@ -49,7 +49,7 @@ Developer: JamiiTek. Jukwaa ni MOJA lenye dashboard na ruhusa tofauti kwa kila a
 - Mfumo: gateway moja (mobile money + kadi), historia ya kila order, proof of delivery, deni kwa kila muuzaji.
 - Vifaa: website na Android app. AI ya muuzaji: anapopakia bidhaa, AI inapendekeza draft ya maelezo na kukagua ubora wa picha; muuzaji lazima athibitishe.
 - Baadaye: iOS, AI ya wateja, akaunti za delivery partners, B2B, nchi nyingine.
-- Ombi jipya la IGM (haijaamuliwa): kufuatilia delivery live kama Bolt (lazima kwenye app). Inahitaji mtu wa delivery mwenye app; proposal iliweka akaunti za delivery "baadaye".
+- Ombi jipya la IGM: kufuatilia delivery live kama Bolt. Iko kwenye website kwa link ya dereva; kwenye app ni lazima, na bei na muda wa nyongeza havijaamuliwa.
 - Requirements zenye namba (CART-1, ORD-3...): https://claude.ai/artifact/MAkRM8VYFNXjRjoCqbr9fn. Zenye alama "Proposed" na maamuzi D1-D10 bado hayajakubaliwa.
 
 ## 🛠️ Tech stack
@@ -71,6 +71,7 @@ backend/sellers/    # Shop, pin ya ramani, uthibitisho (NIDA/TIN), kurasa za muu
 backend/catalog/    # Category, Product, ProductVariant, ProductImage; kurasa za muuzaji (/shop/products/) na za mteja (storefront.py: /, /search/, /products/, /shops/); images.py inasafisha picha; Product.objects.visible() = wanachoona wateja
 backend/assistant/  # AI ya muuzaji: gemini.py (provider), drafting.py (maelekezo), services.py (vikomo); draft haihifadhiwi
 backend/delivery/   # DeliveryRate (bei kwa mkoa) na Address (anwani za mteja)
+backend/tracking/   # mzigo ulio njiani: Trip (link ya dereva, mahali pa mwisho), routes.py (kampuni ya njia), services.live() = kinachoonekana kwenye ramani
 backend/orders/     # cart.py + cart_views.py (cart), summary.py (hesabu kwa kila duka), services.py (kuagiza na hatua zote) + views.py (checkout, orders za mteja), shop_views.py (orders za muuzaji, /shop/orders/), problems.py (mazungumzo ya tatizo), sales.py (takwimu za mauzo), attention.py (zilizochelewa) + admin.py (staff)
 backend/payments/   # Payment (kila jaribio), provider.py (mkataba wa gateway), practice.py (ya majaribio, dev tu), services.py, kurasa za kulipa
 backend/refunds/    # kumrudishia mteja pesa: requests.py (maombi), services.py (idhini na kutuma), admin.py
@@ -116,6 +117,7 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - DEMO_PASSWORD: password ya akaunti zote za maonyesho (config.settings.demo tu; Render inaitengeneza)
 - MAP_TILES, MAP_ATTRIBUTION (hiari; tupu = OpenStreetMap)
 - S3_ENDPOINT, S3_REGION, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY: Supabase Storage (S3 ya Supabase). S3_ENDPOINT tupu = picha zinakaa kwenye disk
+- ORS_API_KEY (hiari; njia na muda wa kufika kutoka OpenRouteService. Tupu = makadirio ya umbali, bila mstari wa njia)
 - GEMINI_API_KEY (hiari; tupu = AI imezimwa), GEMINI_MODEL, AI_MONTHLY_LIMIT
 
 ## 🧭 Maamuzi muhimu
@@ -154,6 +156,8 @@ Mfano: `backend/.env.example`. Values hazikai kwenye git.
 - Kasi: kila ukurasa chini ya sekunde 0.5 kwenye 4G ya kawaida (ombi la William). Picha ndogo kwanza, kubwa inafuata; browser inapakua ukurasa kabla hujabonyeza (speculation rules, kurasa za soko tu); Render na Supabase ziwe region moja, na Render isiwe plan inayolala.
 - Kuweka kwenye cart hakuondoi mteja kwenye ukurasa: `cart.js` inaonyesha taarifa (`orders/_toast.html`). Kitufe cha + kwenye kadi kipo kwa bidhaa yenye chaguo moja tu.
 - Utafutaji: mapendekezo wakati anaandika, na neno lililokosewa linasahihishwa (`catalog/search.py`, difflib na cache ya dakika 10; soko likikua sana tumia pg_trgm). Alizotafuta mteja zinabaki kwenye browser yake.
+- Kufuatilia mzigo: duka likibonyeza "Sent" linapata link ya kumtumia dereva (hana account wala app); link ndiyo ruhusa, kwa hiyo haiko kwenye admin wala audit. Mteja huyo, duka hilo na staff ndio wanaona ramani. Mahali pa mwisho tu panahifadhiwa, na `change_status` inafuta safari mzigo ukifika. Website inahitaji ukurasa wa dereva uwe wazi; app itaondoa kikomo hicho.
+- Pin ya nyumbani (anwani na order) si lazima; bila hiyo mteja anaona gari bila muda. Kampuni ya njia inapokea pointi mbili tu, na inaulizwa kila dakika 2 mteja akitazama; ikishindwa tunatumia makadirio.
 - Muda wa kufika dukani ni makadirio ya browser (umbali x 1.3), sio njia halisi; "Directions" inafungua Google Maps.
 - Mteja anatazama na kutafuta bila kuingia. Umbali hadi kwenye maduka unahesabiwa kwenye browser yake; mahali alipo hapatumwi kwetu.
 - Bei ya delivery ni mbili kwa kila mkoa (kutoka duka la mkoa huohuo, na la mkoa mwingine), inatozwa mara moja kwa kila duka. Staff wanaiweka kwenye admin; mkoa usio na bei haupelekewi.
@@ -203,6 +207,7 @@ Imekamilika:
 - Kulipa kwa mobile money kwa provider wa majaribio: kusubiri jibu, kujaribu tena, na malipo ya kukaguliwa na staff. Daftari la pesa: muuzaji anaona zilizoshikiliwa na zilizo tayari, staff wanaona pesa yote iko wapi.
 - Orders za muuzaji: orodha, kukubali, kufunga, kutuma, "Delivered" yenye ushahidi, kufuta kwa sababu. Dashibodi: mauzo ya siku 30, grafu ya siku 14, zinazouzika zaidi, zilizoisha.
 - Kufuatilia: mteja anaona hatua, anathibitisha, anaripoti tatizo kwa picha na kuandikiana na duka, au kufuta; staff wana orodha ya vinavyosubiri, utafutaji wa orders na zilizochelewa.
+- Kufuatilia mzigo kwenye ramani: ukurasa wa dereva, ramani hai ya mteja na duka, pin kwenye checkout. Dev na maonyesho zina kitufe cha safari ya mfano. OpenRouteService halisi haijaitwa bado.
 - Refund: maombi, idhini ya Admin, kutuma, na mteja kuona namba ya muamala. Kutuma pesa kwenyewe kunafanywa na staff nje ya mfumo hadi gateway ije.
 - Payout: namba ya muuzaji na idhini yake, kuandaa, kuidhinisha (nyingi kwa pamoja), kutuma; muuzaji anaona malipo na orders zake.
 - AI ya muuzaji: draft, ushauri wa picha, maswali, vikomo, na kitufe kwenye ukurasa wa kuongeza bidhaa. Maelekezo yamepimwa na Gemini halisi; `gemini.py` yenyewe bado haijaitwa kwa key halisi.
@@ -218,7 +223,7 @@ Inaendelea:
 Mpango kamili, ratiba na kiwango cha ubora: `docs/MUONGOZO.md` (soma sehemu inayohusu kazi iliyopo).
 1. Kuendesha `draft_product` kwa key halisi na picha za bidhaa za Tanzania, kuthibitisha `gemini.py`.
 2. IGM wakague categories za kuanzia (`catalog/starting_categories.py`) na waidhinishe muonekano wa muuzaji na mteja.
-3. Kuamua live tracking (nani anapeleka mzigo, bei na muda wa nyongeza) na provider wa ramani wa kulipia (LAZIMA kabla ya online).
+3. Kuweka ORS_API_KEY na kujaribu njia halisi kwa simu barabarani; kuthibitisha masharti yao ya biashara na kikomo cha siku, na kuchagua provider wa ramani wa kulipia (LAZIMA kabla ya online).
 4. Kujaribu Supabase Storage kwa buckets halisi (code imepimwa na S3 ya kuigiza tu) (LAZIMA kabla ya online).
 5. Kuamua AI ya kulipia na kuandika sera ya faragha na Terms and Conditions (ikieleza pesa kushikiliwa, refund na return; mwanasheria azikague) (LAZIMA kabla ya online).
 6. Kuunganisha kampuni ya SMS (class moja kwenye `notifications/`), na siku ya kwanza Render kuthibitisha kuwa header ya CF-Connecting-IP inafika na haiwezi kughushiwa (`CLIENT_IP_HEADER`) (LAZIMA kabla ya online).

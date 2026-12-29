@@ -9,6 +9,7 @@ from django.utils.translation import gettext_lazy as _
 
 from audit.models import AppendOnlyModel
 from catalog.models import ProductVariant
+from config.places import whole_pin
 from delivery.models import Destination
 from sellers.models import Shop
 from sellers.regions import Region
@@ -85,6 +86,7 @@ class Order(Destination):
             models.UniqueConstraint(
                 fields=["customer", "checkout_key"], name="one_order_per_checkout"
             ),
+            whole_pin("order_pin_complete"),
         ]
 
     def __str__(self):

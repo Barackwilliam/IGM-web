@@ -13,6 +13,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from accounts.decorators import phone_required
+from config.places import map_settings
 from delivery.models import Address, DeliveryRate
 from refunds.models import Refund
 
@@ -59,7 +60,13 @@ def checkout_page(request):
     summary = summarize(cart, form["region"].value())
     if not summary.lines or summary.has_problems:
         return redirect("orders:cart")  # cart inaeleza tatizo la kila bidhaa
-    context = {"form": form, "summary": summary, "addresses": addresses, "address": address}
+    context = {
+        "form": form,
+        "summary": summary,
+        "addresses": addresses,
+        "address": address,
+        **map_settings(),
+    }
     return render(request, "orders/checkout.html", context)
 
 
@@ -178,6 +185,7 @@ def _show_order(request, number, failed=(None, None)):
     """`failed` ni sehemu ambayo fomu yake ina makosa, na fomu yenyewe."""
     orders = request.user.orders.prefetch_related(
         "shop_orders__shop",
+        "shop_orders__trip",
         "shop_orders__history",
         "shop_orders__items__variant__product__images",
         "shop_orders__messages__photos",
@@ -194,6 +202,8 @@ def _show_order(request, number, failed=(None, None)):
         "can_pay": bool(settings.PAYMENT_PROVIDER),
         "unexpected": Refund.objects.filter(payment__order=order).order_by("pk"),
         "awaiting": any(part.status == ShopOrder.Status.AWAITING_PAYMENT for part in parts),
+        "on_the_way": any(hasattr(part, "trip") for part in parts),
+        **map_settings(),
         "cancelled": all(part.status == ShopOrder.Status.CANCELLED for part in parts),
     }
     return render(request, "orders/order.html", context)
@@ -205,7 +215,13 @@ def _checkout_form(request, address):
         return CheckoutForm(request.POST, instance=Address(customer=request.user), rates=rates)
 
     region = request.GET.get("region") or address.region
-    initial = {**address.details, "region": region, "checkout_key": uuid.uuid4()}
+    initial = {
+        **address.details,
+        "latitude": address.latitude,
+        "longitude": address.longitude,
+        "region": region,
+        "checkout_key": uuid.uuid4(),
+    }
     return CheckoutForm(initial=initial, rates=rates)
 
 

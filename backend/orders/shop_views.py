@@ -5,11 +5,13 @@ from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_POST, require_safe
 
+from config.places import map_settings
 from sellers.decorators import shop_required
 
 from .forms import AnswerForm, CancelForm, DeliverForm, SendForm
@@ -138,6 +140,12 @@ def _find(shop, number):
     return get_object_or_404(parts, order__number=number)
 
 
+def _driver_link(request, part):
+    if part.status != Status.ON_THE_WAY:
+        return ""
+    return request.build_absolute_uri(reverse("tracking:driver", args=[part.trip.token]))
+
+
 def _show(request, part, form=None, send_form=None, deliver_form=None, cancel_form=None):
     part.form = form or AnswerForm()
     context = {
@@ -146,6 +154,8 @@ def _show(request, part, form=None, send_form=None, deliver_form=None, cancel_fo
         "send_form": send_form or SendForm(),
         "deliver_form": deliver_form or DeliverForm(),
         "cancel_form": cancel_form or CancelForm(),
+        "driver_link": _driver_link(request, part),
+        **map_settings(),
         "can_cancel": part.status in (Status.PAID, Status.ACCEPTED),
     }
     return render(request, "orders/shop_order.html", context)

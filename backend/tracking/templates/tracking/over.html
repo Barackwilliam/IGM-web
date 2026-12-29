@@ -1,0 +1,10 @@
+{% extends "tracking/_page.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delivery" %}{% endblock %}
+{% block content %}
+<div class="empty">
+  <span class="icon-circle">{% include "components/icon.html" with icon="check" %}</span>
+  <h1>{% translate "This delivery is finished" %}</h1>
+  <p class="text-muted">{% translate "Nobody can see where you are any more." %}</p>
+</div>
+{% endblock %}

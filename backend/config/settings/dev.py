@@ -11,4 +11,5 @@ DATABASES = {
 PAYMENT_PROVIDER = "payments.practice.Practice"  # hakuna pesa halisi
 SMS_PROVIDER = "notifications.sms.Practice"  # code inaonekana kwenye ukurasa
 STAFF_TWO_STEP = False
+PRACTICE_DRIVING = True
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"

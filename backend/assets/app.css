@@ -449,6 +449,23 @@
     }
   }
 
+  .map-driver {
+    @apply !flex items-center justify-center rounded-full border-3 border-white bg-sun text-ink shadow-[0_8px_18px_-4px_rgb(17_20_42/0.6)];
+  }
+
+  .live {
+    @apply overflow-hidden rounded-xl border border-line bg-white;
+  }
+
+  .live-dot {
+    @apply relative size-3 flex-none rounded-full bg-good;
+
+    &::before {
+      @apply absolute inset-0 rounded-full bg-good/50;
+      content: "";
+    }
+  }
+
   .leaflet-popup-content-wrapper {
     @apply !rounded-lg !p-0;
   }
@@ -537,7 +554,8 @@
     animation: pop 0.45s 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
   }
 
-  .map-you::before {
+  .map-you::before,
+  .live-dot::before {
     animation: pulse-out 1.8s ease-out infinite;
   }
 

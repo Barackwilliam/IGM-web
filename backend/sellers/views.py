@@ -11,6 +11,7 @@ from django.views.decorators.http import require_safe
 from accounts import limits
 from accounts.decorators import phone_required
 from config.forms import add_service_errors
+from config.places import map_settings
 from orders.models import ShopOrder
 from orders.sales import best_sellers, daily_sales, sales_since
 
@@ -57,7 +58,7 @@ def open_shop_page(request):
             add_service_errors(form, error)
         else:
             return redirect("sellers:home")
-    context = {"form": form, "layout": "base.html", **_map_settings()}
+    context = {"form": form, "layout": "base.html", **map_settings()}
     return render(request, "sellers/open_shop.html", context)
 
 
@@ -86,7 +87,7 @@ def location_page(request, shop):
     if form.is_valid():
         set_location(shop, **form.cleaned_data)
         return redirect("sellers:home")
-    return render(request, "sellers/location.html", {"form": form, **_map_settings()})
+    return render(request, "sellers/location.html", {"form": form, **map_settings()})
 
 
 @form_page
@@ -123,7 +124,3 @@ def _sales(shop):
         "sold_out": live.filter(in_stock=False).count(),
         "latest": latest.order_by("-order__paid_at", "-pk")[:4],
     }
-
-
-def _map_settings():
-    return {"map_tiles": settings.MAP_TILES, "map_attribution": settings.MAP_ATTRIBUTION}

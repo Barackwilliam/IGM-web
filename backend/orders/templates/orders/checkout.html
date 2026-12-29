@@ -3,6 +3,7 @@
 
 {% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Order" %}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endblock %}
 {% block width %}max-w-6xl{% endblock %}
 {% block back %}{% url "orders:cart" as cart_url %}{% translate "Back to cart" as back %}{% include "components/back.html" with url=cart_url label=back %}{% endblock %}
 
@@ -40,6 +41,16 @@
       {% include "components/field.html" with field=form.street %}
       {% translate "(optional)" as optional %}
       {% include "components/field.html" with field=form.landmark hint=optional %}
+      {{ form.latitude }}{{ form.longitude }}
+      <details class="group rounded-xl border border-line p-3.5" {% if form.latitude.value %}open{% endif %}>
+        <summary class="flex items-center gap-3">
+          <span class="icon-circle">{% include "components/icon.html" with icon="pin" %}</span>
+          <span class="grow"><span class="block font-semibold">{% translate "Show the place on the map" %} {{ optional }}</span><span class="text-sm text-muted">{% translate "The driver finds you faster, and you see when they will arrive." %}</span></span>
+          {% include "components/icon.html" with icon="next" class="size-5 text-muted transition group-open:rotate-90" %}
+        </summary>
+        <div class="flex flex-col gap-2 pt-3.5">{% include "components/pin_map.html" with height="h-72" %}</div>
+      </details>
+      {% if form.latitude.errors or form.longitude.errors %}<p class="error">{% translate "Place the pin inside Tanzania." %}</p>{% endif %}
     </div>
     <div class="card flex flex-col gap-4 p-5 lg:sticky lg:top-28">
       {% include "orders/_totals.html" %}
@@ -48,4 +59,9 @@
     </div>
   </form>
 {% endblock %}
-{% block scripts %}<script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>{% endblock %}
+{% block scripts %}
+  <script src="{% static 'vendor/htmx/htmx.min.js' %}"></script>
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/map.js' %}" defer></script>
+  <script src="{% static 'js/pin-map.js' %}" defer></script>
+{% endblock %}

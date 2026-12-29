@@ -3,6 +3,7 @@
 
 {% block tone %}bg-surface{% endblock %}
 {% block title %}{% translate "Order" %} {{ order.number }}{% endblock %}
+{% block head %}{% if on_the_way %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
 {% block width %}max-w-6xl{% endblock %}
 {% block back %}{% url "orders:list" as list_url %}{% translate "Your orders" as back %}{% include "components/back.html" with url=list_url label=back %}{% endblock %}
 
@@ -30,6 +31,7 @@
             {% include "orders/_status.html" %}
           </div>
           {% include "orders/_progress.html" %}
+          {% if part.trip %}{% include "orders/_live.html" %}{% endif %}
           {% if part.cancel_reason %}<p>{{ part.get_cancel_reason_display }}</p>{% endif %}
           {% for refund in part.refunds.all %}{% include "orders/_refund.html" %}{% endfor %}
           {% include "orders/_delivery.html" %}
@@ -52,6 +54,15 @@
         <div class="min-w-0"><h2 class="text-base">{% translate "Deliver to" %}</h2>
         <p class="wrap-anywhere text-muted">{{ order.recipient }}, {{ order.phone }}<br>{{ order.street }}{% if order.landmark %}, {{ order.landmark }}{% endif %}, {{ order.get_region_display }}</p></div>
       </div>
+      {% if on_the_way and not order.pin %}
+        <form method="post" action="{% url 'tracking:home_pin' order.number %}" data-home-pin class="note flex flex-col gap-3"
+              data-failed="{% translate 'We could not get your location. Turn it on for this page, then try again.' %}">
+          {% csrf_token %}<input type="hidden" name="latitude"><input type="hidden" name="longitude">
+          <p>{% translate "Are you where the package is going? Show the place, and you will see when it arrives." %}</p>
+          <button class="button button-soft">{% include "components/icon.html" with icon="target" class="size-5" %}{% translate "It is where I am now" %}</button>
+          <p role="status" class="error empty:hidden"></p>
+        </form>
+      {% endif %}
       {% if awaiting %}
         <form method="post" action="{% url 'orders:cancel' order.number %}">
           {% csrf_token %}
@@ -66,4 +77,9 @@
     </aside>
   </div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/photos.js' %}" defer></script>{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/photos.js' %}" defer></script>
+  {% if on_the_way %}<script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/map.js' %}" defer></script>
+  <script src="{% static 'js/live-map.js' %}" defer></script>{% endif %}
+{% endblock %}

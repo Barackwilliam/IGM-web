@@ -1,0 +1,39 @@
+{# Ukurasa wa mtu wa delivery. Link yenyewe ndiyo ruhusa, kwa hiyo unaonyesha kinachohitajika tu. #}
+{% extends "tracking/_page.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Delivery" %}{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<h1>{% translate "Delivery" %} {{ order.number }}</h1>
+<section class="card flex flex-col gap-4 p-5">
+  <div class="flex gap-3.5">
+    <span class="icon-circle">{% include "components/icon.html" with icon="shop" %}</span>
+    <p class="min-w-0"><span class="block text-sm text-muted">{% translate "From" %}</span><span class="font-semibold wrap-anywhere">{{ shop.name }}</span></p>
+  </div>
+  <div class="flex gap-3.5">
+    <span class="icon-circle">{% include "components/icon.html" with icon="pin" %}</span>
+    <p class="min-w-0 wrap-anywhere"><span class="block text-sm text-muted">{% translate "Deliver to" %}</span><span class="font-semibold">{{ order.recipient }}</span><br>{{ order.street }}{% if order.landmark %}, {{ order.landmark }}{% endif %}, {{ order.get_region_display }}</p>
+  </div>
+  <div class="flex gap-3">
+    <a href="tel:{{ order.phone }}" class="button button-soft">{% include "components/icon.html" with icon="phone" class="size-5" %}{% translate "Call" %}</a>
+    {% if order.pin %}<a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ order.latitude|stringformat:'s' }},{{ order.longitude|stringformat:'s' }}" target="_blank" rel="noopener" class="button button-soft">{% include "components/icon.html" with icon="route" class="size-5" %}{% translate "Directions" %}</a>{% endif %}
+  </div>
+</section>
+
+<section class="card flex flex-col gap-4 p-5" data-driver
+         data-here="{% url 'tracking:here' trip.token %}" data-stop="{% url 'tracking:stop' trip.token %}"
+         data-shared="{% translate 'The customer can see you on the map.' %}"
+         data-starting="{% translate 'Looking for where you are…' %}"
+         data-stopped="{% translate 'You stopped sharing. Nobody can see you.' %}"
+         data-offline="{% translate 'No internet. We will try again.' %}"
+         data-refused="{% translate 'Your phone did not allow it. Turn on location for this page, then try again.' %}"
+         {% if practice and order.pin and shop.is_on_map %}data-from="{{ shop.latitude|stringformat:'s' }},{{ shop.longitude|stringformat:'s' }}" data-to="{{ order.latitude|stringformat:'s' }},{{ order.longitude|stringformat:'s' }}"{% endif %}>
+  {% csrf_token %}
+  <p data-status role="status" class="flex items-center gap-3 font-semibold empty:hidden"></p>
+  <button type="button" data-start class="button min-h-14 text-lg">{% include "components/icon.html" with icon="target" %}{% translate "Start sharing where I am" %}</button>
+  <button type="button" data-end class="button button-soft" hidden>{% translate "Stop sharing" %}</button>
+  <p class="text-sm text-muted">{% translate "The customer, the shop and IGM see where you are until the package is delivered. Keep this page open on the way." %}</p>
+  {% if practice and order.pin and shop.is_on_map %}<button type="button" data-practice class="link-button self-center">{% translate "Practice: drive from the shop to the customer" %}</button>{% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/driver.js' %}" defer></script>{% endblock %}

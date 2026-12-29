@@ -2,6 +2,7 @@
 {% load i18n money static %}
 
 {% block title %}{% translate "Order" %} {{ order.number }}{% endblock %}
+{% block head %}{% if driver_link %}<link rel="stylesheet" href="{% static 'vendor/leaflet/leaflet.css' %}">{% endif %}{% endblock %}
 {% block back %}{% url "orders:shop_list" as list_url %}{% translate "Orders" as back %}{% include "components/back.html" with url=list_url label=back %}{% endblock %}
 {% block title_row %}
 <section class="on-brand -mt-1 flex flex-wrap items-end justify-between gap-5 rounded-3xl p-6 sm:p-8">
@@ -20,6 +21,18 @@
 <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
   <div class="flex flex-col gap-5">
     <section class="card p-4 sm:p-5">{% include "orders/_progress.html" %}</section>
+    {% if driver_link %}
+      <section class="card flex flex-col gap-4 p-4 sm:p-5">
+        <div><h2>{% translate "Let the customer follow the delivery" %}</h2>
+        <p class="text-[15px] text-muted">{% translate "Send this link to the person who carries the package, and to nobody else: it shows the customer's address." %}</p></div>
+        {% include "orders/_live.html" %}
+        {% blocktranslate asvar invitation with number=order.number %}Delivery {{ number }}. Open this link and press the button when you leave:{% endblocktranslate %}
+        <div class="flex flex-wrap gap-3">
+          <a href="https://wa.me/?text={{ invitation|urlencode:'' }}%20{{ driver_link|urlencode:'' }}" target="_blank" rel="noopener" class="button w-auto grow">{% include "components/icon.html" with icon="phone" class="size-5" %}{% translate "Send on WhatsApp" %}</a>
+          <button type="button" data-copy="{{ driver_link }}" data-done="{% translate 'Copied' %}" class="button button-soft w-auto grow">{% translate "Copy the link" %}</button>
+        </div>
+      </section>
+    {% endif %}
     {% if part.carrier %}<section class="card flex flex-col gap-2 p-4 sm:p-5">{% include "orders/_delivery.html" %}</section>{% endif %}
     {% if part.problem %}<div class="card p-4 sm:p-5">{% url "orders:shop_answer" order.number as answer_url %}{% include "orders/_conversation.html" %}</div>{% endif %}
     <section class="card flex flex-col gap-4 p-4 sm:p-5">
@@ -92,4 +105,11 @@
   </aside>
 </div>
 {% endblock %}
-{% block scripts %}{% if part.status == "on_the_way" or part.status == "problem" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}{% endblock %}
+{% block scripts %}{% if part.status == "on_the_way" or part.status == "problem" %}<script src="{% static 'js/photos.js' %}"></script>{% endif %}
+{% if driver_link %}
+  <script src="{% static 'vendor/leaflet/leaflet.js' %}" defer></script>
+  <script src="{% static 'js/map.js' %}" defer></script>
+  <script src="{% static 'js/live-map.js' %}" defer></script>
+  <script src="{% static 'js/copy.js' %}" defer></script>
+{% endif %}
+{% endblock %}

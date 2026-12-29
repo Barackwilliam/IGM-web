@@ -15,6 +15,7 @@ from audit.services import record
 from catalog.models import Product, ProductVariant
 from ledger import services as ledger
 from refunds import requests as refunds
+from tracking import services as tracking
 
 from .attention import Decision, decisions
 from .models import Cart, CartItem, Commission, Order, OrderItem, ShopOrder, StatusChange
@@ -54,6 +55,7 @@ def place_order(customer, address, *, checkout_key, seen_total):
     summary = summarize(cart, address.region)
     _check(summary, customer, seen_total)
 
+    pin = {"latitude": address.latitude, "longitude": address.longitude}
     order = Order.objects.create(
         number=_new_number(),
         customer=customer,
@@ -61,6 +63,7 @@ def place_order(customer, address, *, checkout_key, seen_total):
         checkout_key=checkout_key,
         pay_before=timezone.now() + PAY_WITHIN,
         **address.details,
+        **pin,
     )
     commission = Commission.current()
     for group in summary.groups:
@@ -68,7 +71,7 @@ def place_order(customer, address, *, checkout_key, seen_total):
     cart.items.all().delete()
     cart.region = address.region
     cart.save()
-    customer.addresses.update_or_create(**address.details)
+    customer.addresses.update_or_create(**address.details, defaults=pin)
     return order
 
 
@@ -194,6 +197,7 @@ def change_status(shop_order, new_status, actor=None, note="", **details):
         setattr(shop_order, field, value)
     shop_order.save(update_fields=["status", "status_since", *details])
     _record_step(shop_order, old_status, actor, note)
+    tracking.follow(shop_order)
     if new_status in MONEY_MOVES:
         MONEY_MOVES[new_status](shop_order)
 

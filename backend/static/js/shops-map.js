@@ -1,6 +1,5 @@
 // Ramani ya maduka. Mahali alipo mteja panabaki kwenye browser yake; umbali na muda vinahesabiwa hapa.
 (() => {
-  const TANZANIA = [-6.3, 35];
   const FARTHEST_WITH_TIME = 150; // km; zaidi ya hapo huenda kuna ziwa, bahari au ndege katikati
   const places = JSON.parse(document.getElementById("places").textContent);
   const element = document.getElementById("shops-map");
@@ -11,14 +10,7 @@
   const markers = new Map();
   const row = (id) => list.querySelector(`[data-shop="${id}"]`);
 
-  const map = L.map(element, { scrollWheelZoom: false, zoomControl: false }).setView(TANZANIA, 5);
-  L.control.zoom({ position: "bottomright" }).addTo(map);
-  L.tileLayer(text.tiles, {
-    attribution: text.attribution,
-    maxZoom: 19,
-    // Django inazuia Referer kwenda nje, lakini OpenStreetMap inakataa maombi yasiyo nayo.
-    referrerPolicy: "strict-origin-when-cross-origin",
-  }).addTo(map);
+  const map = openMap(element, { scrollWheelZoom: false });
 
   function popup(place) {
     const box = document.createElement("div");
@@ -122,7 +114,7 @@
 
     status.textContent = "";
     button.disabled = false;
-    you = L.marker(here, { icon: L.divIcon({ className: "map-you", iconSize: [20, 20] }), alt: text.you, zIndexOffset: 1000 })
+    you = L.marker(here, { icon: mapIcon("map-you", "", 20), alt: text.you, zIndexOffset: 1000 })
       .bindTooltip(text.you).addTo(map);
     // Orodha inapangwa mara moja tu, isiruke mteja akiwa anasoma.
     places.sort((a, b) => a.metres - b.metres);

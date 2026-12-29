@@ -107,6 +107,8 @@ ADDRESS = {
     "region": "dar_es_salaam",
     "street": "Sinza, mtaa wa mfano",
     "landmark": "Karibu na kituo cha basi",
+    "latitude": "-6.783000",
+    "longitude": "39.223000",
 }
 # (siku zilizopita, bidhaa): mauzo ya nyuma, ili grafu ya muuzaji iwe na kitu
 HISTORY = [

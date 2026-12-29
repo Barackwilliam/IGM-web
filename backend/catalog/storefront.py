@@ -2,13 +2,13 @@
 
 from urllib.parse import urlsplit
 
-from django.conf import settings
 from django.core.paginator import Paginator
 from django.db.models import Count, OuterRef, Q, Subquery
 from django.shortcuts import get_object_or_404, render
 from django.urls import reverse
 from django.views.decorators.http import require_safe
 
+from config.places import map_settings
 from sellers.models import Shop
 from sellers.regions import Region
 
@@ -103,8 +103,7 @@ def shops_page(request):
         "places": [_place(shop) for shop in shops if shop.public_location],
         "region": region,
         "regions": Region.choices,
-        "map_tiles": settings.MAP_TILES,
-        "map_attribution": settings.MAP_ATTRIBUTION,
+        **map_settings(),
     }
     return render(request, "store/shops.html", context)
 
