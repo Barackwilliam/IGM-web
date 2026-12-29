@@ -9,8 +9,6 @@
     price.textContent = target.dataset.price;
     outOfStock.hidden = inStock;
     add.hidden = !inStock;
-    // "It is in your cart" ilihusu chaguo la awali.
-    add.querySelector("[role=status]")?.remove();
   });
 
   const gallery = document.querySelector("[data-gallery]");

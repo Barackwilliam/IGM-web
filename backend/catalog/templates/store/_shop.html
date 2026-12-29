@@ -1,13 +1,12 @@
 {% load i18n photos %}
-<li class="card group relative flex flex-col overflow-hidden transition hover:border-brand hover:shadow-lg" {% if shop.public_location %}data-shop="{{ shop.pk }}"{% endif %}>
+<li class="reveal card group relative flex flex-col overflow-hidden transition hover:border-brand hover:shadow-lg">
   <div class="aspect-[2/1] overflow-hidden bg-surface">{% if shop.cover %}<img src="{{ shop.cover|photo_url }}" alt="" loading="lazy" width="400" height="400" class="size-full object-cover object-top transition duration-500 group-hover:scale-105">{% endif %}</div>
   <div class="relative flex flex-col gap-0.5 p-4">
     <span aria-hidden="true" class="absolute -top-7 right-4 flex size-14 items-center justify-center rounded-2xl border-4 border-white bg-brand text-xl font-extrabold text-white">{{ shop.name|first|upper }}</span>
     <a href="{% url 'store:search' %}?shop={{ shop.pk }}" class="mr-16 truncate text-lg font-bold text-ink after:absolute after:inset-x-0 after:-top-60 after:bottom-0">{{ shop.name }}</a>
     <p class="text-sm text-muted">{{ shop.get_type_display }}, {{ shop.get_region_display }}</p>
-    <p class="flex justify-between gap-3 text-sm text-muted">
-      <span>{% blocktranslate count n=shop.product_count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</span>
-      <span data-distance class="font-semibold text-brand"></span>
+    <p class="text-sm text-muted">
+      {% blocktranslate count n=shop.product_count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}
     </p>
   </div>
 </li>

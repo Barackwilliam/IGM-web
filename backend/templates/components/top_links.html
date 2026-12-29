@@ -12,7 +12,7 @@
     <a href="{% url 'orders:list' %}" class="top-link hidden lg:flex">{% include "components/icon.html" with icon="orders" %}{% translate "Orders" %}</a>
     <a href="{% url 'account' %}" class="top-link hidden lg:flex">{% include "components/icon.html" with icon="user" %}<span class="max-w-32 truncate">{{ user.get_short_name }}</span></a>
   {% else %}
-    <a href="{% url 'login' %}" class="top-link">{% include "components/icon.html" with icon="user" %}<span class="sr-only sm:not-sr-only">{% translate "Log in" %}</span></a>
+    <a href="{% url 'login' %}" class="top-link max-sm:hidden">{% include "components/icon.html" with icon="user" %}<span>{% translate "Log in" %}</span></a>
   {% endif %}
-  <a href="{% url 'orders:cart' %}" class="top-link hidden gap-3.5 lg:flex">{% include "orders/_cart_icon.html" with id="cart-icon-top" %}<span>{% translate "Cart" %}</span></a>
+  <a href="{% url 'orders:cart' %}" class="top-link gap-3.5 max-lg:mr-1.5">{% include "orders/_cart_icon.html" %}<span class="max-lg:sr-only">{% translate "Cart" %}</span></a>
 </nav>

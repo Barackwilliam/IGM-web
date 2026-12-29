@@ -5,8 +5,9 @@
   form.addEventListener("submit", () => {
     for (const field of form.elements) field.disabled = !field.value;
   });
-  form.addEventListener("change", (event) => {
-    if (event.target.matches("select")) form.requestSubmit();
+  // Kichujio cha kupanga kiko nje ya fomu, kwa hiyo tunasikiliza ukurasa mzima.
+  document.addEventListener("change", ({ target }) => {
+    if (target.form === form && target.matches("select")) form.requestSubmit();
   });
   // Mteja akibonyeza "back", browser inarudisha ukurasa huu huu.
   addEventListener("pageshow", () => {

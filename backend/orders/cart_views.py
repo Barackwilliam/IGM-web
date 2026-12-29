@@ -26,9 +26,14 @@ def cart_page(request):
 @require_POST
 def add_page(request):
     chosen = request.POST.get("option", "")
-    variants = ProductVariant.objects.filter(product__in=Product.objects.visible())
+    variants = (
+        ProductVariant.objects.filter(product__in=Product.objects.visible())
+        .select_related("product")
+        .prefetch_related("product__images")
+    )
     variant = get_object_or_404(
-        variants.select_related("product"), pk=chosen if chosen.isdecimal() else None
+        variants.select_related("product").prefetch_related("product__images"),
+        pk=chosen if chosen.isdecimal() else None,
     )
     error = ""
     try:
@@ -36,8 +41,7 @@ def add_page(request):
     except ValidationError as problem:
         error = problem.message
     if is_htmx(request):
-        context = {"product": variant.product, "chosen": variant, "error": error}
-        response = render(request, "orders/_added.html", {**context, "added": not error})
+        response = render(request, "orders/_toast.html", {"variant": variant, "error": error})
         # Kurasa ambazo browser ilizipakua mapema zina idadi ya zamani ya cart.
         response["Clear-Site-Data"] = '"prefetchCache"'
         return response

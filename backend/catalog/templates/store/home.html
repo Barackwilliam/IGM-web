@@ -5,29 +5,56 @@
 {% block head %}<link rel="preload" as="image" href="{% static 'img/market-small.webp' %}" imagesrcset="{% static 'img/market-small.webp' %} 780w, {% static 'img/market.webp' %} 1400w" imagesizes="(min-width: 1024px) 800px, 60vw" fetchpriority="high">{% endblock %}
 
 {% block content %}
-  {# sizes ni ndogo kuliko upana halisi ili simu ichukue picha nyepesi: ukurasa ufunguke haraka. #}
-  <section class="on-brand rounded-3xl max-lg:before:h-3/4 lg:min-h-120">
-    <div class="relative h-64 sm:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%]">
-      <img src="{% static 'img/market-small.webp' %}" srcset="{% static 'img/market-small.webp' %} 780w, {% static 'img/market.webp' %} 1400w" sizes="(min-width: 1024px) 800px, 60vw"
-           alt="" width="1400" height="800" fetchpriority="high" class="size-full object-cover">
-      <span class="absolute inset-0 bg-linear-to-t from-brand to-transparent to-45% lg:bg-linear-to-r lg:to-25%"></span>
-    </div>
-    <div class="relative -mt-10 flex flex-col items-start gap-5 p-6 pt-0 sm:p-10 sm:pt-0 lg:mt-0 lg:min-h-120 lg:max-w-[52%] lg:justify-center lg:p-14">
-      <h1 class="text-[40px] leading-[1.02] font-extrabold tracking-[-0.03em] sm:text-6xl lg:text-[68px]">{% translate "Shops from all over Tanzania" %}</h1>
-      <p class="max-w-sm text-[17px] text-white/85 lg:text-lg">{% translate "Clothes, phones, things for your home and more, from shops that IGM has checked." %}</p>
-      <div class="flex flex-wrap gap-3">
+  <section data-hero aria-label="{% translate 'Welcome' %}" class="hero on-brand">
+    <div data-slide data-on class="hero-slide">
+      {# sizes ni ndogo kuliko upana halisi ili simu ichukue picha nyepesi: ukurasa ufunguke haraka. #}
+      <div class="hero-photo"><img src="{% static 'img/market-small.webp' %}" srcset="{% static 'img/market-small.webp' %} 780w, {% static 'img/market.webp' %} 1400w" sizes="(min-width: 1024px) 800px, 60vw" alt="" width="1400" height="800" fetchpriority="high"></div>
+      <div class="hero-text">
+        <h1>{% translate "Shops from all over Tanzania" %}</h1>
+        <p>{% translate "Clothes, phones, things for your home and more, from shops that IGM has checked." %}</p>
         <a href="{% url 'store:search' %}" class="button button-sun w-auto px-7">{% translate "Start shopping" %}</a>
-        <a href="{% url 'store:shops' %}" class="button hidden w-auto border border-white/40 sm:flex bg-transparent px-6 hover:bg-white/10">{% include "components/icon.html" with icon="pin" class="size-5" %}{% translate "Shops near you" %}</a>
       </div>
     </div>
+    <div data-slide class="hero-slide" inert>
+      <div class="hero-photo"><img data-src="{% static 'img/seller-wide.webp' %}" alt="" width="900" height="560"></div>
+      <div class="hero-text">
+        <h2>{% translate "Find a shop near you" %}</h2>
+        <p>{% translate "See shops on the map, how far they are and how long it takes to get there." %}</p>
+        <a href="{% url 'store:shops' %}" class="button button-sun w-auto px-7">{% include "components/icon.html" with icon="pin" class="size-5" %}{% translate "Open the map" %}</a>
+      </div>
+    </div>
+    <div data-slide class="hero-slide" inert>
+      <div class="hero-photo"><img data-src="{% static 'img/customer.webp' %}" alt="" width="900" height="1100" class="object-[50%_30%]"></div>
+      <div class="hero-text">
+        <h2>{% translate "Order from wherever you are" %}</h2>
+        <p>{% translate "Fill your cart from many shops, pay once, and follow every step of your order." %}</p>
+        <a href="{% url 'store:search' %}?sort=new" class="button button-sun w-auto px-7">{% translate "See what is new" %}</a>
+      </div>
+    </div>
+    <div class="hero-controls">
+      <button type="button" data-show="0" aria-current="true" aria-label="{% translate 'Photo' %} 1"><span></span></button>
+      <button type="button" data-show="1" aria-label="{% translate 'Photo' %} 2"><span></span></button>
+      <button type="button" data-show="2" aria-label="{% translate 'Photo' %} 3"><span></span></button>
+      <button type="button" data-pause aria-pressed="false" aria-label="{% translate 'Stop the movement' %}" class="hero-pause">
+        {% include "components/icon.html" with icon="pause" class="size-5 when-moving" %}{% include "components/icon.html" with icon="play" class="size-5 when-still" %}
+      </button>
+    </div>
   </section>
+
+  {% if moving|length > 4 %}
+    <section aria-label="{% translate 'More products' %}" class="strip">
+      <ul>{% for product in moving %}{% include "store/_strip.html" %}{% endfor %}</ul>
+      {# Nakala inayofanya mstari uzunguke bila kukatika. #}
+      <ul aria-hidden="true" inert>{% for product in moving %}{% include "store/_strip.html" %}{% endfor %}</ul>
+    </section>
+  {% endif %}
 
   {% if categories %}
     <nav aria-labelledby="categories" class="flex flex-col gap-4 pt-4">
       <h2 id="categories" class="section-title">{% translate "Categories" %}</h2>
       <ul class="-mx-4 flex gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-4 lg:px-0">
         {% for category in categories %}
-          <li class="group relative aspect-[4/5] w-34 flex-none overflow-hidden rounded-2xl bg-surface lg:aspect-[8/5] lg:w-auto">
+          <li class="reveal group relative aspect-[4/5] w-34 flex-none overflow-hidden rounded-2xl bg-surface lg:aspect-[8/5] lg:w-auto">
             {% if category.cover %}<img src="{{ category.cover|photo_url }}" alt="" loading="lazy" width="400" height="400" class="size-full object-cover transition duration-500 group-hover:scale-105">{% endif %}
             <a href="{% url 'store:search' %}?category={{ category.pk }}" class="absolute inset-0 flex items-end bg-linear-to-t from-black/85 via-black/20 to-transparent p-3.5 leading-tight font-bold text-white hover:no-underline lg:p-4 lg:text-lg">{{ category.name }}</a>
           </li>
@@ -61,7 +88,7 @@
   {% endif %}
 
   {% if has_wholesale %}
-    <section class="group relative mt-8 flex min-h-72 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white sm:p-10 lg:min-h-88">
+    <section class="reveal group relative mt-8 flex min-h-72 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white sm:p-10 lg:min-h-88">
       <img src="{% static 'img/wholesale.webp' %}" alt="" width="900" height="560" loading="lazy" class="absolute inset-0 size-full object-cover transition duration-700 group-hover:scale-103">
       <span class="absolute inset-0 bg-linear-to-t from-black/85 via-black/45 to-black/5"></span>
       <h2 class="section-title relative">{% translate "Buying for your shop?" %}</h2>
@@ -70,7 +97,7 @@
     </section>
   {% endif %}
 
-  <section class="mt-2 grid overflow-hidden rounded-3xl bg-sun sm:grid-cols-2">
+  <section class="reveal mt-2 grid overflow-hidden rounded-3xl bg-sun sm:grid-cols-2">
     <div class="flex flex-col items-start justify-center gap-3 p-6 sm:p-10 lg:p-14">
       <h2 class="text-[32px] leading-[1.05] font-extrabold tracking-[-0.02em] lg:text-5xl">{% translate "Have something to sell?" %}</h2>
       <p class="max-w-sm text-[17px]">{% translate "Open your shop and reach customers in every region." %}</p>
@@ -79,3 +106,4 @@
     <img src="{% static 'img/seller-wide.webp' %}" alt="" width="900" height="560" loading="lazy" class="h-60 w-full object-cover sm:h-full sm:max-h-100">
   </section>
 {% endblock %}
+{% block scripts %}<script src="{% static 'js/home.js' %}" defer></script>{% endblock %}

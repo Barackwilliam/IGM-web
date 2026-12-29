@@ -1,0 +1,5 @@
+{% load money %}
+<li><a href="{% url 'store:product' product.pk %}">
+  {% with cover=product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" loading="lazy" width="64" height="64">{% endif %}{% endwith %}
+  <span class="min-w-0"><span class="block truncate font-medium">{{ product.name }}</span><span class="block font-extrabold">{{ product.lowest_price|tsh }}</span></span>
+</a></li>

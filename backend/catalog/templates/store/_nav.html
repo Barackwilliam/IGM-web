@@ -3,7 +3,7 @@
 <nav aria-label="{% translate 'Main menu' %}" class="bottom-nav">
   <a href="{% url 'store:home' %}" {% if here == "store:home" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="home" %}{% translate "Home" %}</a>
   <a href="{% url 'store:search' %}" {% if here == "store:search" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="search" %}{% translate "Products" %}</a>
-  <a href="{% url 'orders:cart' %}" {% if here == "orders:cart" %}aria-current="page"{% endif %}>{% include "orders/_cart_icon.html" with id="cart-icon" %}{% translate "Cart" %}</a>
+  <a href="{% url 'orders:cart' %}" {% if here == "orders:cart" %}aria-current="page"{% endif %}>{% include "orders/_cart_icon.html" %}{% translate "Cart" %}</a>
   <a href="{% url 'orders:list' %}" {% if here == "orders:list" or here == "orders:order" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="orders" %}{% translate "Orders" %}</a>
   <a href="{% url 'account' %}" {% if here == "account" %}aria-current="page"{% endif %}>{% include "components/icon.html" with icon="user" %}{% translate "Account" %}</a>
 </nav>

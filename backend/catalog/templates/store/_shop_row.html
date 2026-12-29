@@ -1,0 +1,15 @@
+{% load i18n l10n photos %}
+<li class="shop-row" {% if shop.public_location %}data-shop="{{ shop.pk }}"{% endif %} data-name="{{ shop.name|lower }}">
+  {% if shop.cover %}<img src="{{ shop.cover|photo_url }}" alt="" loading="lazy" width="96" height="96" class="size-24 flex-none rounded-lg object-cover">{% endif %}
+  <div class="min-w-0 grow">
+    <a href="{% url 'store:search' %}?shop={{ shop.pk }}" class="block truncate text-[17px] font-bold text-ink">{{ shop.name }}</a>
+    <p class="truncate text-sm text-muted">{{ shop.get_type_display }}, {{ shop.get_region_display }}. {% blocktranslate count n=shop.product_count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</p>
+    <p data-distance class="text-sm font-semibold text-good empty:hidden"></p>
+    {% if shop.public_location %}
+      <div class="-ml-2.5 flex flex-wrap">
+        <button type="button" data-on-map class="shop-action">{% include "components/icon.html" with icon="pin" class="size-4.5" %}{% translate "On the map" %}</button>
+        {% if shop.show_exact_location %}<a data-directions target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ shop.latitude|unlocalize }},{{ shop.longitude|unlocalize }}" class="shop-action">{% include "components/icon.html" with icon="route" class="size-4.5" %}{% translate "Directions" %}</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</li>

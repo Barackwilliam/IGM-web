@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django import forms
+from django.urls import reverse_lazy
 from django.utils.translation import gettext_lazy as _
 
 from sellers.models import Shop
@@ -93,6 +94,11 @@ class SearchForm(forms.Form):
     """Utafutaji wa mteja. Kichujio chenye thamani isiyojulikana kinapuuzwa."""
 
     CHIP = {"class": "chip"}
+    SORTS = {
+        "new": ["-id"],
+        "cheap": ["lowest_price", "-id"],
+        "expensive": ["-highest_price", "-id"],
+    }
     MAX_PRICES = [20_000, 50_000, 100_000, 500_000]
 
     q = forms.CharField(
@@ -104,6 +110,8 @@ class SearchForm(forms.Form):
                 "class": "input search-input",
                 "form": "filters",
                 "enterkeyhint": "search",
+                "data-results": reverse_lazy("store:search"),
+                "data-recent": _("Your last searches"),
                 "placeholder": _("What are you looking for?"),
                 "aria-label": _("What are you looking for?"),
             }
@@ -131,6 +139,16 @@ class SearchForm(forms.Form):
         choices=[("", _("Retail and wholesale")), *Shop.Type.choices],
         widget=forms.Select(attrs={**CHIP, "aria-label": _("Shop type")}),
     )
+    sort = forms.ChoiceField(
+        required=False,
+        choices=[
+            ("", _("Best match")),
+            ("new", _("Newest first")),
+            ("cheap", _("Lowest price first")),
+            ("expensive", _("Highest price first")),
+        ],
+        widget=forms.Select(attrs={**CHIP, "form": "filters", "aria-label": _("Sort by")}),
+    )
     shop = forms.ModelChoiceField(
         Shop.objects.filter(status=Shop.Status.APPROVED, owner__is_active=True),
         required=False,
@@ -154,9 +172,11 @@ class SearchForm(forms.Form):
     def has_choices(self):
         return any(self.cleaned_data.values())
 
-    def results(self):
+    def results(self, text=None):
+        """`text` ni maneno yaliyosahihishwa, kama aliyoandika mteja hayakupata kitu."""
         chosen = self.cleaned_data
-        products = Product.objects.visible().search(chosen.get("q", ""))
+        text = chosen.get("q", "") if text is None else text
+        products = Product.objects.visible().search(text)
         if chosen.get("region"):
             products = products.filter(shop__region=chosen["region"])
         if chosen.get("category"):
@@ -168,4 +188,6 @@ class SearchForm(forms.Form):
             products = products.filter(shop__type=chosen["type"])
         if chosen.get("shop"):
             products = products.filter(shop=chosen["shop"])
-        return products.for_cards()
+        if chosen.get("sort"):
+            return products.for_cards().order_by(*self.SORTS[chosen["sort"]])
+        return products.best_match_first(text) if text else products.for_cards()

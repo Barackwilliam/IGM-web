@@ -1,6 +1,6 @@
 {% load i18n %}
 {% with count=cart_count %}
-<span class="relative flex" id="{{ id }}" {% if swap %}hx-swap-oob="true"{% endif %}>
+<span class="relative flex" data-cart-icon>
   {% include "components/icon.html" with icon="cart" %}
   {% if count %}
     <span class="badge absolute -top-2 -right-2.5"><span aria-hidden="true">{{ count }}</span><span class="sr-only">{% blocktranslate count n=count %}{{ n }} product{% plural %}{{ n }} products{% endblocktranslate %}</span></span>

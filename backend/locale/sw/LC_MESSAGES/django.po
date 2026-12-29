@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: IGM\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 05:20+0300\n"
+"POT-Creation-Date: 2026-12-29 04:39+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: JamiiTek\n"
 "Language-Team: Swahili\n"
@@ -260,7 +260,7 @@ msgid "Administration"
 msgstr "Usimamizi"
 
 #: accounts/templates/accounts/account.html:29
-#: catalog/templates/store/home.html:77
+#: catalog/templates/store/home.html:104
 #: templates/components/site_footer.html:22
 msgid "Open a shop"
 msgstr "Fungua duka"
@@ -585,12 +585,12 @@ msgid ""
 "AI help is not available right now. You can write the details yourself."
 msgstr "Msaada wa AI haupatikani kwa sasa. Unaweza kuandika maelezo mwenyewe."
 
-#: assistant/models.py:11 catalog/models.py:111 payouts/models.py:47
+#: assistant/models.py:11 catalog/models.py:120 payouts/models.py:47
 #: payouts/models.py:114 sellers/models.py:52
 msgid "shop"
 msgstr "duka"
 
-#: assistant/models.py:13 catalog/models.py:119 orders/models.py:78
+#: assistant/models.py:13 catalog/models.py:128 orders/models.py:78
 #: sellers/models.py:49
 msgid "created at"
 msgstr "iliundwa"
@@ -663,7 +663,7 @@ msgstr "kumbukumbu"
 msgid "audit entries"
 msgstr "kumbukumbu"
 
-#: catalog/admin.py:40 catalog/models.py:180 catalog/models.py:186
+#: catalog/admin.py:40 catalog/models.py:189 catalog/models.py:195
 msgid "photo"
 msgstr "picha"
 
@@ -671,84 +671,109 @@ msgstr "picha"
 msgid "Catalogue"
 msgstr "Bidhaa na categories"
 
-#: catalog/forms.py:27
+#: catalog/forms.py:28
 msgid "Write the full price, for example 15,000."
 msgstr "Andika bei kamili, kwa mfano 15,000."
 
-#: catalog/forms.py:35
+#: catalog/forms.py:36
 msgid "Product name"
 msgstr "Jina la bidhaa"
 
-#: catalog/forms.py:37
+#: catalog/forms.py:38
 msgid "Description"
 msgstr "Maelezo"
 
-#: catalog/forms.py:42 catalog/forms.py:121
+#: catalog/forms.py:43 catalog/forms.py:129
+#: catalog/templates/store/_suggestions.html:4
 msgid "Category"
 msgstr "Aina ya bidhaa"
 
-#: catalog/forms.py:44
+#: catalog/forms.py:45
 msgid "Choose a category"
 msgstr "Chagua aina"
 
-#: catalog/forms.py:53
+#: catalog/forms.py:54
 msgid "Smallest order"
 msgstr "Kiwango cha chini cha oda"
 
-#: catalog/forms.py:64
+#: catalog/forms.py:65
 msgid "I have checked this and it describes my product."
 msgstr "Nimekagua na inaelezea bidhaa yangu."
 
-#: catalog/forms.py:70
+#: catalog/forms.py:71
 msgid "Price (TSh)"
 msgstr "Bei (TSh)"
 
-#: catalog/forms.py:71
+#: catalog/forms.py:72
 msgid "How many?"
 msgstr "Ziko ngapi?"
 
-#: catalog/forms.py:80
+#: catalog/forms.py:81
 msgid "Size"
 msgstr "Saizi"
 
-#: catalog/forms.py:83
+#: catalog/forms.py:84
 msgid "Colour"
 msgstr "Rangi"
 
-#: catalog/forms.py:107 catalog/forms.py:108 templates/base.html:25
+#: catalog/forms.py:114 templates/base.html:24
+msgid "Your last searches"
+msgstr "Ulizotafuta karibuni"
+
+#: catalog/forms.py:115 catalog/forms.py:116 templates/base.html:25
 msgid "What are you looking for?"
 msgstr "Unatafuta nini?"
 
-#: catalog/forms.py:114 catalog/templates/store/shops.html:16
+#: catalog/forms.py:122 catalog/templates/store/shops.html:27
 msgid "Every region"
 msgstr "Mikoa yote"
 
-#: catalog/forms.py:115 catalog/templates/store/shops.html:15
+#: catalog/forms.py:123 catalog/templates/store/shops.html:26
 #: orders/forms.py:31 orders/forms.py:47 sellers/forms.py:46
 msgid "Region"
 msgstr "Mkoa"
 
-#: catalog/forms.py:120
+#: catalog/forms.py:128
 msgid "Every category"
 msgstr "Aina zote"
 
-#: catalog/forms.py:127
+#: catalog/forms.py:135
 msgid "Price"
 msgstr "Bei"
 
-#: catalog/forms.py:131
+#: catalog/forms.py:139
 msgid "Retail and wholesale"
 msgstr "Rejareja na jumla"
 
-#: catalog/forms.py:132
+#: catalog/forms.py:140
 msgid "Shop type"
 msgstr "Aina ya duka"
 
-#: catalog/forms.py:144
+#: catalog/forms.py:145
+msgid "Best match"
+msgstr "Zinazofanana zaidi"
+
+#: catalog/forms.py:146
+msgid "Newest first"
+msgstr "Mpya kwanza"
+
+#: catalog/forms.py:147
+msgid "Lowest price first"
+msgstr "Bei ndogo kwanza"
+
+#: catalog/forms.py:148
+msgid "Highest price first"
+msgstr "Bei kubwa kwanza"
+
+#: catalog/forms.py:150
+msgid "Sort by"
+msgstr "Panga kwa"
+
+#: catalog/forms.py:162
 msgid "Any price"
 msgstr "Bei yoyote"
 
-#: catalog/forms.py:145
+#: catalog/forms.py:163
 #, python-format
 msgid "Up to %(price)s"
 msgstr "Hadi %(price)s"
@@ -777,7 +802,7 @@ msgstr "jina (Kiswahili)"
 msgid "parent category"
 msgstr "category ya juu"
 
-#: catalog/models.py:43 catalog/models.py:114
+#: catalog/models.py:43 catalog/models.py:123
 msgid "category"
 msgstr "category"
 
@@ -789,75 +814,75 @@ msgstr "categories"
 msgid "A category cannot be inside itself."
 msgstr "Category haiwezi kuwa ndani yake yenyewe."
 
-#: catalog/models.py:116 orders/models.py:207
+#: catalog/models.py:125 orders/models.py:207
 msgid "product name"
 msgstr "jina la bidhaa"
 
-#: catalog/models.py:117 sellers/models.py:28
+#: catalog/models.py:126 sellers/models.py:28
 msgid "description"
 msgstr "maelezo"
 
-#: catalog/models.py:118
+#: catalog/models.py:127
 msgid "minimum order quantity"
 msgstr "kiwango cha chini cha kuagiza"
 
-#: catalog/models.py:124
+#: catalog/models.py:133
 msgid "product"
 msgstr "bidhaa"
 
-#: catalog/models.py:125 orders/admin.py:139
+#: catalog/models.py:134 orders/admin.py:139
 msgid "products"
 msgstr "bidhaa"
 
-#: catalog/models.py:132
+#: catalog/models.py:141
 msgid "Retail shops sell from one item."
 msgstr "Maduka ya rejareja yanauza kuanzia kipande kimoja."
 
-#: catalog/models.py:135
+#: catalog/models.py:144
 msgid "Wholesale shops sell from two items or more."
 msgstr "Maduka ya jumla yanauza kuanzia vipande viwili au zaidi."
 
-#: catalog/models.py:143
+#: catalog/models.py:152
 msgid "size"
 msgstr "size"
 
-#: catalog/models.py:144
+#: catalog/models.py:153
 msgid "colour"
 msgstr "rangi"
 
-#: catalog/models.py:146 orders/models.py:209
+#: catalog/models.py:155 orders/models.py:209
 msgid "price (TSh)"
 msgstr "bei (TSh)"
 
-#: catalog/models.py:148
+#: catalog/models.py:157
 msgid "stock"
 msgstr "stock"
 
-#: catalog/models.py:151 orders/models.py:208
+#: catalog/models.py:160 orders/models.py:208
 msgid "option"
 msgstr "chaguo"
 
-#: catalog/models.py:152
+#: catalog/models.py:161
 msgid "options"
 msgstr "machaguo"
 
-#: catalog/models.py:158
+#: catalog/models.py:167
 msgid "This size and colour already exists."
 msgstr "Size na rangi hii tayari ipo."
 
-#: catalog/models.py:181
+#: catalog/models.py:190
 msgid "medium photo"
 msgstr "picha ya kati"
 
-#: catalog/models.py:182
+#: catalog/models.py:191
 msgid "small photo"
 msgstr "picha ndogo"
 
-#: catalog/models.py:183
+#: catalog/models.py:192
 msgid "position"
 msgstr "nafasi"
 
-#: catalog/models.py:187
+#: catalog/models.py:196
 msgid "photos"
 msgstr "picha"
 
@@ -1034,12 +1059,13 @@ msgid "Out of stock"
 msgstr "Zimeisha"
 
 #: catalog/templates/catalog/list.html:38
-#: catalog/templates/store/_card.html:11
+#: catalog/templates/store/_card.html:22
 msgid "From"
 msgstr "Kuanzia"
 
 #: catalog/templates/catalog/list.html:51
-#: catalog/templates/store/search.html:41
+#: catalog/templates/store/_suggestions.html:18
+#: catalog/templates/store/search.html:45
 msgid "No product matches."
 msgstr "Hakuna bidhaa inayolingana."
 
@@ -1081,6 +1107,8 @@ msgid "Add"
 msgstr "Ongeza"
 
 #: catalog/templates/catalog/product.html:70
+#: catalog/templates/store/home.html:35 catalog/templates/store/home.html:36
+#: catalog/templates/store/home.html:37
 #: catalog/templates/store/product.html:28
 msgid "Photo"
 msgstr "Picha"
@@ -1097,6 +1125,11 @@ msgstr "Iwe kuu"
 #, python-format
 msgid "From %(quantity)s pieces"
 msgstr "Kuanzia %(quantity)s"
+
+#: catalog/templates/store/_card.html:14
+#, python-format
+msgid "Add %(name)s to cart"
+msgstr "Weka %(name)s kikapuni"
 
 #: catalog/templates/store/_nav.html:3
 msgid "Main menu"
@@ -1130,6 +1163,7 @@ msgid "Account"
 msgstr "Akaunti"
 
 #: catalog/templates/store/_shop.html:9
+#: catalog/templates/store/_shop_row.html:6
 #: orders/templates/orders/_cart_icon.html:6
 #, python-format
 msgid "%(n)s product"
@@ -1137,11 +1171,27 @@ msgid_plural "%(n)s products"
 msgstr[0] "Bidhaa %(n)s"
 msgstr[1] "Bidhaa %(n)s"
 
-#: catalog/templates/store/home.html:4 catalog/templates/store/home.html:16
+#: catalog/templates/store/_shop_row.html:10
+msgid "On the map"
+msgstr "Kwenye ramani"
+
+#: catalog/templates/store/_shop_row.html:11
+msgid "Directions"
+msgstr "Njia ya kufika"
+
+#: catalog/templates/store/_suggestions.html:16
+msgid "See all results"
+msgstr "Ona matokeo yote"
+
+#: catalog/templates/store/home.html:4 catalog/templates/store/home.html:13
 msgid "Shops from all over Tanzania"
 msgstr "Maduka kutoka Tanzania nzima"
 
-#: catalog/templates/store/home.html:17
+#: catalog/templates/store/home.html:8
+msgid "Welcome"
+msgstr "Karibu"
+
+#: catalog/templates/store/home.html:14
 msgid ""
 "Clothes, phones, things for your home and more, from shops that IGM has "
 "checked."
@@ -1149,58 +1199,89 @@ msgstr ""
 "Nguo, simu, vitu vya nyumbani na vingine, kwenye maduka yaliyokaguliwa na "
 "IGM."
 
-#: catalog/templates/store/home.html:19
+#: catalog/templates/store/home.html:15
 msgid "Start shopping"
 msgstr "Anza kununua"
 
-#: catalog/templates/store/home.html:20 catalog/templates/store/shops.html:4
-#: catalog/templates/store/shops.html:10
-#: templates/components/site_footer.html:12
-msgid "Shops near you"
-msgstr "Maduka ya karibu nawe"
+#: catalog/templates/store/home.html:21
+msgid "Find a shop near you"
+msgstr "Tafuta duka la karibu nawe"
 
-#: catalog/templates/store/home.html:27
+#: catalog/templates/store/home.html:22
+msgid ""
+"See shops on the map, how far they are and how long it takes to get there."
+msgstr "Ona maduka kwenye ramani, umbali wake na muda wa kufika."
+
+#: catalog/templates/store/home.html:23
+msgid "Open the map"
+msgstr "Fungua ramani"
+
+#: catalog/templates/store/home.html:29
+msgid "Order from wherever you are"
+msgstr "Agiza popote ulipo"
+
+#: catalog/templates/store/home.html:30
+msgid ""
+"Fill your cart from many shops, pay once, and follow every step of your "
+"order."
+msgstr ""
+"Jaza kikapu kutoka maduka mengi, lipa mara moja, na ufuatilie kila hatua ya "
+"oda yako."
+
+#: catalog/templates/store/home.html:31
+msgid "See what is new"
+msgstr "Ona bidhaa mpya"
+
+#: catalog/templates/store/home.html:38
+msgid "Stop the movement"
+msgstr "Simamisha mwendo"
+
+#: catalog/templates/store/home.html:45 catalog/templates/store/search.html:50
+msgid "More products"
+msgstr "Bidhaa zaidi"
+
+#: catalog/templates/store/home.html:54
 msgid "Categories"
 msgstr "Aina za bidhaa"
 
-#: catalog/templates/store/home.html:41 orders/templates/orders/_cart.html:60
+#: catalog/templates/store/home.html:68 orders/templates/orders/_cart.html:60
 msgid "Just added"
 msgstr "Mpya sokoni"
 
-#: catalog/templates/store/home.html:42 ledger/templates/ledger/shop.html:27
+#: catalog/templates/store/home.html:69 ledger/templates/ledger/shop.html:27
 #: sellers/templates/sellers/home.html:37
 msgid "See all"
 msgstr "Ona zote"
 
-#: catalog/templates/store/home.html:47
+#: catalog/templates/store/home.html:74
 msgid "The first products are on their way."
 msgstr "Bidhaa za kwanza ziko njiani."
 
-#: catalog/templates/store/home.html:54 templates/components/top_links.html:5
+#: catalog/templates/store/home.html:81 templates/components/top_links.html:5
 msgid "Shops"
 msgstr "Maduka"
 
-#: catalog/templates/store/home.html:55
+#: catalog/templates/store/home.html:82
 msgid "See them on the map"
 msgstr "Yaone kwenye ramani"
 
-#: catalog/templates/store/home.html:67
+#: catalog/templates/store/home.html:94
 msgid "Buying for your shop?"
 msgstr "Unanunua kwa ajili ya duka lako?"
 
-#: catalog/templates/store/home.html:68
+#: catalog/templates/store/home.html:95
 msgid "Find wholesale prices straight from the sellers."
 msgstr "Pata bei za jumla moja kwa moja kwa wauzaji."
 
-#: catalog/templates/store/home.html:69
+#: catalog/templates/store/home.html:96
 msgid "See wholesale"
 msgstr "Ona za jumla"
 
-#: catalog/templates/store/home.html:75
+#: catalog/templates/store/home.html:102
 msgid "Have something to sell?"
 msgstr "Una cha kuuza?"
 
-#: catalog/templates/store/home.html:76
+#: catalog/templates/store/home.html:103
 msgid "Open your shop and reach customers in every region."
 msgstr "Fungua duka lako uwafikie wateja wa kila mkoa."
 
@@ -1220,6 +1301,10 @@ msgstr "Chagua"
 #: catalog/templates/store/product.html:53
 msgid "Standard"
 msgstr "Ya kawaida"
+
+#: catalog/templates/store/product.html:65
+msgid "Add to cart"
+msgstr "Weka kikapuni"
 
 #: catalog/templates/store/product.html:69
 msgid ""
@@ -1250,7 +1335,7 @@ msgid "Clear all"
 msgstr "Futa vichujio"
 
 #: catalog/templates/store/search.html:29
-#: catalog/templates/store/shops.html:19
+#: catalog/templates/store/shops.html:30
 #: templates/components/search_button.html:1
 msgid "Search"
 msgstr "Tafuta"
@@ -1262,40 +1347,66 @@ msgid_plural "%(total)s products"
 msgstr[0] "Bidhaa %(total)s"
 msgstr[1] "Bidhaa %(total)s"
 
-#: catalog/templates/store/search.html:42
+#: catalog/templates/store/search.html:38
+#, python-format
+msgid ""
+"Nothing matches “%(typed)s”. These are for <strong>“%(instead)s”</strong>."
+msgstr ""
+"Hakuna kinachofanana na “%(typed)s”. Hizi ni za "
+"<strong>“%(instead)s”</strong>."
+
+#: catalog/templates/store/search.html:46
 msgid "Try another word or fewer filters."
 msgstr "Jaribu neno lingine au punguza vichujio."
 
-#: catalog/templates/store/search.html:46
-msgid "More products"
-msgstr "Bidhaa zaidi"
-
-#: catalog/templates/store/search.html:46
+#: catalog/templates/store/search.html:50
 msgid "Back"
 msgstr "Rudi"
+
+#: catalog/templates/store/shops.html:4 catalog/templates/store/shops.html:10
+#: templates/components/site_footer.html:12
+msgid "Shops near you"
+msgstr "Maduka ya karibu nawe"
 
 #: catalog/templates/store/shops.html:11
 msgid "Your location stays on your phone. We do not save it."
 msgstr "Mahali ulipo panabaki kwenye simu yako. Hatupahifadhi."
 
-#: catalog/templates/store/shops.html:21
+#: catalog/templates/store/shops.html:13
 #: sellers/templates/sellers/_map_page.html:22
 msgid "Use where I am now"
 msgstr "Tumia mahali nilipo sasa"
 
-#: catalog/templates/store/shops.html:24
+#: catalog/templates/store/shops.html:15
 msgid "We could not get your location. Choose a region instead."
 msgstr "Hatukuweza kupata mahali ulipo. Chagua mkoa badala yake."
 
-#: catalog/templates/store/shops.html:27 sellers/forms.py:31
+#: catalog/templates/store/shops.html:19 sellers/forms.py:31
 msgid "Area only"
 msgstr "Eneo tu"
 
-#: catalog/templates/store/shops.html:27
+#: catalog/templates/store/shops.html:19
 msgid "You are here"
 msgstr "Upo hapa"
 
-#: catalog/templates/store/shops.html:34
+#: catalog/templates/store/shops.html:19 orders/templates/orders/_cart.html:57
+#: orders/templates/orders/list.html:39
+msgid "See products"
+msgstr "Ona bidhaa"
+
+#: catalog/templates/store/shops.html:20
+msgid "about HOURS h MINUTES min by road"
+msgstr "kama saa HOURS na dakika MINUTES kwa barabara"
+
+#: catalog/templates/store/shops.html:20
+msgid "about MINUTES min by road"
+msgstr "kama dakika MINUTES kwa barabara"
+
+#: catalog/templates/store/shops.html:24
+msgid "Find a shop by name"
+msgstr "Tafuta duka kwa jina"
+
+#: catalog/templates/store/shops.html:36
 msgid "No shop here yet."
 msgstr "Bado hakuna duka hapa."
 
@@ -1993,22 +2104,6 @@ msgstr "Oda imefutwa. Bidhaa zimerudi kwenye stock yako."
 msgid "No longer sold"
 msgstr "Haiuzwi tena"
 
-#: orders/templates/orders/_added.html:5
-msgid "It is in your cart."
-msgstr "Iko kwenye kikapu chako."
-
-#: orders/templates/orders/_added.html:7
-msgid "Add more"
-msgstr "Ongeza tena"
-
-#: orders/templates/orders/_added.html:8
-msgid "See cart"
-msgstr "Ona kikapu"
-
-#: orders/templates/orders/_added.html:12
-msgid "Add to cart"
-msgstr "Weka kikapuni"
-
 #: orders/templates/orders/_cart.html:22
 msgid "Summary"
 msgstr "Muhtasari"
@@ -2039,10 +2134,6 @@ msgstr "Endelea kuagiza"
 #: orders/templates/orders/_cart.html:56
 msgid "Nothing here yet. What you choose will wait for you here."
 msgstr "Bado hakuna kitu. Utakachochagua kitakusubiri hapa."
-
-#: orders/templates/orders/_cart.html:57 orders/templates/orders/list.html:39
-msgid "See products"
-msgstr "Ona bidhaa"
 
 #: orders/templates/orders/_conversation.html:8
 msgid "You"
@@ -2159,6 +2250,18 @@ msgstr "Mpya"
 #: orders/templates/orders/_status.html:2
 msgid "Refunded"
 msgstr "Pesa imerudishwa"
+
+#: orders/templates/orders/_toast.html:11
+msgid "It is in your cart."
+msgstr "Iko kwenye kikapu chako."
+
+#: orders/templates/orders/_toast.html:15
+msgid "See cart"
+msgstr "Ona kikapu"
+
+#: orders/templates/orders/_toast.html:17
+msgid "Close"
+msgstr "Funga"
 
 #: orders/templates/orders/_totals.html:4
 msgid "Your order"
@@ -3136,3 +3239,6 @@ msgstr "Uza"
 #: templates/components/site_footer.html:23
 msgid "Manage your shop"
 msgstr "Simamia duka lako"
+
+#~ msgid "Add more"
+#~ msgstr "Ongeza tena"

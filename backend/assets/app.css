@@ -2,6 +2,7 @@
 @source "../templates/**/*.html";
 @source "../*/templates/**/*.html";
 @source "../*/forms.py";
+@source "../static/js/*.js";
 
 @font-face {
   font-family: "Figtree";
@@ -26,6 +27,10 @@
   --color-wait-soft: #fff5cc;
   --color-danger: #b41e0e;
   --color-danger-soft: #fdecea;
+  /* Pembe ndogo kuliko za kawaida za Tailwind: muonekano mkali zaidi. */
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.625rem;
+  --radius-3xl: 0.75rem;
   --shadow-card: 0 1px 2px rgb(17 20 42 / 0.05), 0 10px 28px -10px rgb(17 20 42 / 0.1);
 }
 
@@ -90,7 +95,7 @@
   }
 
   .button {
-    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-brand px-5 text-center font-semibold text-white transition hover:bg-brand-dark hover:text-white hover:no-underline active:scale-[0.985];
+    @apply flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand px-5 text-center font-semibold text-white transition hover:bg-brand-dark hover:text-white hover:no-underline active:scale-[0.985];
   }
 
   .button-soft {
@@ -109,16 +114,16 @@
     padding: 0 0 0 calc((var(--box) - 1ch) / 2 - 0.2rem);
     font: 700 1.5rem ui-monospace, "Roboto Mono", monospace;
     letter-spacing: calc(var(--box) - 1ch);
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1' y='1' width='54' height='70' rx='14' fill='%23f6f7fa' stroke='%238b90a7' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left / var(--box) 3.6rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1' y='1' width='54' height='70' rx='8' fill='%23f6f7fa' stroke='%238b90a7' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left / var(--box) 3.6rem;
     @apply h-15 self-start rounded-none border-0 focus:ring-0 focus-visible:outline-none;
   }
 
   .code:focus {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1.5' y='1.500' width='53' height='69' rx='14' fill='%23fff' stroke='%23000eb4' stroke-width='3'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 72'%3E%3Crect x='1.5' y='1.500' width='53' height='69' rx='8' fill='%23fff' stroke='%23000eb4' stroke-width='3'/%3E%3C/svg%3E");
   }
 
   .search-input {
-    @apply rounded-full border-transparent bg-surface pr-16 pl-5 focus:bg-white;
+    @apply rounded-lg border-transparent bg-surface pr-16 pl-4 focus:bg-white;
   }
 
   .section-title {
@@ -137,7 +142,7 @@
   }
 
   .icon-circle {
-    @apply flex size-11 flex-none items-center justify-center rounded-full bg-brand-soft text-brand;
+    @apply flex size-11 flex-none items-center justify-center rounded-lg bg-brand-soft text-brand;
   }
 
   /* Kiungo kikubwa chenye icon juu. */
@@ -171,7 +176,7 @@
   }
 
   .chip {
-    @apply flex min-h-11 flex-none items-center rounded-full border border-line bg-white px-4 text-[15px] font-medium text-ink hover:border-brand hover:no-underline aria-[current]:border-brand aria-[current]:bg-brand-soft aria-[current]:text-brand;
+    @apply flex min-h-11 flex-none items-center rounded-lg border border-line bg-white px-4 text-[15px] font-medium text-ink hover:border-brand hover:no-underline aria-[current]:border-brand aria-[current]:bg-brand-soft aria-[current]:text-brand;
   }
 
   select.chip {
@@ -196,7 +201,7 @@
   }
 
   .status {
-    @apply inline-flex flex-none items-center self-start rounded-full bg-surface px-2.5 py-0.5 text-[13px] font-semibold text-muted;
+    @apply inline-flex flex-none items-center self-start rounded-md bg-surface px-2 py-0.5 text-[13px] font-semibold text-muted;
   }
 
   .status-good {
@@ -224,7 +229,7 @@
   }
 
   .top-link {
-    @apply flex min-h-11 items-center gap-2 rounded-full px-2.5 text-[15px] text-ink hover:bg-surface hover:no-underline;
+    @apply flex min-h-11 items-center gap-2 rounded-lg px-2.5 text-[15px] text-ink hover:bg-surface hover:no-underline;
   }
 
   .side-link {
@@ -268,6 +273,202 @@
     @apply flex cursor-pointer flex-col items-center justify-center gap-1.5 border-2 border-dashed border-line bg-surface p-2 text-center text-sm font-semibold text-brand focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-brand hover:border-brand;
   }
 
+  /* Idadi ya safu inajipanga yenyewe kulingana na nafasi iliyopo. */
+  .cards {
+    @apply grid gap-3 sm:gap-4 lg:gap-5;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, clamp(8.25rem, 21vw, 14.5rem)), 1fr));
+  }
+
+  .product-card {
+    @apply relative flex min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-white transition duration-200 hover:-translate-y-1 hover:border-brand/40 hover:shadow-[0_18px_36px_-16px_rgb(0_14_180/0.35)];
+  }
+
+  .quick-add {
+    @apply flex size-11 items-center justify-center rounded-lg bg-brand text-white shadow-lg transition hover:bg-brand-dark active:scale-90;
+  }
+
+  /* Picha kuu za mwanzo: zote ziko mahali pamoja, moja inaonekana. */
+  .hero {
+    @apply grid rounded-xl;
+  }
+
+  .hero-slide {
+    @apply invisible col-start-1 row-start-1 flex flex-col opacity-0 transition-[opacity,visibility] duration-700 lg:relative lg:min-h-118 lg:flex-row-reverse;
+
+    &[data-on] {
+      @apply visible opacity-100;
+    }
+  }
+
+  .hero-photo {
+    @apply relative h-56 flex-none overflow-hidden sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[60%];
+
+    img {
+      @apply size-full object-cover object-[50%_25%];
+    }
+
+    &::after {
+      @apply absolute inset-0 bg-linear-to-t from-brand to-transparent to-40% lg:bg-linear-to-r lg:to-25%;
+      content: "";
+    }
+  }
+
+  .hero-text {
+    @apply relative -mt-6 flex grow flex-col items-start gap-4 p-5 pt-0 pb-20 sm:p-10 sm:pt-0 sm:pb-20 lg:mt-0 lg:mr-auto lg:max-w-[50%] lg:grow-0 lg:justify-center lg:p-14 lg:pb-20;
+
+    h1,
+    h2 {
+      @apply text-[clamp(2.1rem,1.4rem+3.4vw,4.1rem)] leading-[1.03] font-extrabold tracking-[-0.03em];
+    }
+
+    p {
+      @apply max-w-md text-[17px] text-white/85 lg:text-lg;
+    }
+  }
+
+  .hero-controls {
+    @apply absolute inset-x-5 bottom-4 hidden items-center gap-2 sm:inset-x-10 lg:inset-x-14;
+
+    [data-hero][data-ready] & {
+      @apply flex;
+    }
+
+    button:not(.hero-pause) {
+      @apply flex h-11 w-12 items-center;
+
+      span {
+        @apply h-1 w-full overflow-hidden rounded-full bg-white/35;
+      }
+
+      span::after {
+        @apply block h-full w-0 bg-sun;
+        content: "";
+      }
+
+      &[aria-current] span::after {
+        @apply w-full;
+      }
+    }
+  }
+
+  .hero-pause {
+    @apply ml-auto flex size-11 items-center justify-center rounded-lg bg-black/25 text-white hover:bg-black/40;
+  }
+
+  .when-still,
+  [data-still] .when-moving {
+    @apply hidden;
+  }
+
+  [data-still] .when-still {
+    @apply block;
+  }
+
+  /* Mstari wa bidhaa unaotembea. Ukisimamishwa, mteja anausogeza kwa kidole. */
+  .strip {
+    mask-image: linear-gradient(to right, transparent, #000 2.5rem calc(100% - 2.5rem), transparent);
+    @apply -mx-4 flex overflow-x-auto [scrollbar-width:none] sm:-mx-6;
+
+    ul {
+      @apply flex flex-none gap-3 pr-3;
+    }
+
+    a {
+      @apply flex w-60 items-center gap-3 rounded-lg border border-line bg-white p-2 pr-4 text-[15px] leading-snug text-ink hover:border-brand hover:no-underline;
+    }
+
+    img {
+      @apply size-16 flex-none rounded-md object-cover;
+    }
+  }
+
+  .suggestions {
+    @apply absolute inset-x-0 top-full z-50 mt-1.5 max-h-[70dvh] overflow-y-auto rounded-lg border border-line bg-white p-1.5 shadow-[0_24px_48px_-16px_rgb(17_20_42/0.35)];
+  }
+
+  .suggestion {
+    @apply flex min-h-12 items-center gap-3 rounded-md px-3 py-1.5 text-[15px] font-medium text-ink hover:bg-surface hover:no-underline focus-visible:bg-brand-soft focus-visible:outline-none;
+  }
+
+  .toasts {
+    @apply pointer-events-none fixed inset-x-3 top-15 z-50 flex justify-end sm:right-5 sm:left-auto lg:top-22;
+  }
+
+  .toast {
+    @apply pointer-events-auto relative flex w-full gap-3.5 overflow-hidden rounded-xl border border-line bg-white p-3.5 shadow-[0_24px_60px_-12px_rgb(17_20_42/0.45)] sm:w-96;
+  }
+
+  .toast-time {
+    @apply absolute inset-x-0 bottom-0 h-1 origin-left bg-good;
+  }
+
+  .toast-bad .toast-time {
+    @apply bg-danger;
+  }
+
+  /* Ramani ya maduka: orodha na ramani zinaonekana pamoja. */
+  .shop-row {
+    @apply relative flex gap-3.5 rounded-xl border border-line bg-white p-3 transition hover:border-brand/40 aria-[current]:border-brand aria-[current]:ring-1 aria-[current]:ring-brand;
+  }
+
+  .shop-action {
+    @apply flex min-h-11 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold text-brand hover:bg-brand-soft hover:no-underline;
+  }
+
+  .map-pin {
+    @apply !flex items-center justify-center rounded-lg border-2 border-white bg-brand text-base font-extrabold text-white shadow-[0_6px_14px_-2px_rgb(0_9_110/0.6)];
+
+    &::after {
+      @apply absolute -bottom-1.5 size-2.5 rotate-45 border-r-2 border-b-2 border-white bg-brand;
+      content: "";
+    }
+
+    &.map-area {
+      @apply bg-white text-brand;
+
+      &::after {
+        @apply bg-white;
+      }
+    }
+
+    &.chosen {
+      @apply bg-sun text-ink;
+
+      &::after {
+        @apply bg-sun;
+      }
+    }
+  }
+
+  .map-you {
+    @apply rounded-full border-3 border-white bg-[#1a73e8] shadow-[0_0_0_1px_rgb(0_0_0/0.15)];
+
+    &::before {
+      @apply absolute -inset-1 rounded-full bg-[#1a73e8]/40;
+      content: "";
+    }
+  }
+
+  .leaflet-popup-content-wrapper {
+    @apply !rounded-lg !p-0;
+  }
+
+  .leaflet-popup-content {
+    @apply !m-0 !w-60 !font-sans !text-[15px];
+
+    p {
+      @apply !my-0;
+    }
+
+    a.button {
+      @apply !text-white;
+    }
+  }
+
+  .leaflet-popup-close-button {
+    @apply !top-2 !right-2 !flex !size-8 !items-center !justify-center !rounded-md !bg-white !text-ink;
+  }
+
   .htmx-indicator:not(.htmx-request) {
     @apply hidden;
   }
@@ -278,5 +479,128 @@
 
   summary::-webkit-details-marker {
     @apply hidden;
+  }
+}
+
+/* Mwendo. Aliyechagua "reduce motion" kwenye simu yake haupati. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0 entry 7rem;
+    }
+  }
+
+  .hero[data-ready] .hero-slide[data-on] {
+    .hero-photo img {
+      animation: drift 9s ease-out both;
+    }
+
+    .hero-text > * {
+      animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    }
+
+    .hero-text > :nth-child(2) {
+      animation-delay: 0.08s;
+    }
+
+    .hero-text > :nth-child(3) {
+      animation-delay: 0.16s;
+    }
+  }
+
+  .hero-controls button[aria-current] span::after {
+    animation: fill 6s linear both;
+  }
+
+  .strip ul {
+    animation: glide 45s linear infinite;
+  }
+
+  .strip:hover ul,
+  .strip:focus-within ul,
+  [data-still] .strip ul,
+  [data-still] .hero * {
+    animation-play-state: paused !important;
+  }
+
+  .toast {
+    animation: drop 0.35s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  }
+
+  .toast-tick {
+    animation: pop 0.45s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+
+  .cart-bump {
+    animation: pop 0.45s 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+
+  .map-you::before {
+    animation: pulse-out 1.8s ease-out infinite;
+  }
+
+  .suggestions {
+    animation: rise-in 0.16s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip ul[aria-hidden] {
+    display: none;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.25;
+    translate: 0 1.75rem;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 0.9rem;
+  }
+}
+
+@keyframes drift {
+  to {
+    scale: 1.07;
+  }
+}
+
+@keyframes fill {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes glide {
+  to {
+    translate: -100% 0;
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -1.5rem;
+    scale: 0.96;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+  }
+}
+
+@keyframes pulse-out {
+  to {
+    scale: 2.6;
+    opacity: 0;
   }
 }

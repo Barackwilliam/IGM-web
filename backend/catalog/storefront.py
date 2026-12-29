@@ -14,8 +14,11 @@ from sellers.regions import Region
 
 from .forms import SearchForm
 from .models import Category, Product, ProductImage
+from .search import corrected, suggestions
+from .templatetags.photos import photo_url
 
 NEW_PRODUCTS = 8
+MOVING_PRODUCTS = 10
 HOME_CATEGORIES = 8
 HOME_SHOPS = 3
 SIMILAR_PRODUCTS = 4
@@ -31,9 +34,11 @@ def home_page(request):
         | Q(product__category__parent__parent=OuterRef("pk"))
     )
     categories = Category.objects.groups_with_products().annotate(cover=_newest_photo(in_category))
+    newest = list(Product.objects.visible().for_cards()[: NEW_PRODUCTS + MOVING_PRODUCTS])
     context = {
         "categories": categories[:HOME_CATEGORIES],
-        "products": Product.objects.visible().for_cards()[:NEW_PRODUCTS],
+        "products": newest[:NEW_PRODUCTS],
+        "moving": newest[NEW_PRODUCTS:],
         "shops": _shops()[:HOME_SHOPS],
         "has_wholesale": Product.objects.visible().filter(shop__type=Shop.Type.WHOLESALE).exists(),
     }
@@ -43,9 +48,27 @@ def home_page(request):
 @require_safe
 def search_page(request):
     form = SearchForm(request.GET)
-    page = Paginator(form.results(), PER_PAGE).get_page(request.GET.get("page"))
-    context = {"form": form, "page": page, "shop": form.chosen_shop}
+    results, instead = form.results(), ""
+    typed = form.cleaned_data.get("q", "")
+    if typed and not results.exists():
+        instead = corrected(typed)
+        results = form.results(instead)
+    context = {
+        "form": form,
+        "page": Paginator(results, PER_PAGE).get_page(request.GET.get("page")),
+        "shop": form.chosen_shop,
+        "typed": typed,
+        "instead": instead,
+    }
     return render(request, "store/search.html", context)
+
+
+@require_safe
+def suggest_page(request):
+    """Kipande kinachoonekana chini ya boksi la kutafuta wakati mteja anaandika."""
+    text = " ".join(request.GET.get("q", "").split())[:100]
+    found = suggestions(text) if len(text) > 1 else {}
+    return render(request, "store/_suggestions.html", {"text": text, **found})
 
 
 @require_safe
@@ -106,6 +129,8 @@ def _place(shop):
         "latitude": float(latitude),
         "longitude": float(longitude),
         "exact": shop.show_exact_location,
+        "about": f"{shop.get_type_display()}, {shop.get_region_display()}",
+        "photo": photo_url(shop.cover) if shop.cover else "",
         "url": f"{reverse('store:search')}?shop={shop.pk}",
     }
 

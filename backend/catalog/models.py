@@ -4,7 +4,7 @@ from operator import or_
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
-from django.db.models import Exists, OuterRef, Q, Subquery
+from django.db.models import Case, Exists, OuterRef, Q, Subquery, When
 from django.utils.translation import get_language
 from django.utils.translation import gettext_lazy as _
 
@@ -90,6 +90,15 @@ class ProductQuerySet(models.QuerySet):
             )
         return products
 
+    def best_match_first(self, text):
+        """Jina linaloanza na alichoandika mteja kwanza, kisha lenye maneno hayo popote."""
+        match = Case(
+            When(name__istartswith=text, then=0),
+            When(name__icontains=text, then=1),
+            default=2,
+        )
+        return self.for_cards().order_by(match, "-id")
+
     def for_cards(self):
         """Kila kinachohitajika kuonyesha bidhaa kwenye orodha ya wateja."""
         variants = ProductVariant.objects.filter(product=OuterRef("pk"))
@@ -101,7 +110,7 @@ class ProductQuerySet(models.QuerySet):
                 in_stock=Exists(variants.filter(stock__gte=OuterRef("min_order_quantity"))),
             )
             .select_related("shop")
-            .prefetch_related("images")
+            .prefetch_related("images", "variants")
             .order_by("-id")
         )
 

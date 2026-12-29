@@ -31,7 +31,11 @@
 
     <section class="flex min-w-0 grow flex-col gap-5">
       {% blocktranslate asvar found count count=page.paginator.count with total=page.paginator.count|intcomma %}{{ total }} product{% plural %}{{ total }} products{% endblocktranslate %}
-      {% if shop %}<h2>{{ found }}</h2>{% else %}<h1 class="text-xl sm:text-2xl">{{ found }}</h1>{% endif %}
+      <div class="flex items-center justify-between gap-3">
+        {% if shop %}<h2>{{ found }}</h2>{% else %}<h1 class="text-xl sm:text-2xl">{{ found }}</h1>{% endif %}
+        <div class="lg:w-52">{{ form.sort }}</div>
+      </div>
+      {% if instead and page.object_list %}<p class="note">{% blocktranslate %}Nothing matches “{{ typed }}”. These are for <strong>“{{ instead }}”</strong>.{% endblocktranslate %}</p>{% endif %}
       {% if page.object_list %}
         {% include "store/_cards.html" with products=page %}
       {% else %}

@@ -1,0 +1,19 @@
+{% load i18n money %}
+{% if products or shops or categories %}
+  {% for category in categories %}
+    <a href="{% url 'store:search' %}?category={{ category.pk }}" class="suggestion">{% include "components/icon.html" with icon="box" class="size-5 text-brand" %}<span class="truncate">{{ category.name }}</span><span class="ml-auto text-sm text-muted">{% translate "Category" %}</span></a>
+  {% endfor %}
+  {% for shop in shops %}
+    <a href="{% url 'store:search' %}?shop={{ shop.pk }}" class="suggestion">{% include "components/icon.html" with icon="shop" class="size-5 text-brand" %}<span class="truncate">{{ shop.name }}</span><span class="ml-auto text-sm text-muted">{{ shop.get_region_display }}</span></a>
+  {% endfor %}
+  {% for product in products %}
+    <a href="{% url 'store:product' product.pk %}" class="suggestion">
+      {% with cover=product.images.all.0 %}{% if cover %}<img src="{{ cover.thumbnail.url }}" alt="" width="48" height="48" class="size-12 rounded-md object-cover">{% endif %}{% endwith %}
+      <span class="min-w-0"><span class="block truncate">{{ product.name }}</span><span class="block truncate text-sm text-muted">{{ product.shop.name }}</span></span>
+      <span class="ml-auto flex-none font-bold">{{ product.lowest_price|tsh }}</span>
+    </a>
+  {% endfor %}
+  <a href="{% url 'store:search' %}?q={{ text|urlencode }}" class="suggestion justify-center text-brand">{% translate "See all results" %}</a>
+{% elif text|length > 1 %}
+  <p class="p-4 text-muted">{% translate "No product matches." %}</p>
+{% endif %}

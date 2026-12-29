@@ -1,0 +1,20 @@
+{# Taarifa baada ya kuweka kwenye cart. cart.js inaionyesha juu ya ukurasa. #}
+{% load i18n money %}
+<div class="toast {% if error %}toast-bad{% endif %}">
+  {% with photo=variant.product.images.all.0 %}
+    {% if photo %}<img src="{{ photo.thumbnail.url }}" alt="" class="size-16 flex-none rounded-lg object-cover">{% endif %}
+  {% endwith %}
+  <div class="min-w-0 grow">
+    {% if error %}
+      <p class="font-bold text-danger">{{ error }}</p>
+    {% else %}
+      <p class="flex items-center gap-1.5 font-bold text-good">{% include "components/icon.html" with icon="check" class="size-5 toast-tick" %}{% translate "It is in your cart." %}</p>
+    {% endif %}
+    <p class="truncate text-[15px]">{{ variant.product.name }}</p>
+    <p class="text-sm text-muted">{{ variant.price|tsh }}{% if variant.size or variant.color %}, {{ variant }}{% endif %}</p>
+    <a href="{% url 'orders:cart' %}" class="button mt-2.5 min-h-10 w-auto text-[15px]">{% translate "See cart" %}</a>
+  </div>
+  <button type="button" data-close aria-label="{% translate 'Close' %}" class="-mt-1.5 -mr-1.5 flex size-10 flex-none items-center justify-center self-start rounded-lg text-muted hover:bg-surface">{% include "components/icon.html" with icon="close" class="size-5" %}</button>
+  <span data-time class="toast-time"></span>
+</div>
+{% if not error %}{% include "orders/_cart_icon.html" %}{% endif %}

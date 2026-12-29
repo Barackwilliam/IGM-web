@@ -1,3 +1,4 @@
+from django.core.cache import cache
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
@@ -66,6 +67,36 @@ class StorefrontTests(CatalogTestCase):
         ):
             with self.subTest(text):
                 self.assertEqual(self.found(q=text), expected)
+
+    def test_misspelled_word_still_finds_products(self):
+        cache.clear()
+        page = self.client.get(reverse("store:search"), {"q": "t-shrit"})
+        self.assertEqual([product.pk for product in page.context["page"]], [self.product.pk])
+        self.assertContains(page, "Nothing matches")
+
+    def test_sorting(self):
+        cheap = self.publish(create={"variants": [{"price": 500, "stock": 1}]})
+        dear = self.publish(create={"variants": [{"price": 900_000, "stock": 1}]})
+        for sort, first in (("cheap", cheap), ("expensive", dear), ("new", dear)):
+            page = self.client.get(reverse("store:search"), {"sort": sort}).context["page"]
+            self.assertEqual(page[0].pk, first.pk, sort)
+
+    def test_suggestions_while_typing(self):
+        def suggested(text):
+            return self.client.get(reverse("store:suggest"), {"q": text})
+
+        self.assertContains(suggested("shir"), reverse("store:product", args=[self.product.pk]))
+        self.assertContains(suggested(self.shop.name[:4]), f"?shop={self.shop.pk}")
+        self.assertNotContains(suggested("s"), "T-shirt")
+        Product.objects.update(status=Product.Status.PENDING)
+        self.assertNotContains(suggested("shir"), "T-shirt")
+        self.assertNotContains(suggested(self.shop.name[:4]), f"?shop={self.shop.pk}")
+
+    def test_only_products_without_options_are_added_from_a_card(self):
+        self.assertNotContains(self.client.get(reverse("store:search")), "data-add-to-cart")
+        single = self.publish(create={"variants": [{"price": 500, "stock": 1}]})
+        page = self.client.get(reverse("store:search"))
+        self.assertContains(page, f'name="option" value="{single.variants.get().pk}"')
 
     def test_filters(self):
         dresses = Category.objects.create(name_en="Dresses", name_sw="Magauni", parent=self.clothes)
